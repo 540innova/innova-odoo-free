@@ -1,0 +1,44 @@
+Serie / Sistema,Tipologia,Tipo de Apertura,Cantidad de Hojas,Aplicacion
+Línea 20 (Económica / Liviana),Ventana Corrediza 2 Hojas - Línea 20,Corrediza,2,Residencial económica / Ventanas estándar
+Línea 20 (Económica / Liviana),Ventana Corrediza 3 Hojas - Línea 20,Corrediza,3,Residencial económica / Vanos medianos
+Línea 20 (Económica / Liviana),Ventana Corrediza 4 Hojas - Línea 20,Corrediza,4,Residencial económica / Balcones livianos
+Línea 20 (Económica / Liviana),Paño Fijo - Línea 20,Fijo,1,Iluminación / Divisiones interiores
+Línea 25 (Residencial media-alta),Ventana / Puerta Corrediza 2 Hojas - Línea 25,Corrediza,2,Residencial media-alta / Balcones y Terrazas
+Línea 25 (Residencial media-alta),Ventana / Puerta Corrediza 3 Hojas - Línea 25,Corrediza,3,Residencial media-alta / Salidas a jardín
+Línea 25 (Residencial media-alta),Ventana / Puerta Corrediza 4 Hojas - Línea 25,Corrediza,4,Residencial media-alta / Grandes vanos
+Línea 25 (Residencial media-alta),Paño Fijo Perimetral - Línea 25,Fijo,1,Residencial media-alta / Fachadas
+Moderna 60 (Europea / Perimetral a 45°),Sistema Corredizo Perimetral 2 Hojas - Moderna 60,Corrediza,2,Residencial Premium / Comercial con DVH
+Moderna 60 (Europea / Perimetral a 45°),Sistema Corredizo Perimetral 4 Hojas - Moderna 60,Corrediza,4,Residencial Premium / Comercial con DVH
+Moderna 60 (Europea / Perimetral a 45°),Ventana Batiente Europea - Moderna 60,Batiente,2,Residencial Premium / Aislamiento acústico
+Moderna 60 (Europea / Perimetral a 45°),Ventana Proyectante Europea - Moderna 60,Proyectante,1,Oficinas y Edificios Corporativos
+Moderna 85 (Gran formato / Pesada a 45°),Puerta Corrediza Gran Formato 2 Hojas - Moderna 85,Corrediza,2,Tráfico Pesado / Grandes Luces con DVH
+Moderna 85 (Gran formato / Pesada a 45°),Puerta Corrediza Gran Formato 4 Hojas - Moderna 85,Corrediza,4,Tráfico Pesado /Terrazas y Penthouses
+Alvi 85 (Perimetral pesada / Europea),Sistema Corredizo Perimetral Pesado 2 Hojas - Alvi 85,Corrediza,2,Tráfico Pesado / Alta Gama con Mosquitero
+Alvi 85 (Perimetral pesada / Europea),Sistema Corredizo Perimetral Pesado 4 Hojas - Alvi 85,Corrediza,4,Tráfico Pesado / Grandes Vanos Acristalados
+Linea 15 (Bolivia),Ventana Corrediza 2 Hojas,Corrediza,2,Ventanas pequeñas / Baños
+Linea 15 (Bolivia),Ventana Corrediza 3 Hojas,Corrediza,3,Ventanas pequeñas
+Linea 15 (Bolivia),Ventana Corrediza 4 Hojas,Corrediza,4,Ventanas pequeñas
+Linea 15 (Bolivia),Paño Fijo,Fijo,0,Iluminacion / Divisiones
+Linea 15 (Bolivia),Vitrina Comercial 2 Hojas,Corrediza,2,Muebleria / Exhibidores
+Linea 15 (Bolivia),Vitrina Comercial 4 Hojas,Corrediza,4,Muebleria / Exhibidores
+Linea 15 (Bolivia),Ventiluz,Proyectante Inferior,1,Ventilacion Pequeña
+Linea 15 (Bolivia),Ventana Proyectante,Proyectante Superior,1,Baños
+Linea 15 (Bolivia),Puerta Bajo Mesada 2 Hojas,Corrediza,2,Muebleria de Cocina y Baño
+Linea 15 (Bolivia),Puerta Bajo Mesada 3 Hojas,Corrediza,3,Muebleria de Cocina y Baño
+Linea 15 (Bolivia),Puerta Bajo Mesada Batiente,Batiente,1,Muebleria de Cocina y Baño
+Linea 15 (Bolivia),Marco para Espejo,Fijo,0,Baños / Vestidores
+Linea 15 (Bolivia),Mosquitero Fijo,Fijo,0,Proteccion Insectos
+RPT 65 (Europa),Ventana Batiente Doble,Batiente,2,Ruptura Puente Termico
+RPT 65 (Europa),Ventana Abatible Giro Horizontal,Pivotante Horizontal,1,Ruptura Puente Termico
+RPT 65 (Europa),Paño Fijo Termico,Fijo,0,Ruptura Puente Termico
+RPT 75 (Europa),Puerta Corrediza Elevable,Corrediza Especial,2,Ruptura Termica Premium
+RPT 75 (Europa),Puerta Plegable Acero/Aluminio RPT,Plegadiza,3,Ruptura Termica Premium
+Thermally Broken 54 (USA),Storefront Fijo,Fijo,0,Fachadas Comerciales USA
+Thermally Broken 54 (USA),Puerta Comercial 1 Hoja,Batiente,1,Ingresos Comerciales USA
+Thermally Broken 54 (USA),Casement Window,Batiente Exterior,1,Residencial USA
+Thermally Broken 54 (USA),Awning Window,Proyectante,1,Residencial USA
+Thermally Broken 54 (USA),Double Hung Window,Corrediza Vertical Doble,2,Residencial Tradicional USA
+Storefront 450 (USA),Paño Fijo Comercial Estandar,Fijo,0,Vidrieras Comerciales
+Storefront 450 (USA),Puerta Comercial Doble (Medium Stile),Batiente,2,Bancos / Instituciones
+Storefront 450 (USA),Puerta Comercial Simple (Wide Stile),Batiente,1,Trafico Pesado
+Storefront 450 (USA),Storefront Double Door with Transom,Compuesta,2,Ingresos

@@ -1,0 +1,80 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* innova_pro_demo_data
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: info@540innova.com\n"
+"POT-Creation-Date: 2026-11-15 00:00+0000\n"
+"PO-Revision-Date: 2026-11-15 00:00+0000\n"
+"Last-Translator: 540 Innova - M.Sc. Ing. Hector Di Stasi <info@540innova.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: innova_pro_demo_data
+msgid "Cargar / Restaurar Datos Demo Industriales (540)"
+msgstr "Cargar / Restaurar Datos Demo Industriales (540)"
+
+#. module: innova_pro_demo_data
+msgid "Cargar Datos Demo Industriales (540)"
+msgstr "Cargar Datos Demo Industriales (540)"
+
+#. module: innova_pro_demo_data
+msgid "Ejecutar Poblador de Datos Demo Ahora"
+msgstr "Ejecutar Poblador de Datos Demo Ahora"
+
+#. module: innova_pro_demo_data
+msgid "Informe Detallado de Ejecución"
+msgstr "Informe Detallado de Ejecución"
+
+#. module: innova_pro_demo_data
+msgid "Alcance del Poblador Demo"
+msgstr "Alcance del Poblador Demo"
+
+#. module: innova_pro_demo_data
+msgid "Plan Contractual Obra Vendida - 6 Cuotas (30% Firma / Avance / Entrega)"
+msgstr "Plan Contractual Obra Vendida - 6 Cuotas (30% Firma / Avance / Entrega)"
+
+#. module: innova_pro_demo_data
+msgid "Plan Corporativo 3 Hitos (50% Anticipo / 30% Avance / 20% Recepción)"
+msgstr "Plan Corporativo 3 Hitos (50% Anticipo / 30% Avance / 20% Recepción)"
+
+#. module: innova_pro_demo_data
+msgid "Crédito Corporativo 30 Días"
+msgstr "Crédito Corporativo 30 Días"
+
+#. module: innova_pro_demo_data
+msgid "540 Innova Industrial (Demo Suite)"
+msgstr "540 Innova Industrial (Demo Suite)"
+
+#. module: innova_pro_demo_data
+msgid "1. Perfiles de Aluminio (Barras 6m)"
+msgstr "1. Perfiles de Aluminio (Barras 6m)"
+
+#. module: innova_pro_demo_data
+msgid "2. Perfiles de PVC Europeo (Barras 5.8m)"
+msgstr "2. Perfiles de PVC Europeo (Barras 5.8m)"
+
+#. module: innova_pro_demo_data
+msgid "3. Vidrios Templados, Laminados y DVH"
+msgstr "3. Vidrios Templados, Laminados y DVH"
+
+#. module: innova_pro_demo_data
+msgid "4. Herrajes, Selladores y Accesorios"
+msgstr "4. Herrajes, Selladores y Accesorios"
+
+#. module: innova_pro_demo_data
+msgid "5. Cerramientos Terminados (Fabricación MRP)"
+msgstr "5. Cerramientos Terminados (Fabricación MRP)"
+
+#. module: innova_pro_demo_data
+msgid "6. Servicios de Obra e Instalación"
+msgstr "6. Servicios de Obra e Instalación"
+
+#. module: innova_pro_demo_data
+msgid "7. Combustibles y Suministros (RND-12)"
+msgstr "7. Combustibles y Suministros (RND-12)"

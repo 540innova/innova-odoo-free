@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="action_report_brand_card" model="ir.actions.report">
+<field name="name">Ficha de Marca e Inventario</field>
+<field name="model">innova.product.brand</field>
+<field name="report_type">qweb-pdf</field>
+<field name="report_name">innova_producto_marca.report_brand_card_doc</field>
+<field name="report_file">innova_producto_marca.report_brand_card_doc</field>
+<field name="print_report_name">'Marca_%s' % (object.name or '')</field>
+<field name="binding_model_id" ref="model_innova_product_brand"/>
+<field name="binding_type">report</field>
+</record>
+<template id="report_brand_card_doc">
+<t t-call="web.html_container">
+<t t-foreach="docs" t-as="o">
+<t t-call="web.external_layout">
+<div class="page">
+<h2>Ficha de Marca: <span t-field="o.name"/></h2>
+<div class="row mt-3">
+<div class="col-6">
+<strong>Código:</strong> <span t-field="o.code"/><br/>
+<strong>Fabricante:</strong> <span t-field="o.manufacturer"/><br/>
+<strong>País:</strong> <span t-field="o.country_id.name"/><br/>
+<strong>Garantía:</strong> <span t-field="o.warranty_months"/> meses
+</div>
+<div class="col-6">
+<strong>Web:</strong> <span t-field="o.website"/><br/>
+<strong>Soporte:</strong> <span t-field="o.support_email"/> / <span t-field="o.support_phone"/><br/>
+<strong>Certificaciones:</strong> <span t-field="o.certifications"/>
+</div>
+</div>
+<h4 class="mt-4">Inventario actual por producto</h4>
+<table class="table table-sm">
+<thead><tr>
+<th>Producto</th><th class="text-end">Cantidad</th>
+<th class="text-end">Valor (costo)</th>
+</tr></thead>
+<tbody>
+<t t-foreach="o.get_inventory_rows()" t-as="r">
+<tr>
+<td><span t-esc="r['product'].display_name"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['qty']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['value']"/></td>
+</tr>
+</t>
+<tr style="font-weight:bold;">
+<td>TOTALES</td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_inventory_totals()['qty']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_inventory_totals()['value']"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+</t>
+</t>
+</t>
+</template>
+</odoo>

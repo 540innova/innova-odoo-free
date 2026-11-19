@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_cotizacion" model="ir.ui.view">
+        <field name="name">sale.order.form.innova.cotizacion</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_print_innova_cotizacion_tecnica_comercial" type="object"
+                        string="Cotización Técnica Comercial"
+                        class="btn-primary" icon="fa-file-pdf-o"/>
+                <button name="action_print_innova_cotizacion" type="object"
+                        string="Imprimir Cotizacion Profesional 540"
+                        class="btn-secondary" icon="fa-print"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='name']" position="after">
+                <field name="innova_tc_vista" optional="hide"/>
+                <field name="innova_tc_observacion" optional="hide"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Datos de Cotizacion y QR" name="innova_cotizacion_data">
+                    <group>
+                        <group string="Control del Documento y Cotización Técnica Comercial">
+                            <field name="innova_cotizacion_revision"/>
+                            <field name="innova_cotizacion_obra" placeholder="Ej. Proyecto PVC de referencia"/>
+                            <field name="innova_cotizacion_ubicacion_obra" placeholder="Ej. Santa Cruz de la Sierra"/>
+                            <field name="innova_tc_condicion_fiscal"/>
+                            <field name="innova_tc_descuento_global" widget="monetary"/>
+                            <field name="innova_cotizacion_trace_hash" readonly="1"/>
+                            <field name="innova_cotizacion_qr_payload_preview" readonly="1"/>
+                            <div class="d-flex gap-2 mt-2">
+                                <button name="action_increment_cotizacion_revision" type="object"
+                                        string="Incrementar Version (Rev +1)"
+                                        class="btn-secondary btn-sm" icon="fa-plus-circle"/>
+                                <button name="action_print_innova_cotizacion_tecnica_comercial" type="object"
+                                        string="Imprimir Cotización Técnica Comercial"
+                                        class="btn-primary btn-sm" icon="fa-file-pdf-o"/>
+                            </div>
+                        </group>
+                        <group string="Vista Previa del Codigo QR y Firma del Asesor">
+                            <field name="innova_cotizacion_qr_image"
+                                   widget="image"
+                                   options="{'size': [120, 120]}"/>
+                            <field name="innova_cotizacion_firma_image"
+                                   widget="image"
+                                   options="{'size': [200, 80], 'zoom': true}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

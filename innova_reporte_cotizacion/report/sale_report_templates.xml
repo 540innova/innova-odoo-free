@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_cotizacion_innova_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="o" t-value="doc"/>
+                <t t-call="web.basic_layout">
+                    <t t-set="cfg" t-value="doc._get_innova_cotizacion_config()"/>
+                    <t t-set="location_groups" t-value="doc.get_order_lines_grouped_by_location()"/>
+                    <t t-set="op21" t-value="doc.get_innova_cotizacion_op21_summary()"/>
+                    <t t-set="desc_max" t-value="cfg.description_max_length or 80"/>
+                    <t t-set="p_color" t-value="cfg.primary_color_hex or '#1e40af'"/>
+                    <t t-set="f_size" t-value="cfg.font_size_base or 10"/>
+                    <t t-set="qr_sz" t-value="cfg.qr_size_px or 90"/>
+                    <style>
+                        .cot-report { font-family: 'DejaVu Sans','Helvetica','Arial',sans-serif !important; font-size: <t t-esc="f_size"/>px; color: #333; line-height: 1.4; }
+                        .cot-report * { font-family: 'DejaVu Sans','Helvetica','Arial',sans-serif !important; }
+                        .cot-header { width: 100%; margin-bottom: 14px; }
+                        .cot-header td { vertical-align: top; }
+                        .cot-title { font-size: 22px; letter-spacing: 3px; color: <t t-esc="p_color"/>; font-weight: bold; }
+                        .cot-subtitle { font-size: 9px; color: #64748b; }
+                        .cot-info-label { font-weight: bold; font-size: 9px; color: #475569; }
+                        .cot-main { width: 100%; border-collapse: collapse; margin: 12px 0; table-layout: fixed; }
+                        .cot-main th, .cot-main td { border: 1px solid #94a3b8; padding: 3px; text-align: center; vertical-align: middle; overflow: hidden; }
+                        .cot-main th { background: <t t-esc="p_color"/>; color: #fff; font-size: 7px; text-transform: uppercase; }
+                        .cot-svgbox { width: 100%; margin: 0 auto; background: #fff; text-align: center; overflow: hidden; }
+                        .cot-svgbox svg { width: 100% !important; height: 100% !important; }
+                        .cot-left { text-align: left !important; }
+                        .cot-right { text-align: right !important; }
+                        .cot-totals { width: 45%; margin-left: auto; border-collapse: collapse; font-weight: bold; }
+                        .cot-totals td { border: 1px solid #94a3b8; padding: 5px; font-size: 10px; }
+                        .cot-totals tr.cot-grand td { background: #dbeafe; }
+                        .cot-op21-box { width: 52%; float: left; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid <t t-esc="p_color"/>; border-radius: 6px; padding: 8px 12px; font-size: 8.5px; margin-bottom: 10px; }
+                        .cot-op21-title { font-weight: bold; color: <t t-esc="p_color"/>; font-size: 9.5px; margin-bottom: 4px; text-transform: uppercase; }
+                        .cot-watermark { position: absolute; top: 42%; left: 22%; font-size: 62px; color: #00000012; transform: rotate(-28deg); font-weight: bold; letter-spacing: 8px; }
+                        .cot-sign { margin-top: 35px; width: 280px; text-align: center; }
+                        .cot-sign-img { max-width: 190px; max-height: 65px; display: block; margin: 0 auto 4px auto; }
+                        .cot-sign-line { border-top: 1px solid #333; padding-top: 4px; font-size: 9px; }
+                        .cot-qr-container { margin-top: 16px; padding: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; display: inline-block; }
+                        .cot-qr-container img { display: block; margin: 0 auto; }
+                        .cot-qr-label { font-size: 7.5px; color: #334155; margin-top: 4px; font-weight: bold; }
+                        .cot-qr-hash { font-size: 7px; color: #64748b; margin-top: 2px; font-family: monospace !important; }
+                        .cot-bank { font-size: 8px; color: #444; margin-top: 8px; clear: both; }
+                        .cot-meta-grid { width: 100%; border-collapse: separate; border-spacing: 10px 0; margin-bottom: 12px; }
+                        .cot-meta-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; vertical-align: top; width: 50%; }
+                        .cot-footer-info { width: 100%; border-collapse: separate; border-spacing: 10px 0; margin-top: 12px; }
+                        .cot-footer-block { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 6px; padding: 8px 12px; font-size: 8.5px; vertical-align: top; width: 50%; }
+                        .cot-footer-block strong { display: block; font-size: 9px; margin-bottom: 3px; color: #92400e; }
+                        .cot-location-header td {
+                            background: #eff6ff !important;
+                            border-top: 2px solid <t t-esc="p_color"/> !important;
+                            border-bottom: 2px solid <t t-esc="p_color"/> !important;
+                            color: <t t-esc="p_color"/> !important;
+                            font-weight: bold !important;
+                            font-size: 9px !important;
+                            text-align: left !important;
+                            padding: 6px 8px !important;
+                            letter-spacing: 0.5px;
+                        }
+                        .cot-location-header .cot-loc-meta {
+                            font-size: 7.5px;
+                            color: #475569;
+                            font-weight: normal;
+                            margin-top: 2px;
+                        }
+                    </style>
+
+                    <div class="page cot-report">
+                        <div t-if="cfg.show_watermark and doc.state in ('draft','sent')" class="cot-watermark">BORRADOR</div>
+                        <div t-if="cfg.show_watermark and doc.state == 'cancel'" class="cot-watermark">ANULADO</div>
+
+                        <table class="cot-header">
+                            <tr>
+                                <td style="width: 32%;">
+                                    <img t-if="cfg.show_logo and doc.company_id.logo"
+                                         t-att-src="image_data_uri(doc.company_id.logo)"
+                                         t-attf-style="max-height: {{cfg.logo_max_height}}px;" alt="Logo"/>
+                                </td>
+                                <td style="width: 68%; text-align: right;">
+                                    <div class="cot-title"><t t-esc="doc.get_innova_cotizacion_doc_title()"/></div>
+                                    <div class="cot-subtitle">
+                                        <b t-field="doc.company_id.name"/><br/>
+                                        <span t-if="doc.company_id.vat">NIT: <span t-field="doc.company_id.vat"/><br/></span>
+                                        <span t-field="doc.company_id.city"/> - <span t-field="doc.company_id.country_id.name"/><br/>
+                                        <span t-field="doc.company_id.phone"/> | <span t-field="doc.company_id.email"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="cot-meta-grid">
+                            <tr>
+                                <td class="cot-meta-block">
+                                    <div><span class="cot-info-label">Cliente:</span> <span t-field="doc.partner_id.name"/></div>
+                                    <div t-if="cfg.show_customer_vat and doc.partner_id.vat">
+                                        <span class="cot-info-label">NIT/CI:</span> <span t-field="doc.partner_id.vat"/>
+                                    </div>
+                                    <div t-if="doc.partner_id.street">
+                                        <span t-field="doc.partner_id.street"/>, <span t-field="doc.partner_id.city"/>
+                                    </div>
+                                    <div t-if="doc.innova_cotizacion_obra">
+                                        <span class="cot-info-label">Obra / Proyecto:</span> <span t-field="doc.innova_cotizacion_obra"/>
+                                    </div>
+                                </td>
+                                <td class="cot-meta-block" style="text-align: right;">
+                                    <div><span class="cot-info-label">Numero:</span> <b><span t-field="doc.name"/></b></div>
+                                    <div t-if="cfg.show_revision">
+                                        <span class="cot-info-label">Revision:</span> Rev. <span t-field="doc.innova_cotizacion_revision"/>
+                                    </div>
+                                    <div><span class="cot-info-label">Fecha:</span> <span t-field="doc.date_order" t-options='{"widget": "date"}'/></div>
+                                    <div t-if="cfg.show_validity and doc.validity_date">
+                                        <span class="cot-info-label">Vigente hasta:</span> <strong><span t-field="doc.validity_date" t-options='{"widget": "date"}'/></strong>
+                                    </div>
+                                    <div><span class="cot-info-label">Asesor:</span> <span t-field="doc.user_id.name"/></div>
+                                    <div t-if="cfg.show_qr and doc.innova_cotizacion_trace_hash">
+                                        <span class="cot-info-label">Hash QR:</span> <span t-esc="doc.innova_cotizacion_trace_hash" style="font-size:8px; color:#0369a1;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="cot-main">
+                            <thead>
+                                <tr>
+                                    <th style="width:3%">Item</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:7%">Ubicacion</th>
+                                    <th style="width:8%">Tipologia</th>
+                                    <th style="width:19%">Descripcion</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:7%">Sistema</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:6%">Color</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:10%">Accesorios</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:10%">Vidrio</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:4%">Tono</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:4%">Ancho</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:4%">Alto</th>
+                                    <th t-if="cfg.show_technical_columns" style="width:4%">M2/U</th>
+                                    <th style="width:3%">Cant</th>
+                                    <th t-if="cfg.show_unit_price" style="width:6%">P. Unit</th>
+                                    <th t-if="cfg.show_discount" style="width:4%">Desc%</th>
+                                    <th t-if="cfg.show_m2_column" style="width:4%">Tot M2</th>
+                                    <th style="width:7%">Importe</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="n" t-value="1"/>
+                                <t t-foreach="location_groups" t-as="group">
+                                    <t t-if="cfg.group_by_location">
+                                        <tr class="cot-location-header">
+                                            <td t-att-colspan="17">
+                                                <i class="fa fa-map-marker"/> UBICACION: <t t-esc="group['location_name']"/>
+                                                <t t-if="cfg.show_ubicacion_tipo and group['tipo']">
+                                                    <div class="cot-loc-meta">
+                                                        <strong>Tipo:</strong> <t t-esc="group['tipo']"/>
+                                                        <t t-if="group['caracts']"> | <strong>Caracteristicas:</strong> <t t-esc="group['caracts']"/></t>
+                                                    </div>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="group['lines']" t-as="line">
+                                        <tr>
+                                            <td><t t-esc="n"/></td>
+                                            <td t-if="cfg.show_technical_columns" style="font-size:8px; font-weight:bold;">
+                                                <t t-esc="line._get_cotizacion_location_name()"/>
+                                            </td>
+                                            <td style="background:#fff;padding:2px;">
+                                                <div class="cot-svgbox" t-attf-style="height: {{cfg.svg_height_px}}px;">
+                                                    <t t-if="cfg.show_svg">
+                                                        <t t-if="line.innova_cot_svg_final">
+                                                            <t t-out="line.innova_cot_svg_final"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span style="color:#aaa;font-size:8px;">N/A</span>
+                                                        </t>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span style="font-size:7px;"><t t-esc="line._get_cotizacion_typology_name()"/></span>
+                                                    </t>
+                                                </div>
+                                            </td>
+                                            <td class="cot-left" style="font-size:7.5px;">
+                                                <t t-esc="line._format_description_short(desc_max)"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns" style="font-size:8px;">
+                                                <t t-esc="line._get_cotizacion_serie_name()"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns" style="font-size:8px;">
+                                                <t t-set="c_info" t-value="line._get_cotizacion_color_info()"/>
+                                                <span t-if="c_info.get('hex')" t-attf-style="display:inline-block;width:8px;height:8px;border:1px solid #475569;vertical-align:middle;margin-right:3px;background-color:{{c_info['hex']}};"/>
+                                                <t t-esc="c_info.get('name') or line._get_innova_val('innova_color_id')"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns" class="cot-left" style="font-size:7px;">
+                                                <t t-esc="line._get_cotizacion_recipe_names('herraje')"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns" class="cot-left" style="font-size:7px;">
+                                                <t t-esc="line._get_cotizacion_recipe_names('vidrio')"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns" style="font-size:8px;">
+                                                <t t-esc="line._get_cotizacion_glass_tone()"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns">
+                                                <t t-esc="line._get_innova_val('innova_width', 0.0)"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns">
+                                                <t t-esc="line._get_innova_val('innova_height', 0.0)"/>
+                                            </td>
+                                            <td t-if="cfg.show_technical_columns">
+                                                <span t-esc="'%.2f' % line._get_cotizacion_m2()"/>
+                                            </td>
+                                            <td><span t-esc="int(line.product_uom_qty)"/></td>
+                                            <td t-if="cfg.show_unit_price"><span t-field="line.price_unit"/></td>
+                                            <td t-if="cfg.show_discount"><span t-esc="'%.1f' % (line.discount or 0.0)"/></td>
+                                            <td t-if="cfg.show_m2_column">
+                                                <span t-esc="'%.2f' % (line._get_cotizacion_m2() * line.product_uom_qty)"/>
+                                            </td>
+                                            <td class="cot-right"><span t-field="line.price_subtotal"/></td>
+                                        </tr>
+                                        <t t-set="n" t-value="n + 1"/>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Resumen de Ingenieria OP 2.1 + Tabla de Totales -->
+                        <div style="width: 100%; overflow: hidden; margin-top: 6px;">
+                            <div t-if="cfg.show_engineering_summary" class="cot-op21-box">
+                                <div class="cot-op21-title">
+                                    <i class="fa fa-cogs"/> Resumen Tecnico de Ingenieria (Estándar Innova 2.1)
+                                </div>
+                                <div>
+                                    <b>Unidades de Cerramiento:</b> <t t-esc="op21['total_units']"/> pzs |
+                                    <b>Superficie Total Acristalada:</b> <t t-esc="'%.2f' % op21['total_m2']"/> m² |
+                                    <b>Peso Estimado Cristales:</b> <t t-esc="'%.2f' % op21['total_glass_kg']"/> kg
+                                </div>
+                                <div style="margin-top: 2px; color: #475569;">
+                                    <b>Burlete EPDM Total:</b> <t t-esc="'%.2f' % op21['total_gasket_m']"/> m |
+                                    <b>Felpa Hermetizante Total:</b> <t t-esc="'%.2f' % op21['total_felpa_m']"/> m |
+                                    <b>Escuadras de Traccion:</b> <t t-esc="op21['total_brackets']"/> pzs
+                                </div>
+                                <div t-if="op21.get('has_compound_lines')" style="margin-top: 2px; color: #1e293b;">
+                                    <b>Ventanas Compuestas — Paños:</b> <t t-esc="op21.get('compound_total_panes', 0)"/> |
+                                    <b>Vidrio Compuesto:</b> <t t-esc="'%.2f' % op21.get('compound_total_glass_m2', 0.0)"/> m²
+                                </div>
+                            </div>
+
+                            <table class="cot-totals">
+                                <tr>
+                                    <td class="cot-right">SUBTOTAL</td>
+                                    <td class="cot-right" style="width:32%;"><span t-field="doc.amount_untaxed"/></td>
+                                </tr>
+                                <tr t-if="cfg.show_iva_breakdown">
+                                    <td class="cot-right">IVA (13%)</td>
+                                    <td class="cot-right"><span t-field="doc.amount_tax"/></td>
+                                </tr>
+                                <tr class="cot-grand">
+                                    <td class="cot-right">TOTAL</td>
+                                    <td class="cot-right"><span t-field="doc.amount_total"/></td>
+                                </tr>
+                                <tr t-if="cfg.show_m2_column">
+                                    <td class="cot-right">SUPERFICIE TOTAL</td>
+                                    <td class="cot-right"><span t-esc="'%.2f' % doc.get_innova_cotizacion_total_m2()"/> m²</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="clear: both;"/>
+
+                        <div style="font-size:9px;margin-top:8px;" t-if="cfg.show_amount_words">
+                            <p style="margin: 2px 0;"><b>Son: </b><span t-esc="doc.get_innova_cotizacion_amount_words()"/></p>
+                        </div>
+
+                        <table class="cot-footer-info">
+                            <tr>
+                                <td class="cot-footer-block">
+                                    <strong><i class="fa fa-calendar-check-o"/> Condiciones Comerciales y Validez</strong>
+                                    <t t-foreach="doc._get_cotizacion_conditions()" t-as="cond">
+                                        <div><b><t t-esc="cond[0]"/>:</b> <t t-esc="cond[1]"/></div>
+                                    </t>
+                                </td>
+                                <td class="cot-footer-block" style="background:#f0fdf4; border-color:#86efac;">
+                                    <strong><i class="fa fa-info-circle"/> Notas Legales y Cuentas</strong>
+                                    <div t-esc="cfg.footer_legal_text" style="font-size:8px;"/>
+                                    <div t-if="cfg.show_bank_accounts and doc.get_innova_cotizacion_bank_accounts()" class="cot-bank" style="margin-top:6px;">
+                                        <b>Cuentas para deposito:</b>
+                                        <t t-foreach="doc.get_innova_cotizacion_bank_accounts()" t-as="bank">
+                                            <div><span t-field="bank.bank_id.name"/> - <span t-field="bank.acc_number"/></div>
+                                        </t>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Bloque de Codigo QR de Trazabilidad Parametrizable (Dual: Vector SVG Nativo o PNG Base64) -->
+                        <div t-if="cfg.show_qr"
+                             t-attf-style="text-align: {{cfg.qr_position or 'left'}}; margin-top: 12px;">
+                            <div class="cot-qr-container">
+                                <t t-if="cfg.qr_render_format != 'svg_inline'">
+                                    <img t-att-src="image_data_uri(doc.get_innova_cotizacion_qr_b64())"
+                                         t-attf-style="width:{{qr_sz}}px;height:{{qr_sz}}px;display:block;margin:0 auto;" alt="QR"/>
+                                </t>
+                                <t t-else="">
+                                    <div style="margin:0 auto;display:inline-block;">
+                                        <t t-out="doc._get_innova_cotizacion_qr_svg()"/>
+                                    </div>
+                                </t>
+                                <div class="cot-qr-label">
+                                    <t t-esc="cfg.qr_custom_legend or 'Trazabilidad 540 Innova'"/>
+                                </div>
+                                <div class="cot-qr-hash">
+                                    <span t-esc="doc.name"/> | <span t-esc="doc.innova_cotizacion_trace_hash"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="clear:both;"/>
+                        <div class="cot-sign" style="float:right;">
+                            <t t-if="doc.innova_cotizacion_firma_image">
+                                <img class="cot-sign-img" t-att-src="image_data_uri(doc.innova_cotizacion_firma_image)" alt="Firma"/>
+                            </t>
+                            <div class="cot-sign-line">
+                                <b><span t-field="doc.user_id.name"/></b><br/>Asesor Comercial
+                            </div>
+                        </div>
+
+                        <div t-if="cfg.show_customer_signature" class="cot-sign" style="float:left;">
+                            <div class="cot-sign-line">
+                                <b>Firma de Aceptacion y Conformidad</b><br/><span t-field="doc.partner_id.name"/>
+                            </div>
+                        </div>
+                        <div style="clear:both;"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_saleorder_document_innova_ext" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='informations']" position="inside">
+            <div class="col-auto mw-100 mb-2" t-if="doc.innova_cotizacion_revision">
+                <strong>Revision:</strong>
+                <p class="m-0" t-field="doc.innova_cotizacion_revision"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-set="cfgx" t-value="doc._get_innova_cotizacion_config()"/>
+            <div t-if="cfgx.show_watermark and doc.state in ('draft','sent')"
+                 style="position:absolute;top:42%;left:22%;font-size:62px;color:#00000012;transform:rotate(-28deg);font-weight:bold;letter-spacing:8px;">BORRADOR</div>
+            <div t-if="cfgx.show_watermark and doc.state == 'cancel'"
+                 style="position:absolute;top:42%;left:22%;font-size:62px;color:#00000012;transform:rotate(-28deg);font-weight:bold;letter-spacing:8px;">ANULADO</div>
+            <div t-if="cfgx.show_amount_words" style="margin-top:10px;font-size:9px;">
+                <b>Son: </b><span t-esc="doc.get_innova_cotizacion_amount_words()"/>
+            </div>
+            <div t-if="cfgx.show_qr" style="margin-top:8px;text-align:right;">
+                <div style="display:inline-block;text-align:center;">
+                    <t t-if="cfgx.qr_render_format != 'svg_inline'">
+                        <img t-att-src="image_data_uri(doc.get_innova_cotizacion_qr_b64())" style="width:80px;height:80px;" alt="QR"/>
+                    </t>
+                    <t t-else="">
+                        <div style="margin:0 auto;display:inline-block;">
+                            <t t-out="doc._get_innova_cotizacion_qr_svg()"/>
+                        </div>
+                    </t>
+                    <div style="font-size:8px;color:#64748b;"><span t-esc="doc.innova_cotizacion_trace_hash"/></div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+<!-- ========================================================================= -->
+    <!-- REPORTE 2: COTIZACIÓN TÉCNICA COMERCIAL (DISEÑO EJECUTIVO POR ABERTURA)   -->
+    <!-- ========================================================================= -->
+    <template id="report_cotizacion_tecnica_comercial_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="o" t-value="doc"/>
+                <t t-call="web.basic_layout">
+                    <t t-set="cfg" t-value="doc._get_innova_cotizacion_config()"/>
+                    <t t-set="tc_data" t-value="doc.get_innova_tc_pages_data()"/>
+                    <t t-set="p_color" t-value="cfg.primary_color_hex or '#1e40af'"/>
+                    <t t-set="qr_sz" t-value="cfg.qr_size_px or 80"/>
+                    <style>
+                        .tc-doc {
+                            font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif !important;
+                            font-size: 9.5px;
+                            color: #1e293b;
+                            line-height: 1.35;
+                        }
+                        .tc-doc * {
+                            font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif !important;
+                            box-sizing: border-box;
+                        }
+                        .tc-page-sheet {
+                            width: 100%;
+                            position: relative;
+                            padding-bottom: 6px;
+                        }
+                        .tc-page-break {
+                            page-break-before: always;
+                        }
+                        /* Cabecera Corporativa */
+                        .tc-header-tbl {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 6px;
+                        }
+                        .tc-header-tbl td {
+                            vertical-align: middle;
+                        }
+                        .tc-main-title {
+                            font-size: 16px;
+                            font-weight: 800;
+                            color: <t t-esc="p_color"/>;
+                            text-transform: uppercase;
+                            letter-spacing: 0.4px;
+                            margin-bottom: 3px;
+                        }
+                        .tc-sub-title {
+                            font-size: 11px;
+                            font-weight: 700;
+                            color: #334155;
+                        }
+                        .tc-comp-name {
+                            font-size: 11px;
+                            font-weight: 800;
+                            color: <t t-esc="p_color"/>;
+                            text-transform: uppercase;
+                        }
+                        .tc-comp-tag {
+                            font-size: 8.5px;
+                            color: #475569;
+                        }
+                        .tc-comp-meta {
+                            font-size: 8px;
+                            color: #64748b;
+                        }
+                        .tc-blue-rule {
+                            height: 2px;
+                            background-color: <t t-esc="p_color"/>;
+                            width: 100%;
+                            margin: 4px 0 10px 0;
+                        }
+                        /* Ficha de Datos del Cliente (Pagina 1) */
+                        .tc-client-box {
+                            width: 100%;
+                            background-color: #f8fafc;
+                            border: 1px solid #cbd5e1;
+                            border-radius: 7px;
+                            padding: 9px 12px;
+                            margin-bottom: 12px;
+                        }
+                        .tc-client-grid {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .tc-client-grid td {
+                            padding: 2px 4px;
+                            font-size: 9px;
+                            vertical-align: top;
+                        }
+                        .tc-lbl {
+                            font-weight: 700;
+                            color: #334155;
+                            width: 18%;
+                            white-space: nowrap;
+                        }
+                        .tc-val {
+                            color: #0f172a;
+                            width: 32%;
+                        }
+                        .tc-fiscal-ok {
+                            font-weight: 800;
+                            color: #15803d;
+                        }
+                        /* Tarjeta Tecnica por Abertura */
+                        .tc-item-card {
+                            width: 100%;
+                            border: 1px solid #cbd5e1;
+                            border-radius: 7px;
+                            background-color: #ffffff;
+                            margin-bottom: 12px;
+                            overflow: hidden;
+                            page-break-inside: avoid;
+                        }
+                        .tc-item-bar {
+                            width: 100%;
+                            background-color: #e2e8f0;
+                            border-bottom: 1px solid #cbd5e1;
+                            padding: 5px 10px;
+                        }
+                        .tc-item-bar-tbl {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .tc-item-bar-title {
+                            font-size: 10.5px;
+                            font-weight: 800;
+                            color: #0f172a;
+                        }
+                        .tc-view-pill {
+                            display: inline-block;
+                            background-color: #dbeafe;
+                            color: <t t-esc="p_color"/>;
+                            border: 1px solid #93c5fd;
+                            border-radius: 10px;
+                            padding: 2px 10px;
+                            font-size: 8px;
+                            font-weight: 800;
+                            text-transform: uppercase;
+                        }
+                        .tc-item-body-tbl {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .tc-item-svg-col {
+                            width: 42%;
+                            padding: 10px;
+                            vertical-align: middle;
+                            text-align: center;
+                        }
+                        .tc-svg-frame {
+                            border: 1px solid #cbd5e1;
+                            border-radius: 6px;
+                            background-color: #ffffff;
+                            padding: 8px;
+                            min-height: 175px;
+                        }
+                        .tc-item-spec-col {
+                            width: 58%;
+                            padding: 10px 12px 10px 4px;
+                            vertical-align: top;
+                        }
+                        .tc-typo-price-tbl {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 6px;
+                            border-bottom: 1px solid #e2e8f0;
+                            padding-bottom: 4px;
+                        }
+                        .tc-typo-title {
+                            font-size: 12px;
+                            font-weight: 800;
+                            color: #0f172a;
+                            text-align: left;
+                        }
+                        .tc-item-price {
+                            font-size: 13px;
+                            font-weight: 800;
+                            color: <t t-esc="p_color"/>;
+                            text-align: right;
+                            white-space: nowrap;
+                        }
+                        .tc-spec-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .tc-spec-table td {
+                            padding: 3px 4px;
+                            border-bottom: 1px solid #f1f5f9;
+                            font-size: 9px;
+                            vertical-align: top;
+                        }
+                        .tc-spec-k {
+                            width: 28%;
+                            font-weight: 700;
+                            color: #475569;
+                        }
+                        .tc-spec-v {
+                            width: 72%;
+                            color: #0f172a;
+                        }
+                        .tc-obs-footer {
+                            background-color: #f8fafc;
+                            border-top: 1px solid #e2e8f0;
+                            padding: 6px 12px;
+                        }
+                        .tc-obs-title {
+                            font-size: 7.5px;
+                            font-weight: 800;
+                            color: #475569;
+                            text-transform: uppercase;
+                            margin-bottom: 2px;
+                        }
+                        .tc-obs-text {
+                            font-size: 8.5px;
+                            color: #1e293b;
+                        }
+                        /* Pagina Final de Resumen Economico */
+                        .tc-summary-banner {
+                            width: 100%;
+                            background-color: #f8fafc;
+                            border: 1px solid #cbd5e1;
+                            border-radius: 7px;
+                            padding: 9px 12px;
+                            margin-bottom: 12px;
+                        }
+                        .tc-sec-heading {
+                            font-size: 10px;
+                            font-weight: 800;
+                            color: <t t-esc="p_color"/>;
+                            text-transform: uppercase;
+                            margin-bottom: 6px;
+                        }
+                        .tc-box-card {
+                            width: 100%;
+                            border: 1px solid #cbd5e1;
+                            border-radius: 7px;
+                            background-color: #ffffff;
+                            padding: 10px 12px;
+                            margin-bottom: 12px;
+                        }
+                        .tc-econ-tbl {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+                        .tc-econ-tbl td {
+                            padding: 4px 2px;
+                            font-size: 9.5px;
+                        }
+                        .tc-total-bar {
+                            background-color: #dbeafe;
+                            border: 1px solid #93c5fd;
+                            border-radius: 5px;
+                            padding: 7px 10px;
+                            margin-top: 6px;
+                        }
+                        .tc-fiscal-bar {
+                            background-color: #dcfce7;
+                            border: 1px solid #86efac;
+                            border-radius: 5px;
+                            padding: 5px 10px;
+                            margin-top: 6px;
+                            color: #166534;
+                            font-weight: 800;
+                            font-size: 8.5px;
+                            text-align: center;
+                        }
+                        /* Pie de pagina por hoja */
+                        .tc-page-footer {
+                            width: 100%;
+                            border-top: 1px solid #cbd5e1;
+                            padding-top: 5px;
+                            margin-top: 10px;
+                            font-size: 8px;
+                            color: #64748b;
+                        }
+                    </style>
+
+                    <div class="page tc-doc">
+                        <!-- ======================================================= -->
+                        <!-- PAGINAS 1..N: FICHA DE CLIENTE + TARJETAS POR ABERTURA   -->
+                        <!-- ======================================================= -->
+                        <t t-foreach="tc_data['item_pages']" t-as="p_info">
+                            <div t-attf-class="tc-page-sheet {{ 'tc-page-break' if p_info['page_no'] &gt; 1 else '' }}">
+                                <!-- Cabecera Superior -->
+                                <table class="tc-header-tbl">
+                                    <tr>
+                                        <td style="width: 24%; text-align: left;">
+                                            <img t-if="cfg.show_logo and doc.company_id.logo"
+                                                 t-att-src="image_data_uri(doc.company_id.logo)"
+                                                 style="max-height: 55px; max-width: 150px;" alt="Logo"/>
+                                        </td>
+                                        <td style="width: 44%; text-align: left; padding-left: 6px;">
+                                            <div class="tc-main-title">COTIZACIÓN TÉCNICA COMERCIAL</div>
+                                            <div class="tc-sub-title"><t t-esc="p_info['subtitle']"/></div>
+                                        </td>
+                                        <td style="width: 32%; text-align: right;">
+                                            <div class="tc-comp-name"><t t-esc="doc.company_id.name"/></div>
+                                            <div class="tc-comp-tag"><t t-esc="cfg.tc_company_tagline or 'Soluciones en aluminio, PVC y vidrio'"/></div>
+                                            <div class="tc-comp-meta">
+                                                <t t-if="doc.company_id.vat">NIT <t t-esc="doc.company_id.vat"/></t>
+                                                <t t-if="doc.company_id.phone"> | Tel. <t t-esc="doc.company_id.phone"/></t>
+                                                <t t-if="doc.company_id.email"> | <t t-esc="doc.company_id.email"/></t>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <div class="tc-blue-rule"/>
+
+                                <!-- Ficha del Cliente (Solo en Pagina 1) -->
+                                <t t-if="p_info['page_type'] == 'first'">
+                                    <div class="tc-client-box">
+                                        <table class="tc-client-grid">
+                                            <tr>
+                                                <td class="tc-lbl">Cliente:</td>
+                                                <td class="tc-val"><span t-field="doc.partner_id.name"/></td>
+                                                <td class="tc-lbl">Fecha:</td>
+                                                <td class="tc-val"><span t-field="doc.date_order" t-options='{"widget": "date"}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tc-lbl">Proyecto / Obra:</td>
+                                                <td class="tc-val"><t t-esc="doc.innova_cotizacion_obra or doc.client_order_ref or '-'"/></td>
+                                                <td class="tc-lbl">Válida hasta:</td>
+                                                <td class="tc-val"><span t-field="doc.validity_date" t-options='{"widget": "date"}'/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tc-lbl">Ubicación:</td>
+                                                <td class="tc-val"><t t-esc="doc.innova_cotizacion_ubicacion_obra or doc.partner_id.city or doc.company_id.city or 'Santa Cruz de la Sierra'"/></td>
+                                                <td class="tc-lbl">Asesor comercial:</td>
+                                                <td class="tc-val"><span t-field="doc.user_id.name"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tc-lbl">Cotización:</td>
+                                                <td class="tc-val"><b><span t-field="doc.name"/></b></td>
+                                                <td class="tc-lbl">Moneda:</td>
+                                                <td class="tc-val"><t t-esc="tc_data['currency_label']"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tc-lbl">Revisión:</td>
+                                                <td class="tc-val">Rev. <span t-field="doc.innova_cotizacion_revision"/></td>
+                                                <td class="tc-lbl">Condición fiscal:</td>
+                                                <td class="tc-val tc-fiscal-ok"><t t-esc="tc_data['fiscal_short']"/></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </t>
+
+                                <!-- Tarjetas de Items de la Pagina -->
+                                <t t-foreach="p_info['lines']" t-as="item_entry">
+                                    <t t-set="line" t-value="item_entry['line']"/>
+                                    <t t-set="item_idx" t-value="item_entry['idx']"/>
+                                    <t t-set="item_code" t-value="line._get_tc_item_code(item_idx)"/>
+                                    <t t-set="unit_m2" t-value="line._get_cotizacion_m2()"/>
+                                    <t t-set="tot_m2" t-value="unit_m2 * (line.product_uom_qty or 1.0)"/>
+                                    <div class="tc-item-card">
+                                        <!-- Barra Gris Azulada Superior -->
+                                        <div class="tc-item-bar">
+                                            <table class="tc-item-bar-tbl">
+                                                <tr>
+                                                    <td style="text-align: left;" class="tc-item-bar-title">
+                                                        ÍTEM <t t-esc="'%02d' % item_idx"/> | <t t-esc="item_code"/> | <t t-esc="line._get_cotizacion_location_name()"/>
+                                                    </td>
+                                                    <td style="text-align: right;">
+                                                        <span class="tc-view-pill"><t t-esc="line._get_tc_view_label()"/></span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+
+                                        <!-- Cuerpo 2 Columnas: Croquis SVG + Especificaciones Tecnicas -->
+                                        <table class="tc-item-body-tbl">
+                                            <tr>
+                                                <td class="tc-item-svg-col">
+                                                    <div class="tc-svg-frame">
+                                                        <t t-out="line._get_tc_clean_svg()"/>
+                                                    </div>
+                                                </td>
+                                                <td class="tc-item-spec-col">
+                                                    <table class="tc-typo-price-tbl">
+                                                        <tr>
+                                                            <td class="tc-typo-title"><t t-esc="line._get_tc_title()"/></td>
+                                                            <td class="tc-item-price"><t t-esc="doc.format_tc_money(line.price_subtotal)"/></td>
+                                                        </tr>
+                                                    </table>
+                                                    <table class="tc-spec-table">
+                                                        <tr>
+                                                            <td class="tc-spec-k">Código:</td>
+                                                            <td class="tc-spec-v"><t t-esc="item_code"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">Sistema:</td>
+                                                            <td class="tc-spec-v"><t t-esc="line._get_cotizacion_serie_name() or '-'"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">Color:</td>
+                                                            <td class="tc-spec-v">
+                                                                <t t-set="tc_cinfo" t-value="line._get_cotizacion_color_info()"/>
+                                                                <span t-if="tc_cinfo.get('hex')" t-attf-style="display:inline-block;width:9px;height:9px;border:1px solid #475569;vertical-align:middle;margin-right:4px;background-color:{{tc_cinfo['hex']}};"/>
+                                                                <t t-esc="tc_cinfo.get('name') or line._get_innova_val('innova_color_id') or 'Estándar'"/>
+                                                            </td>
+                                                        </tr>
+                                                        <t t-set="tc_comp" t-value="line._get_compound_info()"/>
+                                                        <tr t-if="tc_comp.get('is_compound')">
+                                                            <td class="tc-spec-k">Composición:</td>
+                                                            <td class="tc-spec-v">
+                                                                <t t-esc="tc_comp.get('summary') or tc_comp.get('template_name') or 'Ventana Compuesta'"/>
+                                                                <t t-if="tc_comp.get('panes')"> (<t t-esc="tc_comp['panes']"/> paños<t t-if="tc_comp.get('glass_m2')">, <t t-esc="doc.format_tc_number(tc_comp['glass_m2'], 2)"/> m²</t>)</t>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">Vidrio:</td>
+                                                            <td class="tc-spec-v"><t t-esc="line._get_cotizacion_recipe_names('vidrio') or line._get_cotizacion_glass_tone()"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">Accesorios:</td>
+                                                            <td class="tc-spec-v"><t t-esc="line._get_cotizacion_recipe_names('herraje') or 'Kit de herrajes estándar del sistema'"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">Cantidad:</td>
+                                                            <td class="tc-spec-v"><t t-esc="int(line.product_uom_qty or 1)"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">m²/unidad:</td>
+                                                            <td class="tc-spec-v"><t t-esc="doc.format_tc_number(unit_m2, 2)"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="tc-spec-k">m² total:</td>
+                                                            <td class="tc-spec-v"><t t-esc="doc.format_tc_number(tot_m2, 2)"/></td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Franja Inferior: Observacion del Item -->
+                                        <div class="tc-obs-footer">
+                                            <div class="tc-obs-title">OBSERVACIÓN DEL ÍTEM</div>
+                                            <div class="tc-obs-text"><t t-esc="line._get_tc_observation()"/></div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Pie de Pagina -->
+                                <table class="tc-page-footer">
+                                    <tr>
+                                        <td style="text-align: left;">
+                                            <t t-esc="doc.company_id.name"/> | <t t-esc="doc.company_id.city or 'Santa Cruz de la Sierra'"/> - <t t-esc="doc.company_id.country_id.name or 'Bolivia'"/><br/>
+                                            <t t-esc="cfg.tc_footer_legend or 'Cotización sujeta a verificación final de medidas antes de fabricación.'"/>
+                                        </td>
+                                        <td style="text-align: right; vertical-align: bottom;">
+                                            Página <t t-esc="p_info['page_no']"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+
+                        <!-- ======================================================= -->
+                        <!-- ULTIMA PAGINA: RESUMEN ECONOMICO Y CONDICIONES          -->
+                        <!-- ======================================================= -->
+                        <div class="tc-page-sheet tc-page-break">
+                            <!-- Cabecera Superior -->
+                            <table class="tc-header-tbl">
+                                <tr>
+                                    <td style="width: 24%; text-align: left;">
+                                        <img t-if="cfg.show_logo and doc.company_id.logo"
+                                             t-att-src="image_data_uri(doc.company_id.logo)"
+                                             style="max-height: 55px; max-width: 150px;" alt="Logo"/>
+                                    </td>
+                                    <td style="width: 44%; text-align: left; padding-left: 6px;">
+                                        <div class="tc-main-title">COTIZACIÓN TÉCNICA COMERCIAL</div>
+                                        <div class="tc-sub-title"><t t-esc="tc_data['summary_subtitle']"/></div>
+                                    </td>
+                                    <td style="width: 32%; text-align: right;">
+                                        <div class="tc-comp-name"><t t-esc="doc.company_id.name"/></div>
+                                        <div class="tc-comp-tag"><t t-esc="cfg.tc_company_tagline or 'Soluciones en aluminio, PVC y vidrio'"/></div>
+                                        <div class="tc-comp-meta">
+                                            <t t-if="doc.company_id.vat">NIT <t t-esc="doc.company_id.vat"/></t>
+                                            <t t-if="doc.company_id.phone"> | Tel. <t t-esc="doc.company_id.phone"/></t>
+                                            <t t-if="doc.company_id.email"> | <t t-esc="doc.company_id.email"/></t>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="tc-blue-rule"/>
+
+                            <!-- Bloque Resumen del Proyecto -->
+                            <div class="tc-summary-banner">
+                                <div class="tc-sec-heading" style="margin-bottom: 3px;">RESUMEN DEL PROYECTO</div>
+                                <div style="font-size: 10px; font-weight: 800; color: #0f172a; margin-bottom: 2px;">
+                                    Unidades: <t t-esc="tc_data['total_units']"/> pzs | Superficie total: <t t-esc="doc.format_tc_number(tc_data['total_m2'], 2)"/> m²
+                                </div>
+                                <div style="font-size: 8.5px; color: #475569;">
+                                    Sistemas y acabados conforme a los ítems detallados en esta propuesta.
+                                </div>
+                            </div>
+
+                            <!-- Cuerpo 2 Columnas: Resumen Economico + Forma de Pago (Izq) | Condiciones + Incluye/No Incluye + Aceptacion (Der) -->
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <!-- Columna Izquierda (48%) -->
+                                    <td style="width: 48%; vertical-align: top; padding-right: 8px;">
+                                        <div class="tc-box-card">
+                                            <div class="tc-sec-heading">RESUMEN ECONÓMICO</div>
+                                            <table class="tc-econ-tbl">
+                                                <tr>
+                                                    <td style="color: #334155; font-weight: 700;">Subtotal</td>
+                                                    <td style="text-align: right; font-weight: 700;"><t t-esc="doc.format_tc_money(tc_data['subtotal_bruto'])"/></td>
+                                                </tr>
+                                                <tr t-if="tc_data['descuento_comercial'] &gt; 0">
+                                                    <td style="color: #475569;">Descuento comercial</td>
+                                                    <td style="text-align: right; color: #dc2626;">- <t t-esc="doc.format_tc_money(tc_data['descuento_comercial'])"/></td>
+                                                </tr>
+                                                <tr t-if="tc_data['descuento_comercial'] &gt; 0" style="border-top: 1px solid #e2e8f0;">
+                                                    <td style="color: #334155; font-weight: 700;">Subtotal después de descuento</td>
+                                                    <td style="text-align: right; font-weight: 700;"><t t-esc="doc.format_tc_money(tc_data['subtotal_neto'])"/></td>
+                                                </tr>
+                                                <tr style="border-top: 1px solid #e2e8f0;">
+                                                    <td style="color: #334155; font-weight: 700;">IVA 13%</td>
+                                                    <td style="text-align: right; font-weight: 700;"><t t-esc="doc.format_tc_money(tc_data['iva_amount'])"/></td>
+                                                </tr>
+                                            </table>
+
+                                            <div class="tc-total-bar">
+                                                <table style="width: 100%; border-collapse: collapse;">
+                                                    <tr>
+                                                        <td style="font-size: 10.5px; font-weight: 800; color: #1e3a8a;">TOTAL FACTURADO</td>
+                                                        <td style="font-size: 12px; font-weight: 800; color: #1e3a8a; text-align: right;">
+                                                            <t t-esc="doc.format_tc_money(tc_data['total_facturado'])"/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+
+                                            <div class="tc-fiscal-bar">
+                                                <t t-esc="tc_data['fiscal_banner']"/>
+                                            </div>
+                                        </div>
+
+                                        <div class="tc-box-card">
+                                            <div class="tc-sec-heading">FORMA DE PAGO</div>
+                                            <table class="tc-econ-tbl">
+                                                <t t-foreach="tc_data['payment_schedule']" t-as="p_row">
+                                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                                        <td style="padding: 5px 2px; color: #334155;">• <t t-esc="p_row['label']"/></td>
+                                                        <td style="padding: 5px 2px; text-align: right; font-weight: 700; color: #0f172a; white-space: nowrap;">
+                                                            <t t-esc="doc.format_tc_money(p_row['amount'])"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </table>
+                                        </div>
+                                    </td>
+
+                                    <!-- Columna Derecha (52%) -->
+                                    <td style="width: 52%; vertical-align: top; padding-left: 8px;">
+                                        <div class="tc-box-card">
+                                            <div class="tc-sec-heading">CONDICIONES COMERCIALES</div>
+                                            <t t-foreach="tc_data['cond_lines']" t-as="c_line">
+                                                <div style="margin-bottom: 4px; font-size: 9px; color: #334155;">
+                                                    • <t t-esc="c_line"/>
+                                                </div>
+                                            </t>
+                                        </div>
+
+                                        <!-- Sub-tarjetas Lado a Lado: INCLUYE / NO INCLUYE -->
+                                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
+                                            <tr>
+                                                <td style="width: 50%; vertical-align: top; padding-right: 5px;">
+                                                    <div class="tc-box-card" style="margin-bottom: 0; min-height: 115px;">
+                                                        <div class="tc-sec-heading">INCLUYE</div>
+                                                        <t t-foreach="tc_data['inc_lines']" t-as="inc_l">
+                                                            <div style="margin-bottom: 3px; font-size: 8.5px; color: #334155;">• <t t-esc="inc_l"/></div>
+                                                        </t>
+                                                    </div>
+                                                </td>
+                                                <td style="width: 50%; vertical-align: top; padding-left: 5px;">
+                                                    <div class="tc-box-card" style="margin-bottom: 0; min-height: 115px;">
+                                                        <div class="tc-sec-heading" style="color: #dc2626;">NO INCLUYE, SALVO INDICACIÓN</div>
+                                                        <t t-foreach="tc_data['exc_lines']" t-as="exc_l">
+                                                            <div style="margin-bottom: 3px; font-size: 8.5px; color: #334155;">• <t t-esc="exc_l"/></div>
+                                                        </t>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Bloque Aceptacion y Firmas -->
+                                        <div class="tc-box-card">
+                                            <div class="tc-sec-heading">ACEPTACIÓN</div>
+                                            <div style="font-size: 8.5px; color: #475569; margin-bottom: 34px;">
+                                                <t t-esc="cfg.tc_acceptance_text or 'La propuesta podrá aceptarse mediante firma física o aprobación registrada en el sistema.'"/>
+                                            </div>
+                                            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                                                <tr>
+                                                    <td style="width: 48%; text-align: center; padding-right: 8px; vertical-align: bottom;">
+                                                        <div style="border-top: 1px solid #334155; padding-top: 4px; font-size: 8.5px; color: #334155;">
+                                                            Aceptación cliente
+                                                        </div>
+                                                    </td>
+                                                    <td style="width: 4%;"/>
+                                                    <td style="width: 48%; text-align: center; padding-left: 8px; vertical-align: bottom;">
+                                                        <t t-if="doc.innova_cotizacion_firma_image">
+                                                            <img t-att-src="image_data_uri(doc.innova_cotizacion_firma_image)"
+                                                                 style="max-height: 42px; max-width: 130px; display: block; margin: 0 auto 3px auto;" alt="Firma"/>
+                                                        </t>
+                                                        <div style="border-top: 1px solid #334155; padding-top: 4px; font-size: 8.5px; color: #334155;">
+                                                            Por <t t-esc="doc.company_id.name"/>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Codigo QR Opcional al Pie de la Pagina de Resumen -->
+                            <div t-if="cfg.show_qr" style="margin-top: 4px; text-align: right;">
+                                <div style="display: inline-block; text-align: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 10px;">
+                                    <t t-if="cfg.qr_render_format != 'svg_inline'">
+                                        <img t-att-src="image_data_uri(doc.get_innova_cotizacion_qr_b64())"
+                                             t-attf-style="width:{{qr_sz}}px;height:{{qr_sz}}px;display:block;margin:0 auto;" alt="QR"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div style="margin:0 auto;display:inline-block;">
+                                            <t t-out="doc._get_innova_cotizacion_qr_svg()"/>
+                                        </div>
+                                    </t>
+                                    <div style="font-size: 7px; color: #475569; margin-top: 2px; font-family: monospace !important;">
+                                        <span t-esc="doc.name"/> | <span t-esc="doc.innova_cotizacion_trace_hash"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pie de Pagina Final -->
+                            <table class="tc-page-footer">
+                                <tr>
+                                    <td style="text-align: left;">
+                                        <t t-esc="doc.company_id.name"/> | <t t-esc="doc.company_id.city or 'Santa Cruz de la Sierra'"/> - <t t-esc="doc.company_id.country_id.name or 'Bolivia'"/><br/>
+                                        <t t-esc="cfg.tc_footer_legend or 'Cotización sujeta a verificación final de medidas antes de fabricación.'"/>
+                                    </td>
+                                    <td style="text-align: right; vertical-align: bottom;">
+                                        Página <t t-esc="tc_data['summary_page_no']"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

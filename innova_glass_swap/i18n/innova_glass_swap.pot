@@ -1,0 +1,344 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* innova_glass_swap
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: info@540innova.com\n"
+"POT-Creation-Date: 2026-11-18 20:50+0000\n"
+"PO-Revision-Date: 2026-11-18 20:50+0000\n"
+"Last-Translator: 540 Innova <info@540innova.com>\n"
+"Language-Team: 540 Innova\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_glass_swap
+msgid "Asistente de Sustitución de Vidrios"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Línea de Sustitución de Vidrios"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Cambio de Vidrio desde Línea de Venta"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Registro de Sustitución de Vidrios"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Diseños a actualizar"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Filtrar por esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Vidrio nuevo (masivo)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Espesor masivo (mm)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sustituciones"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Elementos afectados"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Simulación de impacto"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Aplicar"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Compuesto"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Color Perfil"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Vidrio actual"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Vidrio nuevo"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Espesor (mm)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Diseño Compuesto"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Aplicar a todo el esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Fecha"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Usuario"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Diseño"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Vidrio anterior"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Espesor anterior (mm)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Espesor nuevo (mm)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Elementos"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Simple"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Impacto estimado (costo real por m² y peso):"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Antes"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Después"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Diferencia"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Variación de peso"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Tipo"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Área (m²)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Costo antes"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Costo después"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Var. Peso"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Los costos OP 2.1, Nesting 2D de planchas y precios de venta (no bloqueados) se recalcularán automáticamente al aplicar."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Seleccione al menos un diseño."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Seleccione un vidrio nuevo masivo."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Seleccione el esquema en Filtrar por esquema."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Marque al menos una línea con vidrio nuevo para simular."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Debe haber al menos una línea seleccionada."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "La línea %s no tiene vidrio nuevo."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "El producto %s no parece vidrio. Verifique categoría, nombre o código."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "El espesor debe estar entre 0.1 y 100 mm."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "No se actualizaron líneas. No hay coincidencias en los diseños."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sustitución de Vidrio Exitosa"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "%s elementos actualizados en %s diseños."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "La línea no tiene esquema técnico vinculado."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "El producto %s no parece vidrio."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Espesor fuera de rango (0.1 - 100 mm)."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "No se encontraron líneas o celdas de vidrio para cambiar."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "No se encontraron coincidencias de vidrio para actualizar en el esquema."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Vidrio actualizado"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "%s elementos recalculados en %s."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Historial de Sustituciones"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sin Diseños con Vidrio"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Esta cotización no tiene diseños con vidrio."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sustituir Vidrio en la Cotización"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sin esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "La línea no tiene esquema técnico."
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Cambiar Vidrio de la Línea"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Recargar líneas"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Asignar vidrio al esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Asignar vidrio a todos"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Marcar solo esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Marcar todos"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Desmarcar todos"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Limpiar"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sustituciones por esquema"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Simular impacto (sin aplicar)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Aplicar Sustitución"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Aplicar y Recalcular"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Cancelar"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Revertir Sustitución"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sustituir Vidrio"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Historial Vidrios"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Sustituir Vidrio (Todos los Diseños)"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Cambiar Vidrio"
+msgstr ""
+
+#. module: innova_glass_swap
+msgid "Historial de Sustitución de Vidrios"
+msgstr ""

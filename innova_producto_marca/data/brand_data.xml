@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+<record id="brand_alunasa" model="innova.product.brand">
+<field name="name">Alunasa</field>
+<field name="code">ALU</field>
+<field name="manufacturer">Aluminio Nacional S.A.</field>
+<field name="country_id" ref="base.bo"/>
+<field name="warranty_months">60</field>
+</record>
+<record id="brand_schueco" model="innova.product.brand">
+<field name="name">Schueco</field>
+<field name="code">SCH</field>
+<field name="manufacturer">Schueco International KG</field>
+<field name="country_id" ref="base.de"/>
+<field name="warranty_months">120</field>
+</record>
+<record id="brand_pgt" model="innova.product.brand">
+<field name="name">PGT</field>
+<field name="code">PGT</field>
+<field name="manufacturer">PGT Innovations</field>
+<field name="country_id" ref="base.us"/>
+<field name="warranty_months">120</field>
+</record>
+<record id="brand_saint_gobain" model="innova.product.brand">
+<field name="name">Saint-Gobain</field>
+<field name="code">SG</field>
+<field name="manufacturer">Saint-Gobain Glass</field>
+<field name="country_id" ref="base.fr"/>
+<field name="warranty_months">120</field>
+</record>
+</data>
+</odoo>

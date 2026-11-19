@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>540 Innova Pro - Campos Paramétricos de Inventario (Odoo 17)</title>
+</head>
+<body>
+
+<!-- 1. HERO / ENCABEZADO CORPORATIVO -->
+<section class="oe_container" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0f172a; padding: 20px 0;">
+    <div class="oe_row oe_spaced" style="background-color: #0f172a; color: #ffffff; border-radius: 14px; padding: 48px 32px; border: 2px solid #0284c7;">
+        <div class="row align-items-center">
+            <div class="col-lg-8 col-md-12" style="text-align: left;">
+                <span class="badge" style="background-color: #0284c7; color: #ffffff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.5px; text-transform: uppercase;">
+                    Odoo 17.0 Add-on Oficial para 540 Innova Pro Enterprise | v17.0.1.0.1
+                </span>
+                <h1 style="font-size: 36px; font-weight: 800; margin-top: 16px; margin-bottom: 14px; color: #ffffff; line-height: 1.2;">
+                    540 Innova Pro - Campos Paramétricos de Inventario y Matriz de Tipologías
+                </h1>
+                <h3 style="font-size: 18px; font-weight: 400; color: #bae6fd; margin-bottom: 24px; line-height: 1.5;">
+                    Clasificación Multidimensional de Insumos y Cerramientos: Serie (Sistema), Tipología Comercial, Tipo de Apertura, Nivel de Tráfico, Aleación / Código de Material y Código Único de Categoría con Autoclasificación de los 126 SKUs Reales.
+                </h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+                    <span style="background-color: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+                        <i class="fa fa-check-circle"></i> Licencia: OPL-1 (150.00 USD)
+                    </span>
+                    <span style="background-color: #1e293b; color: #4ade80; border: 1px solid #334155; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+                        <i class="fa fa-database"></i> Carga Automática CSV + Purga de Duplicados
+                    </span>
+                    <span style="background-color: #1e293b; color: #facc15; border: 1px solid #334155; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+                        <i class="fa fa-tags"></i> Clasifica los 126 SKUs (L20, L25, M60, M85, A85)
+                    </span>
+                    <span style="background-color: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+                        <i class="fa fa-globe"></i> Bilingüe (ES / EN)
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 text-center" style="margin-top: 20px;">
+                <div style="background-color: #1e293b; border: 2px solid #38bdf8; border-radius: 12px; padding: 24px; color: #ffffff;">
+                    <i class="fa fa-cubes" style="font-size: 48px; color: #38bdf8; margin-bottom: 12px;"></i>
+                    <h4 style="color: #ffffff; font-weight: 700; margin-bottom: 6px;">Inteligencia de Catálogo</h4>
+                    <p style="color: #94a3b8; font-size: 13px; margin-bottom: 14px;">
+                        Agrupe y filtre su inventario industrial por Serie, Tipología, Tipo de Apertura, Nivel de Tráfico y Aleación de Material.
+                    </p>
+                    <div style="background-color: #0369a1; color: #ffffff; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px;">
+                        Autor: 540 Innova<br/>
+                        <span style="font-size: 12px; font-weight: 400; color: #e0f2fe;">M.Sc. Ing. Hector Di Stasi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. ARQUITECTURA FUNCIONAL EN 4 PILARES -->
+<section class="oe_container" style="padding: 28px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="margin-bottom: 32px;">
+            <span style="background-color: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 12px; padding: 5px 14px; border-radius: 16px; text-transform: uppercase;">
+                Arquitectura Relacional Many2one
+            </span>
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 28px; margin-top: 10px; margin-bottom: 8px;">
+                Gobernanza de Datos Maestros en Inventario y Carpintería
+            </h2>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 col-md-6" style="margin-bottom: 20px;">
+                <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0284c7; border-radius: 10px; padding: 20px; height: 100%;">
+                    <span style="background-color: #0284c7; color: #ffffff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 6px;">PILAR 01</span>
+                    <h4 style="color: #0f172a; font-weight: 700; font-size: 16px; margin-top: 12px; margin-bottom: 8px;">Modelos Paramétricos</h4>
+                    <p style="color: #475569; font-size: 13px; line-height: 1.5; margin-bottom: 0;">
+                        Incorpora los modelos relacionales <code>product.tipo.apertura</code> y <code>product.nivel.trafico</code> vinculados a <code>product.tipologia</code> y <code>product.template</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6" style="margin-bottom: 20px;">
+                <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #0d9488; border-radius: 10px; padding: 20px; height: 100%;">
+                    <span style="background-color: #0d9488; color: #ffffff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 6px;">PILAR 02</span>
+                    <h4 style="color: #0f172a; font-weight: 700; font-size: 16px; margin-top: 12px; margin-bottom: 8px;">Motor CSV &amp; Anti-Duplicados</h4>
+                    <p style="color: #475569; font-size: 13px; line-height: 1.5; margin-bottom: 0;">
+                        El <code>post_init_hook</code> purga series/tipologías duplicadas y carga 43 tipologías comerciales para <code>L20</code>, <code>L25</code>, <code>M60</code>, <code>M85</code>, <code>A85</code>, <code>L15</code>, <code>RPT</code> y <code>USA</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6" style="margin-bottom: 20px;">
+                <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #7c3aed; border-radius: 10px; padding: 20px; height: 100%;">
+                    <span style="background-color: #7c3aed; color: #ffffff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 6px;">PILAR 03</span>
+                    <h4 style="color: #0f172a; font-weight: 700; font-size: 16px; margin-top: 12px; margin-bottom: 8px;">Clasificación de 126 SKUs</h4>
+                    <p style="color: #475569; font-size: 13px; line-height: 1.5; margin-bottom: 0;">
+                        Etiqueta automáticamente los 126 insumos reales de <code>innova_pro_enterprise</code> con su Serie, Tipología y Código de Material (<code>ALU-6063-T5</code>, <code>INOX-AISI-304</code>, etc.).
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6" style="margin-bottom: 20px;">
+                <div style="background-color: #ffffff; border: 1px solid #cbd5e1; border-top: 4px solid #16a34a; border-radius: 10px; padding: 20px; height: 100%;">
+                    <span style="background-color: #16a34a; color: #ffffff; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 6px;">PILAR 04</span>
+                    <h4 style="color: #0f172a; font-weight: 700; font-size: 16px; margin-top: 12px; margin-bottom: 8px;">Códigos Únicos SQL</h4>
+                    <p style="color: #475569; font-size: 13px; line-height: 1.5; margin-bottom: 0;">
+                        Añade <code>custom_category_code</code> en <code>product.category</code> con restricción SQL <code>UNIQUE</code> y codifica automáticamente las 11 familias industriales.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. MATRIZ TÉCNICA DE MODELOS Y CAMPOS -->
+<section class="oe_container" style="padding: 24px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div class="oe_row oe_spaced" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px;">
+        <div class="text-center" style="margin-bottom: 24px;">
+            <span style="background-color: #dcfce7; color: #166534; font-weight: 700; font-size: 12px; padding: 5px 14px; border-radius: 16px; text-transform: uppercase;">
+                Especificación Técnica de Datos
+            </span>
+            <h2 style="color: #0f172a; font-weight: 800; font-size: 26px; margin-top: 10px;">
+                Nuevos Modelos y Dimensiones Analíticas en Odoo 17
+            </h2>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped" style="background-color: #ffffff; font-size: 13px; color: #1e293b; margin-bottom: 0;">
+                <thead style="background-color: #0f172a; color: #ffffff;">
+                    <tr>
+                        <th style="padding: 12px;">Modelo Odoo</th>
+                        <th style="padding: 12px;">Campos Incorporados</th>
+                        <th style="padding: 12px;">Tipo de Dato</th>
+                        <th style="padding: 12px;">Integración con el Ecosistema 540</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; font-weight: 700; color: #0369a1;"><code>product.tipologia</code></td>
+                        <td style="padding: 10px;"><code>tipo_apertura_id</code>, <code>nivel_trafico_id</code>, <code>aplicacion</code>, <code>requiere_vidrio</code></td>
+                        <td style="padding: 10px;">Many2one / Char / Boolean</td>
+                        <td style="padding: 10px;">Extiende el catálogo comercial usado por el Cerebro IA de <code>innova_pro_enterprise</code>.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; font-weight: 700; color: #0369a1;"><code>product.template</code></td>
+                        <td style="padding: 10px;"><code>custom_serie_id</code>, <code>custom_tipologia_id</code>, <code>custom_material_code</code></td>
+                        <td style="padding: 10px;">Many2one / Char (Indexados)</td>
+                        <td style="padding: 10px;">Autoclasifica los 126 SKUs por sistema (<code>L20..A85</code>) y aleación (<code>ALU-6063-T5</code>, etc.).</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; font-weight: 700; color: #0369a1;"><code>product.category</code></td>
+                        <td style="padding: 10px;"><code>custom_category_code</code></td>
+                        <td style="padding: 10px;">Char (SQL Unique)</td>
+                        <td style="padding: 10px;">Asigna códigos únicos <code>CAT-01-ALU-PER</code> a <code>CAT-11-INS-TAL</code> a las 11 categorías.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; font-weight: 700; color: #0369a1;"><code>product.tipo.apertura</code> / <code>nivel.trafico</code></td>
+                        <td style="padding: 10px;"><code>name</code>, <code>code</code>, <code>active</code></td>
+                        <td style="padding: 10px;">Modelos Maestros</td>
+                        <td style="padding: 10px;">Accesibles desde <i>Inventario -> Configuración</i> y <i>540 Innova Pro -> Configuración</i>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 4. SOPORTE OFICIAL -->
+<section class="oe_container" style="padding: 24px 0; border-top: 1px solid #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div class="oe_row oe_spaced">
+        <div style="background-color: #0f172a; color: #ffffff; border-radius: 12px; padding: 28px; text-align: center;">
+            <h4 style="color: #38bdf8; font-weight: 800; margin-bottom: 10px;">Soporte Técnico Oficial - Ecosistema 540 Innova Pro</h4>
+            <p style="color: #e2e8f0; font-size: 14px; margin-bottom: 12px;">
+                <strong>540 Innova - M.Sc. Ing. Hector Di Stasi</strong> | Licencia Comercial OPL-1 (150.00 USD)
+            </p>
+            <span style="background-color: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 10px 18px; font-size: 14px; color: #bae6fd; font-weight: 700;">
+                <i class="fa fa-envelope"></i> info@540innova.com
+            </span>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
