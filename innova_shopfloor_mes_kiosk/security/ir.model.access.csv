@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_shopfloor_station_user,innova.shopfloor.station.user,model_innova_shopfloor_station,base.group_user,1,1,1,1
+access_innova_shopfloor_scan_log_user,innova.shopfloor.scan.log.user,model_innova_shopfloor_scan_log,base.group_user,1,1,1,1
+access_innova_shopfloor_breakage_user,innova.shopfloor.breakage.ticket.user,model_innova_shopfloor_breakage_ticket,base.group_user,1,1,1,1

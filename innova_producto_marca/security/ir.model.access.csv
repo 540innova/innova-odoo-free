@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_product_brand_user,innova.product.brand.user,model_innova_product_brand,base.group_user,1,0,0,0
+access_innova_product_brand_stock_user,innova.product.brand.stock.user,model_innova_product_brand,stock.group_stock_user,1,1,1,0
+access_innova_product_brand_manager,innova.product.brand.manager,model_innova_product_brand,stock.group_stock_manager,1,1,1,1
+access_innova_brand_assign_wizard,innova.brand.assign.wizard.manager,model_innova_brand_assign_wizard,stock.group_stock_manager,1,1,1,1
+access_innova_brand_report_wizard_user,innova.brand.report.wizard.user,model_innova_brand_report_wizard,base.group_user,1,1,1,1

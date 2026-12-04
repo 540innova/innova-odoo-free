@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cat_sale_management" model="innova.license.catalog">
+        <field name="name">Ventas (sale_management)</field>
+        <field name="technical_name">sale_management</field>
+        <field name="category">native_odoo</field>
+    </record>
+    <record id="cat_account" model="innova.license.catalog">
+        <field name="name">Contabilidad (account)</field>
+        <field name="technical_name">account</field>
+        <field name="category">native_odoo</field>
+    </record>
+    <record id="cat_innova_login_studio" model="innova.license.catalog">
+        <field name="name">Innova Login Studio</field>
+        <field name="technical_name">innova_login_studio</field>
+        <field name="category">innova_ecosystem</field>
+    </record>
+    <record id="plan_basic" model="innova.license.plan">
+        <field name="sequence">10</field>
+        <field name="name">Plan Básico</field>
+        <field name="code">BASIC</field>
+        <field name="default_max_users">5</field>
+        <field name="default_max_companies">1</field>
+        <field name="default_grace_days">5</field>
+        <field name="module_ids" eval="[(6, 0, [ref('cat_sale_management'), ref('cat_account'), ref('cat_innova_login_studio')])]"/>
+    </record>
+</odoo>

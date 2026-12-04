@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_subassembly_wizard_form" model="ir.ui.view">
+        <field name="name">innova.subassembly.wizard.form</field>
+        <field name="model">innova.subassembly.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asistente de Sub-Ensambles Multinivel (MRP)">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="scheme_design_id" readonly="1"/>
+                            <field name="subassembly_name"/>
+                            <field name="subassembly_code"/>
+                        </group>
+                        <group>
+                            <field name="replace_in_parent_recipe"/>
+                        </group>
+                    </group>
+                    <separator string="Componentes a Consolidar en Lista de Materiales (mrp.bom)"/>
+                    <field name="line_ids" nolabel="1">
+                        <tree>
+                            <field name="product_id"/>
+                            <field name="component_type"/>
+                            <field name="formula"/>
+                            <field name="multiplier"/>
+                            <field name="subtotal_cost"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_create_multilevel_subassembly"
+                            string="Crear Sub-Ensamble y Lista de Materiales MRP"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

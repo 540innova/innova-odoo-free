@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_license_server_node_mgr,innova.license.server.node.mgr,model_innova_license_server_node,group_license_manager,1,1,1,1
+access_innova_license_keypair_mgr,innova.license.keypair.mgr,model_innova_license_keypair,group_license_manager,1,1,1,1
+access_innova_license_catalog_mgr,innova.license.catalog.mgr,model_innova_license_catalog,group_license_manager,1,1,1,1
+access_innova_license_plan_mgr,innova.license.plan.mgr,model_innova_license_plan,group_license_manager,1,1,1,1
+access_innova_license_contract_mgr,innova.license.contract.mgr,model_innova_license_contract,group_license_manager,1,1,1,1
+access_innova_license_contract_comp_mgr,innova.license.contract.company.mgr,model_innova_license_contract_company,group_license_manager,1,1,1,1
+access_innova_license_contract_tier_mgr,innova.license.contract.user.tier.mgr,model_innova_license_contract_user_tier,group_license_manager,1,1,1,1
+access_innova_license_audit_mgr,innova.license.audit.mgr,model_innova_license_audit,group_license_manager,1,0,1,0
+access_innova_license_renew_wiz_mgr,innova.license.renew.wizard.mgr,model_innova_license_renew_wizard,group_license_manager,1,1,1,1

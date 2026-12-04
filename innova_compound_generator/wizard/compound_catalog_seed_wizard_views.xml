@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_compound_catalog_seed_wizard_form" model="ir.ui.view">
+        <field name="name">innova.compound.catalog.seed.wizard.form</field>
+        <field name="model">innova.compound.catalog.seed.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar Catálogo Multi-Mercado (60 Plantillas Estandarizadas)">
+                <div class="alert alert-info mb-3" role="status">
+                    <strong><i class="fa fa-globe me-1"/> Catálogo Estandarizado Multi-Mercado (60 Plantillas): </strong>
+                    Genera automáticamente tipologías de celda y plantillas de cerramiento compuesto listas para cotizar y fabricar en Bolivia, Sudamérica (22), Europa EN (14), Norteamérica NFRC/AAMA (12) y Fachadas/Muro Cortina (12).
+                </div>
+                <group>
+                    <field name="market_region" widget="radio"/>
+                    <field name="default_glass_product_id"/>
+                    <field name="overwrite_existing" widget="boolean_toggle"/>
+                </group>
+                <footer>
+                    <button name="action_seed_market_templates"
+                            string="Generar Plantillas Seleccionadas"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-download"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_compound_catalog_seed_wizard" model="ir.actions.act_window">
+        <field name="name">Catálogo Multi-Mercado (60 Plantillas)</field>
+        <field name="res_model">innova.compound.catalog.seed.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

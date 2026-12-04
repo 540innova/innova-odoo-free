@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_b2b_dealer_quotes"
+              name="Portal B2B — Presupuestos Distribuidores"
+              parent="innova_pro_enterprise.menu_innova_stock_color_quick_pro"
+              action="action_innova_dealer_quotes"
+              sequence="25"/>
+</odoo>

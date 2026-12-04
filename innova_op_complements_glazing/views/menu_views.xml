@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_glazing_bead_rules"
+              name="Contravidrios y Burletes (U / Cuña 1–7 mm)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_glazing_bead_rule"
+              sequence="48"/>
+</odoo>

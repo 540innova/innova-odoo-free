@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- CLIENTES CORPORATIVOS, CONSTRUCTORAS Y PARTICULARES (22) -->
+        <record id="ipd_partner_cli_01" model="res.partner">
+            <field name="name">Constructora e Inmobiliaria DXN Bolivia S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">3</field>
+            <field name="vat">1028459021</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Calle Arenales esq. Campero Nro. 450</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3345890</field>
+            <field name="email">proyectos@dxnbolivia.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_02" model="res.partner">
+            <field name="name">Torre Empresarial Equipetrol Norte S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">3</field>
+            <field name="vat">1029384025</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. San Martín 4to Anillo, Zona Equipetrol</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3421100</field>
+            <field name="email">administracion@torreequipetrol.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_03" model="res.partner">
+            <field name="name">Condominio Cerrado Las Palmas Golf Club</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">1015487028</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Doble Vía La Guardia Km 3.5</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3529010</field>
+            <field name="email">obras@laspalmasgolf.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_04" model="res.partner">
+            <field name="name">Clínica Metropolitana Santa Cruz S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">1020394022</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Irala Nro. 468</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3362211</field>
+            <field name="email">infraestructura@clinicametropolitana.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_05" model="res.partner">
+            <field name="name">Hotel Corporativo Urubó Suites S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">3450981023</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Colinas del Urubó Sector II, Porongo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">76011223</field>
+            <field name="email">gerencia@urubosuites.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_06" model="res.partner">
+            <field name="name">Grupo Constructor Illimani S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">1004589029</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Ballivián Nro. 1240, Calacoto</field>
+            <field name="city">La Paz</field><field name="phone">2-2794455</field>
+            <field name="email">adquisiciones@grupoillimani.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_07" model="res.partner">
+            <field name="name">Residencial Los Pinos Sur S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">1</field>
+            <field name="vat">1009988024</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Calle 25 de Los Pinos Nro. 310</field>
+            <field name="city">La Paz</field><field name="phone">2-2771122</field>
+            <field name="email">compras@lospinossur.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_08" model="res.partner">
+            <field name="name">Desarrolladora Tunari Tower Ltda.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">2849501027</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. América Este Nro. 890, Cala Cala</field>
+            <field name="city">Cochabamba</field><field name="phone">4-4456677</field>
+            <field name="email">ingenieria@tunaritower.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_09" model="res.partner">
+            <field name="name">Centro Comercial Paseo Aranjuez S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">2910485021</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Circunvalación esq. Potosí</field>
+            <field name="city">Cochabamba</field><field name="phone">4-4289900</field>
+            <field name="email">mantenimiento@paseoaranjuez.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_10" model="res.partner">
+            <field name="name">Agroindustrial Pampa Grande S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">3120948026</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Parque Industrial Manzana 24</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3467788</field>
+            <field name="email">logistica@pampagrande.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_11" model="res.partner">
+            <field name="name">Universidad Privada del Oriente Boliviano</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">1025678020</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Cristo Redentor 6to Anillo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3445566</field>
+            <field name="email">infraestructura@upob.edu.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_12" model="res.partner">
+            <field name="name">Supermercados Oriente Max S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">1028741023</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Virgen de Cotoca 4to Anillo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3481122</field>
+            <field name="email">obras@orientemax.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_13" model="res.partner">
+            <field name="name">Bodegas y Viñedos del Valle de Tarija S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">1</field>
+            <field name="vat">4120598024</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Las Américas Nro. 520</field>
+            <field name="city">Tarija</field><field name="phone">4-6643322</field>
+            <field name="email">proyectos@vinedostarija.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_14" model="res.partner">
+            <field name="name">Consorcio Patrimonial Chuquisaca S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">1</field>
+            <field name="vat">4509182022</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Calle Audiencia Nro. 88</field>
+            <field name="city">Sucre</field><field name="phone">4-6451199</field>
+            <field name="email">gerencia@consorciochuquisaca.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_15" model="res.partner">
+            <field name="name">Arq. Carlos Eduardo Justiniano Ribera</field>
+            <field name="is_company" eval="False"/><field name="customer_rank">2</field>
+            <field name="vat">3849201</field><field name="l10n_bo_document_type">1</field>
+            <field name="l10n_bo_complemento">1B</field>
+            <field name="street">Barrio Hamacas Calle 4 Este Nro. 22</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">70812345</field>
+            <field name="email">cjustiniano.arq@gmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_16" model="res.partner">
+            <field name="name">Arq. María Fernanda Saucedo Paz</field>
+            <field name="is_company" eval="False"/><field name="customer_rank">2</field>
+            <field name="vat">4590128</field><field name="l10n_bo_document_type">1</field>
+            <field name="street">Urb. El Remanso II Casa 18</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">75098765</field>
+            <field name="email">mfsaucedo@estudioarquitectura.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_17" model="res.partner">
+            <field name="name">Ing. Jorge Luis Roca Vaca</field>
+            <field name="is_company" eval="False"/><field name="customer_rank">1</field>
+            <field name="vat">5829104019</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Beni 3er Anillo Externo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">72144556</field>
+            <field name="email">jroca@constructoraoriente.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_18" model="res.partner">
+            <field name="name">Dr. Roberto Marcelo Gutiérrez Siles</field>
+            <field name="is_company" eval="False"/><field name="customer_rank">1</field>
+            <field name="vat">2948105</field><field name="l10n_bo_document_type">1</field>
+            <field name="l10n_bo_complemento">2A</field>
+            <field name="street">Av. Busch Nro. 710</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">77399001</field>
+            <field name="email">rgutierrez.med@gmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_19" model="res.partner">
+            <field name="name">Lic. Patricia Verónica Cronenbold</field>
+            <field name="is_company" eval="False"/><field name="customer_rank">1</field>
+            <field name="vat">6291045</field><field name="l10n_bo_document_type">1</field>
+            <field name="street">Condominio Sevilla Norte Casa 45</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">76611220</field>
+            <field name="email">pcronenbold@hotmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_20" model="res.partner">
+            <field name="name">Edificio Multifamiliar Brisas del Sur</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">1</field>
+            <field name="vat">3901284021</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Santos Dumont 5to Anillo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3561100</field>
+            <field name="email">administracion@brisasdelsur.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_21" model="res.partner">
+            <field name="name">Centro Médico Quirúrgico Foianini Sur S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">2</field>
+            <field name="vat">1028374029</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Calle René Moreno Nro. 290</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3372200</field>
+            <field name="email">compras@cmqfoianinisur.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_cli_22" model="res.partner">
+            <field name="name">Colegio Internacional Santa Cruz S.A.</field>
+            <field name="is_company" eval="True"/><field name="customer_rank">1</field>
+            <field name="vat">1024859027</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Roca y Coronado 4to Anillo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3538899</field>
+            <field name="email">mantenimiento@cisc.edu.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+
+        <!-- PROVEEDORES DE PERFILES, VIDRIO, HERRAJES, RETENCIONES Y COMB (16) -->
+        <record id="ipd_partner_prov_01" model="res.partner">
+            <field name="name">Importadora Aluminios del Oriente (ALUMOR) S.A.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">3</field>
+            <field name="vat">1028991025</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_subject_to_withholding" eval="False"/>
+            <field name="street">Parque Industrial PI-18</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3461020</field>
+            <field name="email">ventas@alumor.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_02" model="res.partner">
+            <field name="name">Industrias de Vidrio Templado y Laminado VITEL S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">3</field>
+            <field name="vat">1024512028</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_subject_to_withholding" eval="False"/>
+            <field name="street">Carretera al Norte Km 9.5</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3429900</field>
+            <field name="email">pedidos@vitelvidrios.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_03" model="res.partner">
+            <field name="name">Perfiles Europeos de PVC TecnoPerfil Bolivia Ltda.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">3</field>
+            <field name="vat">1020918024</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_subject_to_withholding" eval="False"/>
+            <field name="street">Av. Banzer 7mo Anillo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3448877</field>
+            <field name="email">comercial@tecnoperfil.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_04" model="res.partner">
+            <field name="name">Herrajes y Accesorios Industriales Fermax S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">2</field>
+            <field name="vat">1027765021</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_subject_to_withholding" eval="False"/>
+            <field name="street">Av. Grigotá 3er Anillo Interno</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3542233</field>
+            <field name="email">ventas@fermaxherrajes.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_05" model="res.partner">
+            <field name="name">Selladores y Químicos Sika / DowSil Distribuidora S.A.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">2</field>
+            <field name="vat">1019283029</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_subject_to_withholding" eval="False"/>
+            <field name="street">Av. Mutualista 4to Anillo</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3476655</field>
+            <field name="email">pedidos@sikabolivia.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_06" model="res.partner">
+            <field name="name">Estación de Servicio Palma Verde S.R.L. (Combustibles RND-12)</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">3</field>
+            <field name="vat">1026543022</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_is_fuel_supplier" eval="True"/>
+            <field name="street">Av. Virgen de Cotoca 6to Anillo, Zona Palma Verde</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3490011</field>
+            <field name="email">facturacion@essopalmaverde.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_07" model="res.partner">
+            <field name="name">Surtidor Berea Norte Combustibles S.A. (RND-12)</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">2</field>
+            <field name="vat">1023344026</field><field name="l10n_bo_document_type">5</field>
+            <field name="l10n_bo_is_fuel_supplier" eval="True"/>
+            <field name="street">Av. Cristo Redentor Km 5</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3428800</field>
+            <field name="email">clientes@bereanorte.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_08" model="res.partner">
+            <field name="name">Maestranza y Tornería Precisión Suárez (Retención Servicios 12.5%+3%)</field>
+            <field name="is_company" eval="False"/><field name="supplier_rank">2</field>
+            <field name="vat">4819203</field><field name="l10n_bo_document_type">1</field>
+            <field name="l10n_bo_subject_to_withholding" eval="True"/>
+            <field name="l10n_bo_withholding_type">servicios</field>
+            <field name="street">Barrio San Jorge Calle 3</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">71045678</field>
+            <field name="email">msuarez.torneria@gmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_09" model="res.partner">
+            <field name="name">Cuadrilla de Montaje e Instalación Altura Mamani (Retención Servicios)</field>
+            <field name="is_company" eval="False"/><field name="supplier_rank">2</field>
+            <field name="vat">5910284</field><field name="l10n_bo_document_type">1</field>
+            <field name="l10n_bo_subject_to_withholding" eval="True"/>
+            <field name="l10n_bo_withholding_type">servicios</field>
+            <field name="street">Plan 3000 Av. Principal</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">73122334</field>
+            <field name="email">cmamani.montajes@gmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_10" model="res.partner">
+            <field name="name">Provisión de Áridos, Soportes e Insumos Choque (Retención Bienes 5%+3%)</field>
+            <field name="is_company" eval="False"/><field name="supplier_rank">2</field>
+            <field name="vat">6019283</field><field name="l10n_bo_document_type">1</field>
+            <field name="l10n_bo_subject_to_withholding" eval="True"/>
+            <field name="l10n_bo_withholding_type">bienes</field>
+            <field name="street">Pampa de la Isla Calle 8</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">72699887</field>
+            <field name="email">insumos.choque@gmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_11" model="res.partner">
+            <field name="name">Sucesión Inmobiliaria Galpón Industrial San Jorge (Retención Alquileres 13%+3%)</field>
+            <field name="is_company" eval="False"/><field name="supplier_rank">2</field>
+            <field name="vat">3192840</field><field name="l10n_bo_document_type">1</field>
+            <field name="l10n_bo_subject_to_withholding" eval="True"/>
+            <field name="l10n_bo_withholding_type">alquileres</field>
+            <field name="street">Zona Palma Verde B/ San Jorge</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">70911223</field>
+            <field name="email">alquileres.sanjorge@gmail.com</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_12" model="res.partner">
+            <field name="name">Transportes Pesados y Grúas Oriental S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">2</field>
+            <field name="vat">1029481020</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">4to Anillo Av. Moscú</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3558899</field>
+            <field name="email">operaciones@gruasoriental.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_13" model="res.partner">
+            <field name="name">Cooperativa de Servicios Públicos CRE R.L.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">1</field>
+            <field name="vat">1028111024</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. Busch esq. Honduras</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3366666</field>
+            <field name="email">atencion@cre.com.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_14" model="res.partner">
+            <field name="name">Aduana y Despachante Internacional Bolívar S.R.L.</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">1</field>
+            <field name="vat">1014892023</field><field name="l10n_bo_document_type">5</field>
+            <field name="street">Av. El Trompillo Nro. 620</field>
+            <field name="city">Santa Cruz de la Sierra</field><field name="phone">3-3521144</field>
+            <field name="email">despachos@aduanabolivar.bo</field><field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="ipd_partner_prov_15" model="res.partner">
+            <field name="name">Aluar Aluminio Argentino S.A.I.C. (Proveedor Exterior)</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">2</field>
+            <field name="vat">30522780609</field><field name="l10n_bo_document_type">4</field>
+            <field name="street">Pasteur 4600, Victoria, Buenos Aires</field>
+            <field name="city">Buenos Aires</field><field name="email">export@aluar.com.ar</field>
+        </record>
+        <record id="ipd_partner_prov_16" model="res.partner">
+            <field name="name">Cebrace Cristal Plano Ltda. (Proveedor Exterior Brasil)</field>
+            <field name="is_company" eval="True"/><field name="supplier_rank">2</field>
+            <field name="vat">451238900001</field><field name="l10n_bo_document_type">4</field>
+            <field name="street">Rod. Presidente Dutra Km 145, Jacareí - SP</field>
+            <field name="city">São Paulo</field><field name="email">export@cebrace.com.br</field>
+        </record>
+    </data>
+</odoo>

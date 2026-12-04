@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_facade_slab_joint_user,innova.facade.slab.joint.user,model_innova_facade_slab_joint,base.group_user,1,1,1,1
+access_innova_facade_slab_joint_sales,innova.facade.slab.joint.sales,model_innova_facade_slab_joint,sales_team.group_sale_salesman,1,1,1,1
+access_innova_subassembly_wizard_user,innova.subassembly.wizard.user,model_innova_subassembly_wizard,base.group_user,1,1,1,1
+access_innova_mass_price_wizard_user,innova.mass.price.update.wizard.user,model_innova_mass_price_update_wizard,base.group_user,1,1,1,1

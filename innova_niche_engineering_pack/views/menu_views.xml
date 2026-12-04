@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_mass_price_update"
+              name="Actualización Masiva de Precios (Extrusora / Proveedor)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_mass_price_update_wizard"
+              sequence="38"/>
+</odoo>

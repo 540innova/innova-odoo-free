@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_innova_video_tutorial" model="ir.sequence">
+            <field name="name">Videotutorial Automatizado 540 Innova</field>
+            <field name="code">innova.video.tutorial</field>
+            <field name="prefix">VID-%(year)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

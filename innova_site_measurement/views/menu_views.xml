@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_site_operations_cat"
+              name="Operaciones de Obra"
+              parent="innova_pro_enterprise.menu_innova_pro_root"
+              sequence="15"/>
+    <menuitem id="menu_innova_site_measurement"
+              name="Órdenes de Medición"
+              parent="menu_innova_site_operations_cat"
+              action="action_innova_site_measurement"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_engineering_workbench
+#: model:ir.model.fields,field_description:innova_engineering_workbench.field_res_users__innova_default_design_ui
+msgid "Interfaz Predeterminada de Diseños 540"
+msgstr "Default 540 Design Interface"

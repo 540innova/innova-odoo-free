@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- CATEGORÍAS DE PRODUCTO DEL ECOSISTEMA 540 INNOVA -->
+        <record id="ipd_categ_root" model="product.category">
+            <field name="name">540 Innova Industrial (Demo Suite)</field>
+            <field name="parent_id" ref="product.product_category_all"/>
+        </record>
+        <record id="ipd_categ_alu" model="product.category">
+            <field name="name">1. Perfiles de Aluminio (Barras 6m)</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+        <record id="ipd_categ_pvc" model="product.category">
+            <field name="name">2. Perfiles de PVC Europeo (Barras 5.8m)</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+        <record id="ipd_categ_glass" model="product.category">
+            <field name="name">3. Vidrios Templados, Laminados y DVH</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+        <record id="ipd_categ_hardware" model="product.category">
+            <field name="name">4. Herrajes, Selladores y Accesorios</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+        <record id="ipd_categ_finished" model="product.category">
+            <field name="name">5. Cerramientos Terminados (Fabricación MRP)</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+        <record id="ipd_categ_services" model="product.category">
+            <field name="name">6. Servicios de Obra e Instalación</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+        <record id="ipd_categ_fuel" model="product.category">
+            <field name="name">7. Combustibles y Suministros (RND-12)</field>
+            <field name="parent_id" ref="ipd_categ_root"/>
+        </record>
+
+        <!-- 1. PERFILES DE ALUMINIO (6 PRODUCTOS) -->
+        <record id="ipd_prod_alu_l25_riel_sup" model="product.template">
+            <field name="name">Perfil Riel Superior Línea 25 (Barra 6.00 m)</field>
+            <field name="default_code">ALU-L25-RSUP</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_alu"/><field name="list_price">195.00</field><field name="standard_price">138.00</field>
+            <field name="l10n_bo_rnc_code">RNC-ALU-2501</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_alu_l25_riel_inf" model="product.template">
+            <field name="name">Perfil Riel Inferior Línea 25 (Barra 6.00 m)</field>
+            <field name="default_code">ALU-L25-RINF</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_alu"/><field name="list_price">210.00</field><field name="standard_price">148.00</field>
+            <field name="l10n_bo_rnc_code">RNC-ALU-2502</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_alu_l25_jamba" model="product.template">
+            <field name="name">Perfil Jamba Marco Lateral Línea 25 (Barra 6.00 m)</field>
+            <field name="default_code">ALU-L25-JAMB</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_alu"/><field name="list_price">185.00</field><field name="standard_price">130.00</field>
+            <field name="l10n_bo_rnc_code">RNC-ALU-2503</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_alu_l25_zocalo" model="product.template">
+            <field name="name">Perfil Zócalo / Cabezal Hoja Línea 25 (Barra 6.00 m)</field>
+            <field name="default_code">ALU-L25-ZOC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_alu"/><field name="list_price">190.00</field><field name="standard_price">134.00</field>
+            <field name="l10n_bo_rnc_code">RNC-ALU-2504</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_alu_l20_marco" model="product.template">
+            <field name="name">Perfil Marco Corredizo Línea 20 (Barra 6.00 m)</field>
+            <field name="default_code">ALU-L20-MARC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_alu"/><field name="list_price">155.00</field><field name="standard_price">108.00</field>
+            <field name="l10n_bo_rnc_code">RNC-ALU-2001</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_alu_m85_tubo" model="product.template">
+            <field name="name">Perfil Columna Fachada / Baranda Alvi 85 (Barra 6.00 m)</field>
+            <field name="default_code">ALU-A85-COL</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_alu"/><field name="list_price">360.00</field><field name="standard_price">255.00</field>
+            <field name="l10n_bo_rnc_code">RNC-ALU-8501</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+
+        <!-- 2. PERFILES DE PVC (4 PRODUCTOS) -->
+        <record id="ipd_prod_pvc_m60_marco" model="product.template">
+            <field name="name">Perfil Marco PVC Moderna 60 Multicámara (Barra 5.80 m)</field>
+            <field name="default_code">PVC-M60-MARC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_pvc"/><field name="list_price">240.00</field><field name="standard_price">168.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PVC-6001</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_pvc_m60_hoja" model="product.template">
+            <field name="name">Perfil Hoja Ventana PVC Moderna 60 (Barra 5.80 m)</field>
+            <field name="default_code">PVC-M60-HOJA</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_pvc"/><field name="list_price">255.00</field><field name="standard_price">178.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PVC-6002</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_pvc_m60_junquillo" model="product.template">
+            <field name="name">Junquillo para Vidrio DVH PVC Moderna 60 (Barra 5.80 m)</field>
+            <field name="default_code">PVC-M60-JUNQ</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_pvc"/><field name="list_price">85.00</field><field name="standard_price">54.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PVC-6003</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_pvc_refuerzo_galv" model="product.template">
+            <field name="name">Refuerzo Interior Acero Galvanizado 1.5mm para PVC (Barra 6.00 m)</field>
+            <field name="default_code">PVC-REF-GALV</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_pvc"/><field name="list_price">125.00</field><field name="standard_price">88.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PVC-6004</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+
+        <!-- 3. VIDRIOS Y CRISTALES (6 PRODUCTOS) -->
+        <record id="ipd_prod_vid_lam_44" model="product.template">
+            <field name="name">Vidrio Laminado de Seguridad 4+4 mm Incoloro (m²)</field>
+            <field name="default_code">VID-LAM-44-INC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_glass"/><field name="list_price">260.00</field><field name="standard_price">175.00</field>
+            <field name="l10n_bo_rnc_code">RNC-VID-4401</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_vid_lam_33" model="product.template">
+            <field name="name">Vidrio Laminado de Seguridad 3+3 mm Incoloro (m²)</field>
+            <field name="default_code">VID-LAM-33-INC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_glass"/><field name="list_price">215.00</field><field name="standard_price">145.00</field>
+            <field name="l10n_bo_rnc_code">RNC-VID-3301</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_vid_temp_10" model="product.template">
+            <field name="name">Vidrio Templado Blindex 10 mm Incoloro (m²)</field>
+            <field name="default_code">VID-TMP-10-INC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_glass"/><field name="list_price">340.00</field><field name="standard_price">235.00</field>
+            <field name="l10n_bo_rnc_code">RNC-VID-1001</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_vid_temp_8" model="product.template">
+            <field name="name">Vidrio Templado 8 mm Para Box de Baño / Mampara (m²)</field>
+            <field name="default_code">VID-TMP-08-INC</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_glass"/><field name="list_price">285.00</field><field name="standard_price">195.00</field>
+            <field name="l10n_bo_rnc_code">RNC-VID-0801</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_vid_float_6" model="product.template">
+            <field name="name">Vidrio Float Crudo 6 mm Bronce / Gris (m²)</field>
+            <field name="default_code">VID-FLT-06-BR</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_glass"/><field name="list_price">155.00</field><field name="standard_price">105.00</field>
+            <field name="l10n_bo_rnc_code">RNC-VID-0601</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_vid_dvh_24" model="product.template">
+            <field name="name">Termopanel DVH 6mm + Cámara 12mm + Laminado 3+3 (m²)</field>
+            <field name="default_code">VID-DVH-24MM</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_glass"/><field name="list_price">520.00</field><field name="standard_price">365.00</field>
+            <field name="l10n_bo_rnc_code">RNC-VID-2401</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+
+        <!-- 4. HERRAJES, SELLADORES Y ACCESORIOS (6 PRODUCTOS) -->
+        <record id="ipd_prod_her_rod_doble" model="product.template">
+            <field name="name">Juego de Rodamientos Dobles Regulables Línea 25 (Par)</field>
+            <field name="default_code">HER-ROD-L25</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_hardware"/><field name="list_price">48.00</field><field name="standard_price">29.00</field>
+        </record>
+        <record id="ipd_prod_her_cierre_lat" model="product.template">
+            <field name="name">Cierre Lateral Automático Tipo Caracol Negro/Blanco</field>
+            <field name="default_code">HER-CIER-LAT</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_hardware"/><field name="list_price">42.00</field><field name="standard_price">25.00</field>
+        </record>
+        <record id="ipd_prod_her_brazo_proy" model="product.template">
+            <field name="name">Par de Brazos Proyectantes de Acero Inoxidable 40 cm</field>
+            <field name="default_code">HER-BRAZ-40</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_hardware"/><field name="list_price">95.00</field><field name="standard_price">62.00</field>
+        </record>
+        <record id="ipd_prod_her_kit_box" model="product.template">
+            <field name="name">Kit Completo de Herrajes Acero Inox para Box de Baño Corredizo</field>
+            <field name="default_code">HER-KIT-BOX</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_hardware"/><field name="list_price">390.00</field><field name="standard_price">265.00</field>
+        </record>
+        <record id="ipd_prod_her_silicona" model="product.template">
+            <field name="name">Sellador de Silicona Estructural Neutra Cartucho 300 ml</field>
+            <field name="default_code">INS-SIL-300</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_hardware"/><field name="list_price">38.00</field><field name="standard_price">24.00</field>
+        </record>
+        <record id="ipd_prod_her_burlete_epdm" model="product.template">
+            <field name="name">Rollo de Burlete EPDM y Felpa Hidrófuga (Rollo 100 m)</field>
+            <field name="default_code">INS-BURL-100</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_hardware"/><field name="list_price">220.00</field><field name="standard_price">145.00</field>
+        </record>
+
+        <!-- 5. CERRAMIENTOS TERMINADOS 540 INNOVA CON FABRICACIÓN MRP (8 PRODUCTOS) -->
+        <record id="ipd_prod_fin_vc_l25" model="product.template">
+            <field name="name">Ventana Corrediza 2 Hojas Línea 25 con Vidrio Laminado 4+4</field>
+            <field name="default_code">PT-540-VC-L25</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">2450.00</field><field name="standard_price">1580.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5401</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_pf_l25" model="product.template">
+            <field name="name">Paño Fijo Arquitectónico Línea 25 con Vidrio Laminado 4+4</field>
+            <field name="default_code">PT-540-PF-L25</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">1850.00</field><field name="standard_price">1190.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5402</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_vp_m60" model="product.template">
+            <field name="name">Ventana Proyectante Térmica Moderna 60 con Vidrio DVH</field>
+            <field name="default_code">PT-540-VP-M60</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">2980.00</field><field name="standard_price">1920.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5403</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_pbat_templ" model="product.template">
+            <field name="name">Puerta Batiente Comercial de Vidrio Templado 10 mm con Freno Hidráulico</field>
+            <field name="default_code">PT-540-PBAT-10</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">4200.00</field><field name="standard_price">2750.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5404</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_box_bano" model="product.template">
+            <field name="name">Box de Baño en Vidrio Templado 8 mm con Herrajes Acero Inox</field>
+            <field name="default_code">PT-540-BOX-08</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">2150.00</field><field name="standard_price">1390.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5405</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_baranda" model="product.template">
+            <field name="name">Baranda Balcón de Aluminio Alvi 85 y Vidrio Laminado 4+4</field>
+            <field name="default_code">PT-540-BAR-A85</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">3450.00</field><field name="standard_price">2210.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5406</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_mampara_of" model="product.template">
+            <field name="name">Mampara Divisoria de Oficina Acústica Doble Vidrio</field>
+            <field name="default_code">PT-540-MAMP-OF</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">3890.00</field><field name="standard_price">2490.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5407</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fin_piel_vidrio" model="product.template">
+            <field name="name">Módulo de Fachada Piel de Vidrio Estructural (Conjunto)</field>
+            <field name="default_code">PT-540-PIEL-VID</field><field name="detailed_type">product</field>
+            <field name="categ_id" ref="ipd_categ_finished"/><field name="list_price">5600.00</field><field name="standard_price">3680.00</field>
+            <field name="l10n_bo_rnc_code">RNC-PT-5408</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+
+        <!-- 6. SERVICIOS E INSTALACIÓN Y COMBUSTIBLES (4 PRODUCTOS) -->
+        <record id="ipd_prod_srv_instalacion" model="product.template">
+            <field name="name">Servicio de Montaje, Sellado Perimetral e Instalación en Obra</field>
+            <field name="default_code">SRV-540-INST</field><field name="detailed_type">service</field>
+            <field name="categ_id" ref="ipd_categ_services"/><field name="list_price">380.00</field><field name="standard_price">210.00</field>
+            <field name="l10n_bo_rnc_code">RNC-SRV-001</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_srv_relevamiento" model="product.template">
+            <field name="name">Servicio de Relevamiento Láser de Vanos y Despiece de Ingeniería</field>
+            <field name="default_code">SRV-540-RELEV</field><field name="detailed_type">service</field>
+            <field name="categ_id" ref="ipd_categ_services"/><field name="list_price">650.00</field><field name="standard_price">320.00</field>
+            <field name="l10n_bo_rnc_code">RNC-SRV-002</field><field name="l10n_bo_rnc_status">homologado</field><field name="l10n_bo_rnc_verified" eval="True"/>
+        </record>
+        <record id="ipd_prod_fuel_diesel" model="product.template">
+            <field name="name">Diésel Oil para Flota de Camiones de Obra (Litro - RND-12 100% CF)</field>
+            <field name="default_code">COMB-540-DIESEL</field><field name="detailed_type">consu</field>
+            <field name="categ_id" ref="ipd_categ_fuel"/><field name="list_price">3.72</field><field name="standard_price">3.72</field>
+            <field name="l10n_bo_is_fuel" eval="True"/><field name="l10n_bo_fuel_type">diesel</field>
+        </record>
+        <record id="ipd_prod_fuel_gasolina" model="product.template">
+            <field name="name">Gasolina Especial para Vehículos de Supervisión (Litro - RND-12 100% CF)</field>
+            <field name="default_code">COMB-540-GAS</field><field name="detailed_type">consu</field>
+            <field name="categ_id" ref="ipd_categ_fuel"/><field name="list_price">3.74</field><field name="standard_price">3.74</field>
+            <field name="l10n_bo_is_fuel" eval="True"/><field name="l10n_bo_fuel_type">gasolina</field>
+        </record>
+    </data>
+</odoo>

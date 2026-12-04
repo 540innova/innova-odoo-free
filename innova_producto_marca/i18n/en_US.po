@@ -1,0 +1,168 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* innova_producto_marca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: info@540innova.com\n"
+"POT-Creation-Date: 2026-11-19 14:25+0000\n"
+"PO-Revision-Date: 2026-11-19 14:25+0000\n"
+"Last-Translator: 540 Innova <info@540innova.com>\n"
+"Language-Team: 540 Innova\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_producto_marca
+msgid "Marca Comercial"
+msgstr "Commercial Brand"
+
+#. module: innova_producto_marca
+msgid "Marca Comercial de Producto"
+msgstr "Product Commercial Brand"
+
+#. module: innova_producto_marca
+msgid "Marcas de Producto"
+msgstr "Product Brands"
+
+#. module: innova_producto_marca
+msgid "Marca"
+msgstr "Brand"
+
+#. module: innova_producto_marca
+msgid "Código"
+msgstr "Code"
+
+#. module: innova_producto_marca
+msgid "Compañía"
+msgstr "Company"
+
+#. module: innova_producto_marca
+msgid "Fabricante"
+msgstr "Manufacturer"
+
+#. module: innova_producto_marca
+msgid "País de origen"
+msgstr "Country of Origin"
+
+#. module: innova_producto_marca
+msgid "País"
+msgstr "Country"
+
+#. module: innova_producto_marca
+msgid "Sitio web"
+msgstr "Website"
+
+#. module: innova_producto_marca
+msgid "Logotipo"
+msgstr "Logo"
+
+#. module: innova_producto_marca
+msgid "Certificaciones"
+msgstr "Certifications"
+
+#. module: innova_producto_marca
+msgid "Garantía (meses)"
+msgstr "Warranty (months)"
+
+#. module: innova_producto_marca
+msgid "Email de soporte"
+msgstr "Support Email"
+
+#. module: innova_producto_marca
+msgid "Teléfono de soporte"
+msgstr "Support Phone"
+
+#. module: innova_producto_marca
+msgid "Notas internas"
+msgstr "Internal Notes"
+
+#. module: innova_producto_marca
+msgid "Productos"
+msgstr "Products"
+
+#. module: innova_producto_marca
+msgid "Stock Total (u.)"
+msgstr "Total Stock (units)"
+
+#. module: innova_producto_marca
+msgid "Valor de Inventario"
+msgstr "Inventory Value"
+
+#. module: innova_producto_marca
+msgid "Asignar marca masivamente"
+msgstr "Bulk Assign Brand"
+
+#. module: innova_producto_marca
+msgid "Asignación masiva de marca"
+msgstr "Bulk Brand Assignment"
+
+#. module: innova_producto_marca
+msgid "Marca a asignar"
+msgstr "Brand to Assign"
+
+#. module: innova_producto_marca
+msgid "Solo productos sin marca"
+msgstr "Only Unbranded Products"
+
+#. module: innova_producto_marca
+msgid "Nombre contiene"
+msgstr "Name Contains"
+
+#. module: innova_producto_marca
+msgid "Serie contiene (opcional)"
+msgstr "Series Contains (optional)"
+
+#. module: innova_producto_marca
+msgid "Código de Material contiene (opcional)"
+msgstr "Material Code Contains (optional)"
+
+#. module: innova_producto_marca
+msgid "Dominio adicional"
+msgstr "Additional Domain"
+
+#. module: innova_producto_marca
+msgid "Productos afectados"
+msgstr "Affected Products"
+
+#. module: innova_producto_marca
+msgid "Asignar marca"
+msgstr "Assign Brand"
+
+#. module: innova_producto_marca
+msgid "Ventas por marca"
+msgstr "Sales by Brand"
+
+#. module: innova_producto_marca
+msgid "Reporte de ventas por marca"
+msgstr "Sales by Brand Report"
+
+#. module: innova_producto_marca
+msgid "Ficha de Marca e Inventario"
+msgstr "Brand & Inventory Card"
+
+#. module: innova_producto_marca
+msgid "Con marca"
+msgstr "Branded"
+
+#. module: innova_producto_marca
+msgid "Sin marca"
+msgstr "Unbranded"
+
+#. module: innova_producto_marca
+msgid "Información general"
+msgstr "General Information"
+
+#. module: innova_producto_marca
+msgid "Soporte, garantía e inventario"
+msgstr "Support, Warranty & Inventory"
+
+#. module: innova_producto_marca
+msgid "Asignación masiva completada"
+msgstr "Bulk Assignment Completed"
+
+#. module: innova_producto_marca
+msgid "No hay productos que cumplan el filtro."
+msgstr "No products match the filter."

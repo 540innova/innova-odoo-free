@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_dealer_whitelabel_quote" model="ir.actions.report">
+        <field name="name">Presupuesto Marca Blanca Distribuidor (PDF)</field>
+        <field name="model">innova.dealer.quote</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_b2b_dealer_portal.report_dealer_whitelabel_doc</field>
+        <field name="report_file">innova_b2b_dealer_portal.report_dealer_whitelabel_doc</field>
+        <field name="print_report_name">'Cotizacion_%s_%s' % (object.name, object.end_customer_name)</field>
+        <field name="binding_model_id" ref="model_innova_dealer_quote"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_dealer_whitelabel_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="dealer" t-value="doc.dealer_partner_id.commercial_partner_id"/>
+                <t t-set="brand_name" t-value="dealer.dealer_brand_name or dealer.name"/>
+                <t t-set="brand_color" t-value="dealer.dealer_brand_primary_color or '#0f172a'"/>
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: sans-serif; color: #1e293b;">
+                        <!-- White-Label Brand Header -->
+                        <div class="row pb-3 mb-3" t-attf-style="border-bottom: 3px solid {{ brand_color }};">
+                            <div class="col-4">
+                                <t t-if="dealer.dealer_brand_logo">
+                                    <img t-att-src="image_data_uri(dealer.dealer_brand_logo)" style="max-height: 72px; max-width: 220px;"/>
+                                </t>
+                                <t t-else="">
+                                    <h3 t-attf-style="color: {{ brand_color }}; margin:0;"><t t-esc="brand_name"/></h3>
+                                </t>
+                            </div>
+                            <div class="col-8 text-end">
+                                <h4 t-attf-style="color: {{ brand_color }}; margin-bottom: 2px;"><t t-esc="brand_name"/></h4>
+                                <div class="small text-muted">
+                                    <t t-if="dealer.street"><span t-esc="dealer.street"/> · </t>
+                                    <t t-if="dealer.phone">Tel: <span t-esc="dealer.phone"/> · </t>
+                                    <t t-if="dealer.email"><span t-esc="dealer.email"/></t>
+                                </div>
+                                <div class="mt-2">
+                                    <span class="badge text-bg-dark fs-6">COTIZACIÓN N° <t t-esc="doc.name"/></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- End Customer Details -->
+                        <table class="table table-sm table-bordered mb-3">
+                            <tr>
+                                <th class="bg-light" style="width:22%;">Cliente Final:</th>
+                                <td style="width:28%;"><b><span t-field="doc.end_customer_name"/></b></td>
+                                <th class="bg-light" style="width:22%;">Fecha Emisión:</th>
+                                <td style="width:28%;"><span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Obra / Proyecto:</th>
+                                <td><span t-field="doc.project_reference"/></td>
+                                <th class="bg-light">Teléfono Contacto:</th>
+                                <td><span t-field="doc.end_customer_phone"/></td>
+                            </tr>
+                        </table>
+
+                        <!-- Items Table with Live SVG & Retail End-Customer Pricing ONLY -->
+                        <table class="table table-sm table-bordered align-middle">
+                            <thead>
+                                <tr t-attf-style="background-color: {{ brand_color }}; color: #ffffff;">
+                                    <th style="width:10%;">Pos.</th>
+                                    <th style="width:26%;">Esquema Gráfico</th>
+                                    <th style="width:34%;">Especificación Técnica</th>
+                                    <th class="text-center" style="width:8%;">Cant.</th>
+                                    <th class="text-end" style="width:11%;">Precio Unit.</th>
+                                    <th class="text-end" style="width:11%;">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.line_ids" t-as="line">
+                                    <tr>
+                                        <td class="text-center fw-bold"><span t-field="line.item_code"/></td>
+                                        <td class="text-center p-1">
+                                            <t t-if="line.scheme_design_id and line.scheme_design_id.technical_svg">
+                                                <div style="max-height:110px; overflow:hidden;" t-raw="line.scheme_design_id.technical_svg"/>
+                                            </t>
+                                        </td>
+                                        <td class="small">
+                                            <div class="fw-bold"><span t-field="line.scheme_design_id.name"/></div>
+                                            <div>Serie: <span t-field="line.scheme_design_id.serie_id.name"/></div>
+                                            <div>Medidas: <b><span t-field="line.scheme_design_id.width_std"/> × <span t-field="line.scheme_design_id.height_std"/> mm</b></div>
+                                            <div>Apertura: <span t-field="line.scheme_design_id.opening_type"/> (<span t-field="line.scheme_design_id.leaf_count"/> hoja/s)</div>
+                                        </td>
+                                        <td class="text-center fw-bold"><span t-field="line.quantity"/></td>
+                                        <td class="text-end"><span t-field="line.end_customer_unit_price" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                        <td class="text-end fw-bold"><span t-field="line.end_customer_subtotal" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="5" class="text-end fw-bold fs-6">TOTAL PRESUPUESTO CLIENTE:</td>
+                                    <td class="text-end fw-bold fs-6" t-attf-style="color: {{ brand_color }};">
+                                        <span t-field="doc.end_customer_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <t t-if="dealer.dealer_terms_text">
+                            <div class="mt-3 p-2 border rounded bg-light small">
+                                <b>Condiciones Comerciales:</b><br/>
+                                <span t-field="dealer.dealer_terms_text"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

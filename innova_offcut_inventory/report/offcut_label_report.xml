@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_innova_offcut_label" model="report.paperformat">
+        <field name="name">Etiqueta Retazo 100x50mm (540 Innova)</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_height">50</field>
+        <field name="page_width">100</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">2</field>
+        <field name="margin_bottom">2</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_innova_offcut_label" model="ir.actions.report">
+        <field name="name">Etiqueta de Retazo (100×50 mm)</field>
+        <field name="model">innova.offcut</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_offcut_inventory.report_offcut_label_document</field>
+        <field name="report_file">innova_offcut_inventory.report_offcut_label_document</field>
+        <field name="paperformat_id" ref="paperformat_innova_offcut_label"/>
+        <field name="print_report_name">'Etiqueta_%s' % (object.name or 'Retazo')</field>
+        <field name="binding_model_id" ref="model_innova_offcut"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_offcut_label_document">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="border: 1px solid #222; padding: 4px 6px; font-family: sans-serif; page-break-after: always;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 68%; vertical-align: top;">
+                                <div style="font-size: 10px; color: #555; font-weight: bold;">540 INNOVA · RETAZO REUTILIZABLE</div>
+                                <div style="font-size: 16px; font-weight: bold; margin: 2px 0;"><span t-field="o.name"/></div>
+                                <div style="font-size: 11px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;">
+                                    <span t-field="o.product_id.name"/>
+                                </div>
+                                <div style="font-size: 10px; margin-top: 2px;">
+                                    <span t-if="o.color_id"><strong>Color:</strong> <span t-field="o.color_id.name"/> · </span>
+                                    <span t-if="o.rack_position"><strong>Rack:</strong> <span t-field="o.rack_position"/></span>
+                                </div>
+                                <div style="font-size: 18px; font-weight: 900; margin-top: 4px; background: #111; color: #fff; display: inline-block; padding: 1px 6px;">
+                                    <span t-field="o.dimensions_display"/>
+                                </div>
+                            </td>
+                            <td style="width: 32%; text-align: center; vertical-align: middle;">
+                                <img t-att-src="'/report/barcode/?barcode_type=QR&amp;value=%s&amp;width=90&amp;height=90' % o.name"
+                                     style="width: 80px; height: 80px;" alt="QR Retazo"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="font-size: 8px; color: #444; margin-top: 3px; border-top: 1px dashed #888; padding-top: 2px;">
+                        <span><strong>Origen:</strong> <span t-esc="o.origin_sale_order_id.name or o.origin_mo_id.name or 'Almacén'"/></span>
+                        <span style="float: right;"><strong>Ubicación:</strong> <span t-esc="o.location_id.complete_name or '-'"/></span>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

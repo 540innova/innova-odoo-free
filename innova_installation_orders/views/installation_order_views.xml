@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_installation_order_tree" model="ir.ui.view">
+        <field name="name">innova.installation.order.tree</field>
+        <field name="model">innova.installation.order</field>
+        <field name="arch" type="xml">
+            <tree string="Órdenes de Instalación">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="team_id"/>
+                <field name="leader_id"/>
+                <field name="scheduled_start"/>
+                <field name="installed_qty"/>
+                <field name="total_qty"/>
+                <field name="progress_pct" widget="progressbar"/>
+                <field name="blocking_incident_count" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('scheduled', 'in_progress')"
+                       decoration-warning="state in ('partial', 'completed')"
+                       decoration-success="state == 'signed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_installation_order_kanban" model="ir.ui.view">
+        <field name="name">innova.installation.order.kanban</field>
+        <field name="model">innova.installation.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="team_id"/>
+                <field name="progress_pct"/>
+                <field name="blocking_incident_count"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong><field name="name"/></strong>
+                                <span class="badge text-bg-primary"><field name="progress_pct"/>%</span>
+                            </div>
+                            <div class="text-truncate"><strong><field name="partner_id"/></strong></div>
+                            <div class="small text-muted">
+                                Pedido: <field name="sale_order_id"/>
+                                <span t-if="record.team_id.value"> · <field name="team_id"/></span>
+                            </div>
+                            <div t-if="record.blocking_incident_count.raw_value &gt; 0" class="mt-1">
+                                <span class="badge text-bg-danger">Incidencias Críticas: <field name="blocking_incident_count"/></span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_innova_installation_order_search" model="ir.ui.view">
+        <field name="name">innova.installation.order.search</field>
+        <field name="model">innova.installation.order</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Órdenes de Instalación">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="team_id"/>
+                <field name="leader_id"/>
+                <filter string="En Proceso / Activas" name="active_inst" domain="[('state', 'in', ('scheduled', 'in_progress', 'partial', 'completed'))]"/>
+                <filter string="Con Incidencias Bloqueantes" name="with_blocking" domain="[('blocking_incident_count', '&gt;', 0)]"/>
+                <filter string="Actas Firmadas" name="signed_inst" domain="[('state', '=', 'signed')]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Cuadrilla" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Cliente" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_innova_installation_order_form" model="ir.ui.view">
+        <field name="name">innova.installation.order.form</field>
+        <field name="model">innova.installation.order</field>
+        <field name="arch" type="xml">
+            <form string="Orden de Instalación en Obra">
+                <header>
+                    <button name="action_load_from_sale_order" string="Cargar Aberturas del Pedido" type="object" class="btn-secondary" invisible="state not in ('draft', 'scheduled')"/>
+                    <button name="action_schedule" string="Programar Instalación" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Iniciar Montaje en Obra" type="object" class="btn-primary" invisible="state != 'scheduled'"/>
+                    <button name="action_mark_all_installed" string="Completar 100% y Checklists" type="object" class="btn-secondary" invisible="state not in ('in_progress', 'partial')"/>
+                    <button name="action_register_partial_delivery" string="Registrar Entrega Parcial" type="object" class="btn-warning" invisible="state not in ('in_progress', 'partial')"/>
+                    <button name="action_complete_installation" string="Finalizar Montaje" type="object" class="btn-success" invisible="state not in ('in_progress', 'partial')"/>
+                    <button name="action_sign_and_close" string="Firmar y Cerrar Acta" type="object" class="btn-primary" invisible="state not in ('partial', 'completed')"/>
+                    <button name="action_open_new_incident" string="Reportar Incidencia" type="object" class="btn-danger" invisible="state in ('draft', 'cancelled')"/>
+                    <button name="action_reset_draft" string="Volver a Borrador" type="object" class="btn-secondary" invisible="state not in ('scheduled', 'cancelled')"/>
+                    <button name="action_cancel" string="Cancelar" type="object" class="btn-secondary" invisible="state in ('signed', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,in_progress,partial,completed,signed"/>
+                </header>
+                <sheet>
+                    <field name="blocking_incident_count" invisible="1"/>
+                    <field name="incident_count" invisible="1"/>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="blocking_incident_count == 0">
+                        <strong><i class="fa fa-exclamation-triangle me-1"/> Incidencias Bloqueantes Abiertas: </strong>
+                        <span>Existen <field name="blocking_incident_count" readonly="1" class="oe_inline"/> incidencia(s) Alta/Crítica sin resolver. Debe resolverlas antes de firmar y cerrar el acta definitiva.</span>
+                    </div>
+                    <div class="alert alert-success mb-3" role="status" invisible="state != 'signed'">
+                        <strong><i class="fa fa-check-circle me-1"/> Acta de Entrega Firmada: </strong>
+                        <span>Recibido por <field name="signed_by" readonly="1" class="oe_inline"/> el <field name="signed_on" readonly="1" class="oe_inline"/>.</span>
+                    </div>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_incidents" type="object" class="oe_stat_button" icon="fa-warning" invisible="incident_count == 0">
+                            <field name="incident_count" widget="statinfo" string="Incidencias"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Obra, Pedido y Despacho">
+                            <field name="sale_order_id" readonly="state in ('completed', 'signed')"/>
+                            <field name="partner_id"/>
+                            <field name="site_address" placeholder="Dirección exacta de instalación / torre / piso"/>
+                            <field name="picking_ids" widget="many2many_tags"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Cuadrilla, Programación y Avance">
+                            <field name="team_id"/>
+                            <field name="leader_id"/>
+                            <field name="scheduled_start"/>
+                            <field name="scheduled_end"/>
+                            <field name="actual_start"/>
+                            <field name="actual_end"/>
+                            <field name="progress_pct" widget="progressbar"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Aberturas y Checklist Técnico">
+                            <group>
+                                <group>
+                                    <field name="total_qty"/>
+                                    <field name="installed_qty"/>
+                                </group>
+                                <group>
+                                    <field name="pending_qty"/>
+                                </group>
+                            </group>
+                            <field name="line_ids" readonly="state in ('signed', 'cancelled')">
+                                <tree editable="bottom"
+                                      decoration-success="line_state == 'installed'"
+                                      decoration-warning="line_state == 'partial'"
+                                      decoration-danger="line_state == 'incident'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="position_code"/>
+                                    <field name="scheme_design_id"/>
+                                    <field name="serie_id" optional="show"/>
+                                    <field name="color_id" optional="show"/>
+                                    <field name="width_mm"/>
+                                    <field name="height_mm"/>
+                                    <field name="qty_ordered"/>
+                                    <field name="qty_delivered" optional="show"/>
+                                    <field name="qty_installed"/>
+                                    <field name="qty_pending"/>
+                                    <field name="plumb_level_ok"/>
+                                    <field name="anchoring_ok"/>
+                                    <field name="sealing_ok"/>
+                                    <field name="glazing_ok"/>
+                                    <field name="hardware_adjusted"/>
+                                    <field name="cleaning_ok"/>
+                                    <field name="checklist_complete" optional="hide"/>
+                                    <field name="line_state" widget="badge"
+                                           decoration-success="line_state == 'installed'"
+                                           decoration-warning="line_state == 'partial'"
+                                           decoration-danger="line_state == 'incident'"/>
+                                    <field name="notes" optional="show"/>
+                                </tree>
+                                <form string="Detalle de Abertura en Instalación">
+                                    <header>
+                                        <button name="action_check_all_items" string="Marcar Todo el Checklist OK" type="object" class="btn-secondary"/>
+                                    </header>
+                                    <group>
+                                        <group string="Abertura y Medidas">
+                                            <field name="position_code"/>
+                                            <field name="scheme_design_id"/>
+                                            <field name="serie_id"/>
+                                            <field name="color_id"/>
+                                            <field name="width_mm"/>
+                                            <field name="height_mm"/>
+                                        </group>
+                                        <group string="Avance Cuantitativo">
+                                            <field name="qty_ordered"/>
+                                            <field name="qty_delivered"/>
+                                            <field name="qty_installed"/>
+                                            <field name="qty_pending"/>
+                                            <field name="line_state"/>
+                                        </group>
+                                    </group>
+                                    <group string="Checklist Técnico de Montaje">
+                                        <group>
+                                            <field name="plumb_level_ok"/>
+                                            <field name="anchoring_ok"/>
+                                            <field name="sealing_ok"/>
+                                        </group>
+                                        <group>
+                                            <field name="glazing_ok"/>
+                                            <field name="hardware_adjusted"/>
+                                            <field name="cleaning_ok"/>
+                                            <field name="checklist_complete"/>
+                                        </group>
+                                    </group>
+                                    <group string="Evidencia Fotográfica y Notas">
+                                        <group>
+                                            <field name="notes"/>
+                                        </group>
+                                        <group>
+                                            <field name="photo_installed" widget="image" filename="photo_installed_filename"/>
+                                            <field name="photo_installed_filename" invisible="1"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Incidencias en Sitio">
+                            <field name="incident_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="installation_line_id"/>
+                                    <field name="incident_type"/>
+                                    <field name="severity" widget="badge" decoration-danger="severity in ('high', 'critical')"/>
+                                    <field name="assigned_to_id"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Acta de Entrega y Firma Digital">
+                            <group>
+                                <group string="Datos de Conformidad">
+                                    <field name="signed_by" readonly="state == 'signed'" placeholder="Nombre completo de quien recibe la obra"/>
+                                    <field name="signed_role" readonly="state == 'signed'"/>
+                                    <field name="client_rating" readonly="state == 'signed'"/>
+                                    <field name="signed_on"/>
+                                    <field name="closing_notes" readonly="state == 'signed'" placeholder="Observaciones finales de entrega, garantías o pendientes menores..."/>
+                                </group>
+                                <group string="Firma del Receptor">
+                                    <field name="client_signature" widget="signature" readonly="state == 'signed'"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_installation_order" model="ir.actions.act_window">
+        <field name="name">Órdenes de Instalación</field>
+        <field name="res_model">innova.installation.order</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="search_view_id" ref="view_innova_installation_order_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_installation_orders"
+              name="Órdenes de Instalación"
+              parent="innova_site_measurement.menu_innova_site_operations_cat"
+              action="action_innova_installation_order"
+              sequence="30"/>
+    <menuitem id="menu_innova_installation_incidents"
+              name="Incidencias en Obra"
+              parent="innova_site_measurement.menu_innova_site_operations_cat"
+              action="action_innova_installation_incident"
+              sequence="40"/>
+    <menuitem id="menu_innova_installation_teams"
+              name="Cuadrillas de Instalación"
+              parent="innova_site_measurement.menu_innova_site_operations_cat"
+              action="action_innova_installation_team"
+              sequence="50"/>
+</odoo>

@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_cascade_property_matrix
+#: model:ir.model,name:innova_cascade_property_matrix.model_innova_property_cascade_rule
+msgid "Regla Matricial de Cascada de Propiedades (Doble Condicionamiento OP 2.1)"
+msgstr "Double-Conditioning Property Cascade Rule (OP 2.1)"

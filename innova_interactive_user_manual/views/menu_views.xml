@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_interactive_manual_root"
+              name="Manual Interactivo"
+              parent="innova_pro_enterprise.menu_innova_pro_root"
+              sequence="95"/>
+    <menuitem id="menu_innova_interactive_manual_open"
+              name="Manual de Usuario Interactivo (Paso a Paso)"
+              parent="menu_innova_interactive_manual_root"
+              action="action_innova_interactive_user_manual_client"
+              sequence="10"/>
+    <menuitem id="menu_innova_interactive_manual_admin"
+              name="Administrar Capítulos y Notas Personalizadas"
+              parent="menu_innova_interactive_manual_root"
+              action="action_innova_manual_chapter_admin"
+              sequence="20"/>
+</odoo>

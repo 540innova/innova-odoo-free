@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_tour_voice_preset_user,innova.tour.voice.preset.user,model_innova_tour_voice_preset,base.group_user,1,1,1,1
+access_innova_tour_script_template_user,innova.tour.script.template.user,model_innova_tour_script_template,base.group_user,1,1,1,1
+access_innova_tour_script_template_line_user,innova.tour.script.template.line.user,model_innova_tour_script_template_line,base.group_user,1,1,1,1
+access_innova_tour_video_project_user,innova.tour.video.project.user,model_innova_tour_video_project,base.group_user,1,1,1,1
+access_innova_tour_video_scene_user,innova.tour.video.scene.user,model_innova_tour_video_scene,base.group_user,1,1,1,1

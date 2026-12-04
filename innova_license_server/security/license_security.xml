@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_innova_license" model="ir.module.category">
+        <field name="name">Innova License Server</field>
+        <field name="sequence">95</field>
+    </record>
+
+    <record id="group_license_manager" model="res.groups">
+        <field name="name">Administrador de Licencias</field>
+        <field name="category_id" ref="module_category_innova_license"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

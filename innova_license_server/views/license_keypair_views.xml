@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_license_keypair_tree" model="ir.ui.view">
+        <field name="name">innova.license.keypair.tree</field>
+        <field name="model">innova.license.keypair</field>
+        <field name="arch" type="xml">
+            <tree string="Claves Ed25519">
+                <header>
+                    <button name="action_generate_new_keypair_ui" string="Generar Nuevo Par de Claves Ed25519" type="object" class="btn-primary"/>
+                </header>
+                <field name="name"/>
+                <field name="fingerprint"/>
+                <field name="is_default" widget="boolean_toggle"/>
+                <field name="created_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_license_keypair_form" model="ir.ui.view">
+        <field name="name">innova.license.keypair.form</field>
+        <field name="model">innova.license.keypair</field>
+        <field name="arch" type="xml">
+            <form string="Par de Claves Ed25519">
+                <header>
+                    <button name="action_generate_new_keypair_ui" string="Generar Nuevo Par de Claves Ed25519" type="object" class="btn-primary"/>
+                    <button name="action_set_default" string="Marcar como Activa por Defecto" type="object" class="btn-secondary" invisible="is_default"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="fingerprint"/>
+                            <field name="is_default"/>
+                            <field name="created_date"/>
+                        </group>
+                        <group string="Descarga de Archivos .pem">
+                            <field name="public_key_file" filename="public_key_filename"/>
+                            <field name="public_key_filename" invisible="1"/>
+                            <field name="private_key_file" filename="private_key_filename"/>
+                            <field name="private_key_filename" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Clave Pública Ed25519 (Copiar al Cliente)">
+                        <field name="public_key_pem" widget="CopyClipboardText" nolabel="1"/>
+                    </group>
+                    <group string="Clave Privada Ed25519 (Solo Servidor - Confidencial)">
+                        <field name="private_key_pem" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_license_keypair" model="ir.actions.act_window">
+        <field name="name">Claves Ed25519</field>
+        <field name="res_model">innova.license.keypair</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

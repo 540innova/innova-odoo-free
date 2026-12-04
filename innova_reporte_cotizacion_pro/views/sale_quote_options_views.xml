@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend sale.order form with Quote Layout & Multi-Currency tab + Print button -->
+    <record id="view_order_form_inherit_quote_pro_options" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.quote.pro.options</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="97"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_preview_innova_quote_pdf"
+                        string="Imprimir Cotización (OP / 540)"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-print"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Diseño Cotización y Multi-Divisa" name="innova_quote_layout_fx_page">
+                    <field name="innova_quote_show_drawings" invisible="1"/>
+                    <field name="innova_use_custom_fx" invisible="1"/>
+                    <group>
+                        <group string="1. Plantilla Visual e Imágenes de Aberturas">
+                            <field name="innova_quote_layout_style"/>
+                            <field name="innova_quote_show_drawings" widget="boolean_toggle"/>
+                            <field name="innova_quote_drawing_source" invisible="not innova_quote_show_drawings"/>
+                            <field name="innova_quote_drawing_size" invisible="not innova_quote_show_drawings"/>
+                            <field name="innova_quote_group_installation" widget="boolean_toggle"/>
+                            <field name="innova_quote_delivery_terms"/>
+                            <field name="innova_quote_payment_terms_note"/>
+                        </group>
+                        <group string="2. Equivalencia Multi-Divisa Simultánea en Pie PDF">
+                            <field name="innova_secondary_currency_id"/>
+                            <field name="innova_tertiary_currency_id"/>
+                            <field name="innova_use_custom_fx" widget="boolean_toggle"/>
+                            <field name="innova_secondary_fx_rate" invisible="not innova_use_custom_fx"/>
+                            <field name="innova_tertiary_fx_rate" invisible="not innova_use_custom_fx"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend res.company form with default quote layout & letterhead banner -->
+    <record id="view_company_form_inherit_innova_quote_branding" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.innova.quote.branding</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Cotizaciones Comerciales 540 Innova" name="innova_company_quote_branding_page">
+                    <group>
+                        <field name="innova_default_quote_layout"/>
+                        <field name="innova_quote_header_banner" widget="image"/>
+                        <field name="innova_quote_footer_notes"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

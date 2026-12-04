@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_inherit_innova_workbench_pref" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.innova.workbench.pref</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences']//group" position="inside">
+                <group string="540 Innova Pro — Interfaz de Diseño">
+                    <field name="innova_default_design_ui"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_form_simple_modif_inherit_innova_wb" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.inherit.innova.wb</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <group string="540 Innova Pro — Interfaz Predeterminada">
+                    <field name="innova_default_design_ui"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

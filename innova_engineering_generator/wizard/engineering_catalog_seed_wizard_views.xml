@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_engineering_catalog_seed_wizard_form" model="ir.ui.view">
+        <field name="name">innova.engineering.catalog.seed.wizard.form</field>
+        <field name="model">innova.engineering.catalog.seed.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Poblar Catálogo Multi-Mercado de Series, Tipologías y Diseños">
+                <div class="alert alert-info mb-3" role="status">
+                    <strong><i class="fa fa-globe me-1"/> Catálogo Multi-Mercado de Ingeniería: </strong>
+                    Genera automáticamente las <strong>Series (18)</strong>, <strong>Tipologías Técnicas con Recetas AST</strong>, <strong>Catálogo Comercial</strong> y <strong>Diseños Maestros (26)</strong> de Bolivia/Sudamérica, Europa EN, Norteamérica NFRC/AAMA y Muro Cortina.
+                </div>
+                <group>
+                    <field name="market_region" widget="radio"/>
+                    <field name="enable_designs_in_sales" widget="boolean_toggle"/>
+                    <field name="overwrite_existing" widget="boolean_toggle"/>
+                </group>
+                <footer>
+                    <button name="action_seed_engineering_catalog"
+                            string="Generar Series, Tipologías y Diseños"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-download"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_engineering_catalog_seed_wizard" model="ir.actions.act_window">
+        <field name="name">Catálogo Multi-Mercado (Series y Diseños)</field>
+        <field name="res_model">innova.engineering.catalog.seed.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

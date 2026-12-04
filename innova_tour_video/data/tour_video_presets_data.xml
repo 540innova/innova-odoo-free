@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_innova_tour_video_project" model="ir.sequence">
+            <field name="name">Proyecto Video Tour 540 Innova</field>
+            <field name="code">innova.tour.video.project</field>
+            <field name="prefix">VID-%(year)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="voice_preset_es_latam_male" model="innova.tour.voice.preset">
+            <field name="name">Español Latinoamérica — Voz Masculina Ejecutiva (Marcelo)</field>
+            <field name="language_code">es-BO</field>
+            <field name="voice_gender">male</field>
+            <field name="tts_engine">edge_tts</field>
+            <field name="voice_identifier">es-BO-MarceloNeural</field>
+            <field name="speaking_rate">1.00</field>
+            <field name="pitch_hz">0</field>
+        </record>
+
+        <record id="voice_preset_es_latam_female" model="innova.tour.voice.preset">
+            <field name="name">Español Latinoamérica — Voz Femenina Comercial (Sofía)</field>
+            <field name="language_code">es-BO</field>
+            <field name="voice_gender">female</field>
+            <field name="tts_engine">edge_tts</field>
+            <field name="voice_identifier">es-BO-SofiaNeural</field>
+            <field name="speaking_rate">1.02</field>
+            <field name="pitch_hz">0</field>
+        </record>
+
+        <record id="voice_preset_es_spain_male" model="innova.tour.voice.preset">
+            <field name="name">Español España — Voz Técnica Industrial (Álvaro)</field>
+            <field name="language_code">es-ES</field>
+            <field name="voice_gender">male</field>
+            <field name="tts_engine">edge_tts</field>
+            <field name="voice_identifier">es-ES-AlvaroNeural</field>
+            <field name="speaking_rate">1.00</field>
+            <field name="pitch_hz">0</field>
+        </record>
+
+        <record id="voice_preset_en_us_male" model="innova.tour.voice.preset">
+            <field name="name">English (US) — Corporate Executive Male (Andrew)</field>
+            <field name="language_code">en-US</field>
+            <field name="voice_gender">male</field>
+            <field name="tts_engine">edge_tts</field>
+            <field name="voice_identifier">en-US-AndrewNeural</field>
+            <field name="speaking_rate">1.00</field>
+            <field name="pitch_hz">0</field>
+        </record>
+
+        <record id="voice_preset_pt_br_female" model="innova.tour.voice.preset">
+            <field name="name">Português (Brasil) — Voz Comercial Feminina (Francisca)</field>
+            <field name="language_code">pt-BR</field>
+            <field name="voice_gender">female</field>
+            <field name="tts_engine">edge_tts</field>
+            <field name="voice_identifier">pt-BR-FranciscaNeural</field>
+            <field name="speaking_rate">1.00</field>
+            <field name="pitch_hz">0</field>
+        </record>
+
+        <record id="voice_preset_offline_local" model="innova.tour.voice.preset">
+            <field name="name">Offline Local (Sin Internet — Motor eSpeak-NG)</field>
+            <field name="language_code">es-BO</field>
+            <field name="voice_gender">male</field>
+            <field name="tts_engine">pyttsx3_espeak</field>
+            <field name="voice_identifier">es-la</field>
+            <field name="speaking_rate">0.95</field>
+            <field name="pitch_hz">0</field>
+        </record>
+    </data>
+</odoo>

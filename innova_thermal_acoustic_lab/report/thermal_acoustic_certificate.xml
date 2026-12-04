@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_thermal_acoustic_certificate" model="ir.actions.report">
+        <field name="name">Certificado Térmico-Acústico (ISO 10077-1 / ISO 717-1)</field>
+        <field name="model">product.scheme.design</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_thermal_acoustic_lab.report_thermal_acoustic_doc</field>
+        <field name="report_file">innova_thermal_acoustic_lab.report_thermal_acoustic_doc</field>
+        <field name="print_report_name">'Certificado_Termico_Acustico_%s' % (object.code or object.name)</field>
+        <field name="binding_model_id" ref="innova_pro_enterprise.model_product_scheme_design"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_thermal_acoustic_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-primary border-bottom pb-2">
+                            CERTIFICADO DE DESEMPEÑO TÉRMICO Y ACÚSTICO DE ENVOLVENTE
+                        </h3>
+                        <p class="small text-muted">
+                            Cálculo normativo bajo estándares <b>ISO 10077-1</b> (Transmitancia Térmica), <b>EN 673</b>, <b>NFRC</b> e <b>ISO 717-1</b> (Atenuación Acústica) — Apto para licitaciones <b>LEED / EDGE</b>.
+                        </p>
+
+                        <table class="table table-sm table-bordered mt-3">
+                            <tr>
+                                <th class="bg-light" style="width:25%;">Diseño / Tipología</th>
+                                <td style="width:25%;"><b><span t-field="o.name"/></b> (<span t-field="o.code"/>)</td>
+                                <th class="bg-light" style="width:25%;">Serie / Sistema</th>
+                                <td style="width:25%;"><span t-field="o.serie_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Dimensiones (W × H)</th>
+                                <td><span t-field="o.width_std"/> × <span t-field="o.height_std"/> mm</td>
+                                <th class="bg-light">Área Total Aw</th>
+                                <td><span t-field="o.window_total_area_m2"/> m²</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light">Área Vidrio Ag / Marco Af</th>
+                                <td>Ag = <span t-field="o.glass_area_ag_m2"/> m² | Af = <span t-field="o.frame_area_af_m2"/> m²</td>
+                                <th class="bg-light">Perímetro Intercalario lg</th>
+                                <td><span t-field="o.glass_edge_perimeter_lg_m"/> m</td>
+                            </tr>
+                        </table>
+
+                        <h5 class="mt-4 text-secondary">Memoria de Cálculo Térmico (ISO 10077-1 / NFRC)</h5>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th>Uf Marco (W/m²K)</th>
+                                    <th>Ug Vidrio (W/m²K)</th>
+                                    <th>Ψ Separador (W/mK)</th>
+                                    <th>Uw Global (W/m²K)</th>
+                                    <th>U-Factor NFRC</th>
+                                    <th>SHGC Efectivo</th>
+                                    <th>Clase Energética</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.effective_uf_w_m2k"/></td>
+                                    <td><span t-field="o.effective_ug_w_m2k"/></td>
+                                    <td><span t-field="o.effective_psi_w_mk"/></td>
+                                    <td><b><span t-field="o.uw_window_w_m2k"/></b></td>
+                                    <td><span t-field="o.uw_nfrc_btu"/></td>
+                                    <td><span t-field="o.shgc_effective"/></td>
+                                    <td><b><span t-field="o.energy_efficiency_class"/></b></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h5 class="mt-4 text-secondary">Memoria de Cálculo Acústico (ISO 717-1)</h5>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th>Rw Marco (dB)</th>
+                                    <th>Rw Acristalamiento (dB)</th>
+                                    <th>Rw Global Ventana (dB)</th>
+                                    <th>Objetivo Proyecto (dB)</th>
+                                    <th>Dictamen Acústico</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.effective_frame_rw_db"/> dB</td>
+                                    <td><span t-field="o.effective_glass_rw_db"/> dB</td>
+                                    <td><b><span t-field="o.rw_window_db"/> dB</b></td>
+                                    <td>≥ <span t-field="o.target_min_rw"/> dB</td>
+                                    <td><span t-field="o.acoustic_compliance_status"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="mt-5 pt-4 text-center small text-muted border-top">
+                            Documento técnico generado automáticamente por <b>540 Innova Pro Enterprise</b> — Ingeniería de Cerramientos.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

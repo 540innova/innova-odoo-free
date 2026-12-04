@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_offcut" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.offcut</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_offcut_match_wizard"
+                        string="Buscar Retazos Disponibles"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+                <button name="action_register_offcut_from_sale"
+                        string="Registrar Sobrantes"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state not in ('sale', 'done')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_offcuts"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-recycle"
+                        invisible="offcut_count == 0">
+                    <field name="offcut_count" widget="statinfo" string="Retazos"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_form_inherit_offcut" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.offcut</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_offcut_match_wizard"
+                        string="Buscar Retazos"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state in ('done', 'cancel')"/>
+                <button name="action_register_offcut_from_mo"
+                        string="Registrar Sobrantes"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_offcuts"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-recycle"
+                        invisible="offcut_count == 0">
+                    <field name="offcut_count" widget="statinfo" string="Retazos"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

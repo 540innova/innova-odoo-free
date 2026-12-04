@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_dvh_composition_tree" model="ir.ui.view">
+        <field name="name">innova.dvh.composition.tree</field>
+        <field name="model">innova.dvh.composition</field>
+        <field name="arch" type="xml">
+            <tree string="Composiciones Termopanel DVH (3 Capas)">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="outer_glass_id"/>
+                <field name="outer_thickness_mm"/>
+                <field name="spacer_product_id"/>
+                <field name="air_gap_mm"/>
+                <field name="inner_glass_id"/>
+                <field name="inner_thickness_mm"/>
+                <field name="total_thickness_mm"/>
+                <field name="weight_kg_m2"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_dvh_composition_form" model="ir.ui.view">
+        <field name="name">innova.dvh.composition.form</field>
+        <field name="model">innova.dvh.composition</field>
+        <field name="arch" type="xml">
+            <form string="Composición Termopanel DVH (3 Componentes MRP)">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ej. DVH 6+12+6 (Templado 6mm + Cámara 12mm + Laminado 3+3)"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identificación y Totales Físicos">
+                            <field name="code" placeholder="DVH-6-12-33"/>
+                            <field name="short_label"/>
+                            <field name="total_thickness_mm"/>
+                            <field name="weight_kg_m2"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Desglose de 3 Capas Independientes (MRP / BoM)">
+                            <field name="outer_glass_id"/>
+                            <field name="outer_thickness_mm"/>
+                            <field name="spacer_product_id"/>
+                            <field name="air_gap_mm"/>
+                            <field name="inner_glass_id"/>
+                            <field name="inner_thickness_mm"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_dvh_composition" model="ir.actions.act_window">
+        <field name="name">Composiciones Termopanel DVH (3 Capas)</field>
+        <field name="res_model">innova.dvh.composition</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

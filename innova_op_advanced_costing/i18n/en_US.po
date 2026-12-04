@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_op_advanced_costing
+#: model:ir.model,name:innova_op_advanced_costing.model_innova_coupled_assembly
+msgid "Conjunto de Aberturas Acopladas (Grupo de Productos OP 2.1)"
+msgstr "Coupled Openings Assembly (OP 2.1 Product Group)"

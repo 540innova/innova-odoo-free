@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_formula_studio_wizard_form" model="ir.ui.view">
+        <field name="name">innova.formula.studio.wizard.form</field>
+        <field name="model">innova.formula.studio.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Laboratorio de Fórmulas: Generador, Simulador e Inyector">
+                <sheet>
+                    <field name="last_feedback_html" nolabel="1" invisible="not last_feedback_html"/>
+                    <field name="validation_report_html" nolabel="1"/>
+
+                    <group col="2" class="mt-2">
+                        <group string="1. Constructor de Fórmula">
+                            <field name="formula_id"/>
+                            <field name="preset_pattern"/>
+                            <field name="formula_name"/>
+                            <field name="component_type"/>
+                            <field name="expression" placeholder="Ej: (W + O) / 2 - 45"/>
+                            <label for="expression" string="Insertar Variable"/>
+                            <div class="o_row flex-wrap" style="gap:4px;">
+                                <button name="action_insert_token" string="+ W" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'W'}"/>
+                                <button name="action_insert_token" string="+ H" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'H'}"/>
+                                <button name="action_insert_token" string="+ O" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'O'}"/>
+                                <button name="action_insert_token" string="+ GP" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'GP'}"/>
+                                <button name="action_insert_token" string="+ PC" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'PC'}"/>
+                                <button name="action_insert_token" string="+ EE" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'EE'}"/>
+                                <button name="action_insert_token" string="+ N" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': 'N'}"/>
+                                <button name="action_insert_token" string="|" type="object" class="btn btn-outline-secondary btn-sm" context="{'token': '|'}"/>
+                            </div>
+                            <field name="multiplier"/>
+                            <field name="discount_mm"/>
+                            <field name="joint_type"/>
+                        </group>
+
+                        <group string="2. Simulador Paramétrico en Vivo">
+                            <field name="serie_id"/>
+                            <field name="width_mm"/>
+                            <field name="height_mm"/>
+                            <field name="leaf_count"/>
+                            <field name="overlap_mm"/>
+                            <field name="gp_mm"/>
+                            <field name="pc_mm"/>
+                            <field name="sim_status" widget="badge" decoration-success="sim_status == 'ok'" decoration-warning="sim_status == 'warn'" decoration-danger="sim_status == 'error'"/>
+                            <field name="sim_result_summary"/>
+                            <field name="sim_total_summary"/>
+                        </group>
+                    </group>
+
+                    <separator string="Tabla de Sensibilidad Multi-Medida (Validación de Vanos Estándar)"/>
+                    <field name="sim_matrix_html" nolabel="1"/>
+
+                    <separator string="3. Ocupar en Receta Técnica o Diseño de Ingeniería"/>
+                    <group col="2">
+                        <group>
+                            <field name="target_mode"/>
+                            <field name="save_in_catalog"/>
+                        </group>
+                        <group>
+                            <field name="typology_id" invisible="target_mode not in ('typology_line', 'typology_new')" required="target_mode in ('typology_line', 'typology_new')"/>
+                            <field name="typology_line_id" invisible="target_mode != 'typology_line'" required="target_mode == 'typology_line'"/>
+                            <field name="scheme_id" invisible="target_mode not in ('scheme_line', 'scheme_new')" required="target_mode in ('scheme_line', 'scheme_new')"/>
+                            <field name="scheme_line_id" invisible="target_mode != 'scheme_line'" required="target_mode == 'scheme_line'"/>
+                            <field name="piece_id" invisible="target_mode not in ('typology_new', 'scheme_new')" required="target_mode in ('typology_new', 'scheme_new')"/>
+                            <field name="product_id" invisible="target_mode not in ('typology_new', 'scheme_new')" required="target_mode in ('typology_new', 'scheme_new')"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_simulate_now" string="Simular y Validar" type="object" class="btn-info"/>
+                    <button name="action_apply_formula" string="Aplicar Fórmula" type="object" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_formula_studio_wizard" model="ir.actions.act_window">
+        <field name="name">Generador y Simulador de Fórmulas</field>
+        <field name="res_model">innova.formula.studio.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

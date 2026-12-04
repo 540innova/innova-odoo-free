@@ -1,0 +1,25 @@
+.o_innova_mes_kiosk {
+    background-color: #0f172a;
+    color: #f8fafc;
+    min-height: calc(100vh - 46px);
+
+    .mes-station-btn {
+        min-height: 54px;
+        font-weight: 700;
+        border-radius: 10px;
+    }
+
+    .mes-action-btn {
+        min-height: 68px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        border-radius: 12px;
+        letter-spacing: 0.4px;
+    }
+
+    .mes-svg-box svg {
+        max-width: 100%;
+        max-height: 290px;
+        height: auto;
+    }
+}

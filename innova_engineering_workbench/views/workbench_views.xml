@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Unified 3-Panel Workbench Form View (priority=999 so explicit view_id selection works cleanly while get_view routes default users here) -->
+    <record id="view_product_scheme_workbench_form" model="ir.ui.view">
+        <field name="name">product.scheme.design.workbench.form</field>
+        <field name="model">product.scheme.design</field>
+        <field name="priority" eval="999"/>
+        <field name="arch" type="xml">
+            <form string="Workbench de Ingeniería 540 (3 Paneles)">
+                <header>
+                    <button name="action_open_classic_scheme_form"
+                            string="Cambiar a Ficha Multipestaña (Ing. Avanzada)"
+                            type="object"
+                            class="btn-secondary"
+                            icon="fa-list-alt"/>
+                    <button name="action_generate_quotation"
+                            string="Cotizar Cliente"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-file-text-o"/>
+                </header>
+                <sheet>
+                    <div class="oe_title mb-2">
+                        <label for="name" string="Nombre del Diseño"/>
+                        <h2><field name="name" placeholder="Ej. Ventana Corrediza 2 Hojas Sala"/></h2>
+                    </div>
+                    <field name="workbench_state_json" widget="innova_engineering_workbench" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Add Quick Launch Button in Classic Multi-Tab product.scheme.design Form -->
+    <record id="view_product_scheme_form_workbench_button" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.workbench.button</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="priority" eval="95"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_engineering_workbench"
+                        string="Abrir Workbench 3 Paneles"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-sliders"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action to open Workbench directly -->
+    <record id="action_innova_engineering_workbench" model="ir.actions.act_window">
+        <field name="name">Workbench de Ingeniería 540 (3 Paneles)</field>
+        <field name="res_model">product.scheme.design</field>
+        <field name="view_mode">tree,form</field>
+        <field name="views" eval="[(False, 'tree'), (ref('view_product_scheme_workbench_form'), 'form')]"/>
+        <field name="domain">[('is_sale_variant', '=', False)]</field>
+    </record>
+</odoo>

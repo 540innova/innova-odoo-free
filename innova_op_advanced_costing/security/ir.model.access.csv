@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_labor_task_rate_user,innova.labor.task.rate.user,model_innova_labor_task_rate,base.group_user,1,1,1,0
+access_innova_labor_task_rate_sales,innova.labor.task.rate.sales,model_innova_labor_task_rate,sales_team.group_sale_salesman,1,1,1,0
+access_innova_labor_task_rate_mrp,innova.labor.task.rate.mrp,model_innova_labor_task_rate,mrp.group_mrp_user,1,1,1,1
+access_innova_coupled_asm_user,innova.coupled.assembly.user,model_innova_coupled_assembly,base.group_user,1,1,1,1
+access_innova_coupled_asm_sales,innova.coupled.assembly.sales,model_innova_coupled_assembly,sales_team.group_sale_salesman,1,1,1,1
+access_innova_coupled_asm_line_user,innova.coupled.assembly.line.user,model_innova_coupled_assembly_line,base.group_user,1,1,1,1
+access_innova_coupled_asm_line_sales,innova.coupled.assembly.line.sales,model_innova_coupled_assembly_line,sales_team.group_sale_salesman,1,1,1,1
+access_innova_po_consol_wiz_user,innova.purchase.consolidation.wizard.user,model_innova_purchase_consolidation_wizard,base.group_user,1,1,1,1
+access_innova_po_consol_wiz_sales,innova.purchase.consolidation.wizard.sales,model_innova_purchase_consolidation_wizard,sales_team.group_sale_salesman,1,1,1,1
+access_innova_po_consol_line_user,innova.purchase.consolidation.line.user,model_innova_purchase_consolidation_line,base.group_user,1,1,1,1
+access_innova_po_consol_line_sales,innova.purchase.consolidation.line.sales,model_innova_purchase_consolidation_line,sales_team.group_sale_salesman,1,1,1,1

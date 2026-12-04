@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="innova_express_ux.ExpressUxSystray">
+        <div class="o_innova_ux_systray d-flex align-items-center gap-1 me-2">
+            <button type="button"
+                    t-attf-class="btn btn-sm d-flex align-items-center gap-1 fw-bold px-2 py-1 {{ modeBadgeClass }}"
+                    t-on-click="onCycleMode"
+                    title="Cambiar nivel de interfaz INNOVA (Express / Estándar / Experto)">
+                <i t-attf-class="fa {{ modeIcon }}"/>
+                <span class="d-none d-md-inline" t-esc="modeLabel"/>
+            </button>
+            <button type="button"
+                    class="btn btn-sm btn-outline-light text-dark bg-white border d-flex align-items-center gap-1 px-2 py-1"
+                    t-on-click="onToggleTour"
+                    title="Abrir Guía Interactiva de 60 Segundos">
+                <i class="fa fa-question-circle text-primary"/>
+                <span class="d-none d-lg-inline small fw-semibold">Guía 60s</span>
+            </button>
+
+            <!-- Panel Flotante de Tour Interactivo 60s -->
+            <div t-if="state.showTour" class="o_innova_tour_popover shadow-lg border rounded-3 bg-white p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary">Paso <t t-esc="state.tourStep + 1"/> / <t t-esc="tourSteps.length"/></span>
+                    <button type="button" class="btn-close btn-sm" t-on-click="onCloseTour"/>
+                </div>
+                <h6 class="fw-bold text-dark mb-1" t-esc="currentTourStep.title"/>
+                <p class="small text-muted mb-3" t-esc="currentTourStep.body"/>
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" t-att-disabled="state.tourStep === 0" t-on-click="onPrevTourStep">Anterior</button>
+                    <button t-if="state.tourStep &lt; tourSteps.length - 1" type="button" class="btn btn-sm btn-primary" t-on-click="onNextTourStep">Siguiente</button>
+                    <button t-else="" type="button" class="btn btn-sm btn-success" t-on-click="onFinishTour">¡Entendido!</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

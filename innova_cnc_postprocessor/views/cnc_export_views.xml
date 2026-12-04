@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_cnc_export_job_tree" model="ir.ui.view">
+        <field name="name">innova.cnc.export.job.tree</field>
+        <field name="model">innova.cnc.export.job</field>
+        <field name="arch" type="xml">
+            <tree string="Exportaciones CNC (Tronzadoras)">
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="manufacturer"/>
+                <field name="sale_order_id"/>
+                <field name="bar_count"/>
+                <field name="cut_count"/>
+                <field name="efficiency_pct" widget="progressbar"/>
+                <field name="output_filename"/>
+                <field name="state" widget="badge" decoration-success="state == 'exported'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_cnc_export_job_form" model="ir.ui.view">
+        <field name="name">innova.cnc.export.job.form</field>
+        <field name="model">innova.cnc.export.job</field>
+        <field name="arch" type="xml">
+            <form string="Lote de Exportación CNC">
+                <header>
+                    <button name="action_generate_cnc_export"
+                            string="Optimizar y Generar Archivo CNC"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-cogs"/>
+                    <button name="action_download_cnc_file"
+                            string="Descargar Archivo CNC"
+                            type="object"
+                            class="btn-success"
+                            icon="fa-download"
+                            invisible="state != 'exported'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,exported"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Máquina y Origen">
+                            <field name="machine_id"/>
+                            <field name="manufacturer"/>
+                            <field name="file_format"/>
+                            <field name="sale_order_id"/>
+                            <field name="production_ids" widget="many2many_tags"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Optimización 1D y Archivo Nativo">
+                            <field name="bar_count"/>
+                            <field name="cut_count"/>
+                            <field name="total_cut_mm"/>
+                            <field name="usable_remnant_mm"/>
+                            <field name="efficiency_pct" widget="progressbar"/>
+                            <field name="output_filename"/>
+                            <field name="output_file" filename="output_filename"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cortes Optimizados y Códigos QR">
+                            <field name="line_ids" readonly="1">
+                                <tree>
+                                    <field name="bar_index"/>
+                                    <field name="cut_index"/>
+                                    <field name="profile_code"/>
+                                    <field name="product_id"/>
+                                    <field name="color_id"/>
+                                    <field name="piece_name"/>
+                                    <field name="bar_length_mm"/>
+                                    <field name="cut_length_mm"/>
+                                    <field name="angle_left"/>
+                                    <field name="angle_right"/>
+                                    <field name="position_code"/>
+                                    <field name="location_name"/>
+                                    <field name="barcode_qr"/>
+                                    <field name="remnant_mm"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Vista Previa Código CNC">
+                            <field name="raw_preview" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_cnc_export_job" model="ir.actions.act_window">
+        <field name="name">Exportaciones CNC (Tronzadoras)</field>
+        <field name="res_model">innova.cnc.export.job</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
