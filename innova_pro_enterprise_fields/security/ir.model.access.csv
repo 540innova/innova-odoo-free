@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_serie_fields,access.product.serie.fields,model_product_serie,base.group_user,1,1,1,0
+access_product_tipologia_fields,access.product.tipologia.fields,model_product_tipologia,base.group_user,1,1,1,0
+access_product_tipo_apertura,access.product.tipo.apertura,model_product_tipo_apertura,base.group_user,1,1,1,1
+access_product_nivel_trafico,access.product.nivel.trafico,model_product_nivel_trafico,base.group_user,1,1,1,1
+access_innova_inv_class_rule_user,innova.inventory.classification.rule.user,model_innova_inventory_classification_rule,base.group_user,1,0,0,0
+access_innova_inv_class_rule_mgr,innova.inventory.classification.rule.mgr,model_innova_inventory_classification_rule,stock.group_stock_manager,1,1,1,1

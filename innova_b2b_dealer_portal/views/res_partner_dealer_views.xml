@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_innova_b2b_dealer" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.innova.b2b.dealer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Portal B2B Carpintería (Marca Blanca)" name="page_innova_b2b_dealer">
+                    <group>
+                        <group string="Configuración Comercial B2B">
+                            <field name="is_innova_b2b_dealer"/>
+                            <field name="dealer_discount_percent" invisible="not is_innova_b2b_dealer"/>
+                            <field name="dealer_retail_markup_percent" invisible="not is_innova_b2b_dealer"/>
+                        </group>
+                        <group string="Identidad Marca Blanca del Distribuidor" invisible="not is_innova_b2b_dealer">
+                            <field name="dealer_brand_name"/>
+                            <field name="dealer_brand_logo" widget="image" class="oe_avatar"/>
+                            <field name="dealer_brand_primary_color" widget="color"/>
+                        </group>
+                    </group>
+                    <group string="Condiciones Comerciales en PDF Marca Blanca" invisible="not is_innova_b2b_dealer">
+                        <field name="dealer_terms_text" nolabel="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_tour_video_settings_root"
+              name="Estudio Video Tour"
+              parent="base.menu_administration"
+              sequence="35"/>
+
+    <menuitem id="menu_innova_tour_video_projects"
+              name="Proyectos de Video Tour (Ecosistema + Nativos)"
+              parent="menu_innova_tour_video_settings_root"
+              action="action_innova_tour_video_projects"
+              sequence="10"/>
+
+    <menuitem id="menu_innova_tour_script_templates"
+              name="Plantillas de Guion Parametrizables"
+              parent="menu_innova_tour_video_settings_root"
+              action="action_innova_tour_script_templates"
+              sequence="15"/>
+
+    <menuitem id="menu_innova_tour_voice_presets"
+              name="Perfiles de Voz Humana (TTS)"
+              parent="menu_innova_tour_video_settings_root"
+              action="action_innova_tour_voice_presets"
+              sequence="20"/>
+</odoo>

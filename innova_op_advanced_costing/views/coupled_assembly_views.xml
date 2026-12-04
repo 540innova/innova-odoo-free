@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_coupled_assembly_tree" model="ir.ui.view">
+        <field name="name">innova.coupled.assembly.tree</field>
+        <field name="model">innova.coupled.assembly</field>
+        <field name="arch" type="xml">
+            <tree string="Conjuntos de Aberturas Acopladas (MI, PD)">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="serie_id"/>
+                <field name="total_width_mm"/>
+                <field name="total_height_mm"/>
+                <field name="total_cost"/>
+                <field name="suggested_price"/>
+                <field name="consolidated_scheme_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_coupled_assembly_form" model="ir.ui.view">
+        <field name="name">innova.coupled.assembly.form</field>
+        <field name="model">innova.coupled.assembly</field>
+        <field name="arch" type="xml">
+            <form string="Conjunto de Aberturas Acopladas (Grupo de Productos OP 2.1)">
+                <header>
+                    <button name="action_generate_consolidated_scheme"
+                            string="Generar Diseño Consolidado Comercial"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-cubes"/>
+                </header>
+                <sheet>
+                    <field name="perimeter_trim_mode" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ej. Conjunto Puerta + Acople + Ventana Sala"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identificación y Envolvente">
+                            <field name="code"/>
+                            <field name="partner_id"/>
+                            <field name="serie_id"/>
+                            <field name="innova_color_id"/>
+                            <field name="perimeter_trim_mode"/>
+                            <field name="perimeter_trim_product_id" invisible="perimeter_trim_mode == 'none'"/>
+                        </group>
+                        <group string="Totales y Diseño Consolidado">
+                            <field name="total_width_mm"/>
+                            <field name="total_height_mm"/>
+                            <field name="total_cost"/>
+                            <field name="suggested_price"/>
+                            <field name="consolidated_scheme_id"/>
+                        </group>
+                    </group>
+                    <div class="text-center my-2">
+                        <field name="assembly_svg_preview" nolabel="1" readonly="1" widget="html"/>
+                    </div>
+                    <separator string="Aberturas y Perfiles de Acople del Conjunto (Coordenadas MI, PD)"/>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="subtitle_code"/>
+                            <field name="item_role"/>
+                            <field name="scheme_id"/>
+                            <field name="coupler_product_id"/>
+                            <field name="coupler_angle"/>
+                            <field name="margin_left_mm"/>
+                            <field name="floor_lintel_mm"/>
+                            <field name="width_mm"/>
+                            <field name="height_mm"/>
+                            <field name="line_cost" readonly="1"/>
+                            <field name="line_price" readonly="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_coupled_assembly" model="ir.actions.act_window">
+        <field name="name">Conjuntos Acoplados (Grupos MI, PD)</field>
+        <field name="res_model">innova.coupled.assembly</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

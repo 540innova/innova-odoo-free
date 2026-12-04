@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_site_measurement_tree" model="ir.ui.view">
+        <field name="name">innova.site.measurement.tree</field>
+        <field name="model">innova.site.measurement</field>
+        <field name="arch" type="xml">
+            <tree string="Órdenes de Medición en Obra">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <field name="scheduled_date"/>
+                <field name="has_tolerance_alert" widget="boolean_toggle" readonly="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('scheduled', 'in_progress')"
+                       decoration-warning="state == 'to_approve'"
+                       decoration-success="state in ('approved', 'applied')"
+                       decoration-danger="state == 'cancelled'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_site_measurement_search" model="ir.ui.view">
+        <field name="name">innova.site.measurement.search</field>
+        <field name="model">innova.site.measurement</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Órdenes de Medición">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <filter string="Con Alerta de Tolerancia" name="tolerance_alert" domain="[('has_tolerance_alert', '=', True)]"/>
+                <filter string="Pendientes de Aplicar" name="pending" domain="[('state', 'in', ('draft', 'scheduled', 'in_progress', 'to_approve', 'approved'))]"/>
+                <filter string="Aplicadas a Ingeniería" name="applied" domain="[('state', '=', 'applied')]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Técnico" name="group_tech" context="{'group_by': 'technician_id'}"/>
+                    <filter string="Cliente" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_innova_site_measurement_form" model="ir.ui.view">
+        <field name="name">innova.site.measurement.form</field>
+        <field name="model">innova.site.measurement</field>
+        <field name="arch" type="xml">
+            <form string="Orden de Medición en Obra">
+                <header>
+                    <button name="action_load_from_sale_order" string="Cargar Aberturas del Pedido" type="object" class="btn-secondary" invisible="state not in ('draft', 'scheduled')"/>
+                    <button name="action_schedule" string="Programar Visita" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Iniciar en Obra" type="object" class="btn-primary" invisible="state != 'scheduled'"/>
+                    <button name="action_submit_for_approval" string="Enviar a Aprobación" type="object" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_approve" string="Aprobar Medidas" type="object" class="btn-success" groups="innova_site_measurement.group_measurement_supervisor" invisible="state != 'to_approve'"/>
+                    <button name="action_apply_to_engineering" string="Aplicar Medidas Definitivas a Ingeniería" type="object" class="btn-primary" groups="innova_site_measurement.group_measurement_supervisor" invisible="state != 'approved'" confirm="¿Aplicar las medidas definitivas a product.scheme.design y recalcular ingeniería?"/>
+                    <button name="action_reset_draft" string="Volver a Borrador" type="object" class="btn-secondary" invisible="state not in ('scheduled', 'to_approve', 'cancelled')"/>
+                    <button name="action_cancel" string="Cancelar" type="object" class="btn-danger" invisible="state in ('applied', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,in_progress,to_approve,approved,applied"/>
+                </header>
+                <sheet>
+                    <field name="has_tolerance_alert" invisible="1"/>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="not has_tolerance_alert">
+                        <strong><i class="fa fa-exclamation-triangle me-1"/> Alerta de Variación Comercial: </strong>
+                        <span><field name="tolerance_alert_count" readonly="1" class="oe_inline"/> abertura(s) superan la tolerancia permitida respecto a la cotización. Requiere revisión o recotización comercial antes de fabricar.</span>
+                    </div>
+                    <div class="alert alert-success mb-3" role="status" invisible="state != 'applied'">
+                        <strong><i class="fa fa-check-circle me-1"/> Aplicada a Ingeniería: </strong>
+                        Las medidas definitivas ya fueron inyectadas en los diseños paramétricos y recalculadas para fabricación.
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Datos de Obra y Pedido">
+                            <field name="sale_order_id" readonly="state in ('approved', 'applied')"/>
+                            <field name="partner_id"/>
+                            <field name="site_address" placeholder="Dirección exacta de la obra / torre / piso"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Programación y Parámetros Técnicos">
+                            <field name="technician_id"/>
+                            <field name="scheduled_date"/>
+                            <field name="measurement_date"/>
+                            <field name="tolerance_pct"/>
+                            <field name="default_clearance_w"/>
+                            <field name="default_clearance_h"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Mediciones por Abertura (3 Puntos)">
+                            <field name="line_ids" readonly="state in ('applied', 'cancelled')">
+                                <tree editable="bottom" decoration-danger="exceeds_tolerance" decoration-warning="plumb_diff_w &gt; 10 or plumb_diff_h &gt; 10">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="position_code"/>
+                                    <field name="scheme_design_id"/>
+                                    <field name="serie_id" optional="show"/>
+                                    <field name="color_id" optional="show"/>
+                                    <field name="glass_summary" optional="hide"/>
+                                    <field name="quoted_width"/>
+                                    <field name="quoted_height"/>
+                                    <field name="width_top"/>
+                                    <field name="width_mid"/>
+                                    <field name="width_bot"/>
+                                    <field name="height_left"/>
+                                    <field name="height_mid"/>
+                                    <field name="height_right"/>
+                                    <field name="clearance_w" optional="show"/>
+                                    <field name="clearance_h" optional="show"/>
+                                    <field name="final_width" string="Ancho Fab. (mm)"/>
+                                    <field name="final_height" string="Alto Fab. (mm)"/>
+                                    <field name="plumb_diff_w" optional="show"/>
+                                    <field name="plumb_diff_h" optional="show"/>
+                                    <field name="area_diff_pct" string="Var. %"/>
+                                    <field name="exceeds_tolerance" optional="hide"/>
+                                    <field name="wall_status"/>
+                                    <field name="floor_level_confirmed"/>
+                                    <field name="opening_confirmed"/>
+                                    <field name="notes" optional="show"/>
+                                </tree>
+                                <form string="Detalle de Abertura Medida">
+                                    <group>
+                                        <group string="Identificación">
+                                            <field name="position_code"/>
+                                            <field name="scheme_design_id"/>
+                                            <field name="serie_id"/>
+                                            <field name="color_id"/>
+                                            <field name="glass_summary"/>
+                                        </group>
+                                        <group string="Referencia Cotizada">
+                                            <field name="quoted_width"/>
+                                            <field name="quoted_height"/>
+                                            <field name="area_diff_pct"/>
+                                            <field name="exceeds_tolerance"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group string="Anchos Medidos en 3 Puntos (mm)">
+                                            <field name="width_top"/>
+                                            <field name="width_mid"/>
+                                            <field name="width_bot"/>
+                                            <field name="min_width"/>
+                                            <field name="plumb_diff_w"/>
+                                            <field name="clearance_w"/>
+                                            <field name="final_width"/>
+                                        </group>
+                                        <group string="Altos Medidos en 3 Puntos (mm)">
+                                            <field name="height_left"/>
+                                            <field name="height_mid"/>
+                                            <field name="height_right"/>
+                                            <field name="min_height"/>
+                                            <field name="plumb_diff_h"/>
+                                            <field name="clearance_h"/>
+                                            <field name="final_height"/>
+                                        </group>
+                                    </group>
+                                    <group string="Condiciones de Obra y Fotografía">
+                                        <group>
+                                            <field name="wall_status"/>
+                                            <field name="floor_level_confirmed"/>
+                                            <field name="opening_confirmed"/>
+                                            <field name="notes"/>
+                                        </group>
+                                        <group>
+                                            <field name="photo_1" widget="image" filename="photo_1_filename"/>
+                                            <field name="photo_1_filename" invisible="1"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Conformidad y Firma en Obra">
+                            <group>
+                                <group>
+                                    <field name="signed_by" placeholder="Nombre del cliente, arquitecto o residente de obra"/>
+                                    <field name="signed_on"/>
+                                    <field name="notes" placeholder="Observaciones sobre accesos, andamios, fechas de entrega..."/>
+                                </group>
+                                <group>
+                                    <field name="client_signature" widget="signature"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_site_measurement" model="ir.actions.act_window">
+        <field name="name">Órdenes de Medición en Obra</field>
+        <field name="res_model">innova.site.measurement</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_innova_site_measurement_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="uom_category_pharmacy_demo" model="uom.category">
+            <field name="name">Presentación Farmacéutica</field>
+        </record>
+
+        <record id="uom_demo_unit" model="uom.uom">
+            <field name="name">Unidad / Comprimido</field>
+            <field name="category_id" ref="uom_category_pharmacy_demo"/>
+            <field name="uom_type">reference</field>
+            <field name="rounding">0.01</field>
+        </record>
+
+        <record id="uom_demo_blister_10" model="uom.uom">
+            <field name="name">Blíster (10 Unidades)</field>
+            <field name="category_id" ref="uom_category_pharmacy_demo"/>
+            <field name="uom_type">bigger</field>
+            <field name="factor_inv">10.0</field>
+            <field name="rounding">0.01</field>
+        </record>
+
+        <record id="uom_demo_box_30" model="uom.uom">
+            <field name="name">Caja (30 Unidades)</field>
+            <field name="category_id" ref="uom_category_pharmacy_demo"/>
+            <field name="uom_type">bigger</field>
+            <field name="factor_inv">30.0</field>
+            <field name="rounding">0.01</field>
+        </record>
+    </data>
+</odoo>

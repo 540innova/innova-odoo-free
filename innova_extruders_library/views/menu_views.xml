@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_extruder_install_wiz"
+              name="Librería de Extrusoras (Instalar por País/Marca)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_extruder_install_wizard"
+              sequence="32"/>
+    <menuitem id="menu_innova_extruder_profile_specs"
+              name="Catálogo de Matrices de Perfiles (Ix, Iy, kg/m)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_extruder_profile_spec"
+              sequence="34"/>
+</odoo>

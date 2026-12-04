@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_video_tutorial_user,innova.video.tutorial.user,model_innova_video_tutorial,base.group_user,1,1,1,1
+access_innova_video_tutorial_scene_user,innova.video.tutorial.scene.user,model_innova_video_tutorial_scene,base.group_user,1,1,1,1

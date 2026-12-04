@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_product_template_form_inherit_brand" model="ir.ui.view">
+<field name="name">product.template.form.inherit.brand</field>
+<field name="model">product.template</field>
+<field name="inherit_id" ref="product.product_template_only_form_view"/>
+<field name="arch" type="xml">
+<xpath expr="//field[@name='categ_id']" position="after">
+<field name="innova_brand_id"/>
+</xpath>
+</field>
+</record>
+<record id="view_product_template_search_inherit_brand" model="ir.ui.view">
+<field name="name">product.template.search.inherit.brand</field>
+<field name="model">product.template</field>
+<field name="inherit_id" ref="product.product_template_search_view"/>
+<field name="arch" type="xml">
+<xpath expr="//search" position="inside">
+<separator/>
+<filter name="f_with_brand" string="Con marca"
+domain="[('innova_brand_id','!=',False)]"/>
+<filter name="f_without_brand" string="Sin marca"
+domain="[('innova_brand_id','=',False)]"/>
+<filter name="group_brand" string="Marca"
+context="{'group_by':'innova_brand_id'}"/>
+</xpath>
+</field>
+</record>
+</odoo>

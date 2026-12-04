@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_tour_voice_preset_tree" model="ir.ui.view">
+        <field name="name">innova.tour.voice.preset.tree</field>
+        <field name="model">innova.tour.voice.preset</field>
+        <field name="arch" type="xml">
+            <tree string="Perfiles de Voz Humana">
+                <field name="name"/>
+                <field name="language_code"/>
+                <field name="voice_gender"/>
+                <field name="tts_engine"/>
+                <field name="voice_identifier"/>
+                <field name="speaking_rate"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_tour_voice_preset_form" model="ir.ui.view">
+        <field name="name">innova.tour.voice.preset.form</field>
+        <field name="model">innova.tour.voice.preset</field>
+        <field name="arch" type="xml">
+            <form string="Perfil de Locución de Voz Humana">
+                <sheet>
+                    <field name="output_video_attachment_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="language_code"/>
+                            <field name="voice_gender"/>
+                        </group>
+                        <group>
+                            <field name="tts_engine"/>
+                            <field name="voice_identifier"/>
+                            <field name="speaking_rate"/>
+                            <field name="pitch_hz"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_tour_voice_presets" model="ir.actions.act_window">
+        <field name="name">Perfiles de Voz Humana (TTS)</field>
+        <field name="res_model">innova.tour.voice.preset</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Plantillas de Guion Parametrizables -->
+    <record id="view_innova_tour_script_template_tree" model="ir.ui.view">
+        <field name="name">innova.tour.script.template.tree</field>
+        <field name="model">innova.tour.script.template</field>
+        <field name="arch" type="xml">
+            <tree string="Plantillas de Guion Parametrizables">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="tour_scope"/>
+                <field name="ir_module_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_tour_script_template_form" model="ir.ui.view">
+        <field name="name">innova.tour.script.template.form</field>
+        <field name="model">innova.tour.script.template</field>
+        <field name="arch" type="xml">
+            <form string="Plantilla de Guion Parametrizable">
+                <sheet>
+                    <field name="output_video_attachment_id" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tour_scope"/>
+                            <field name="ir_module_id"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="description" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Escenas y Transacciones Parametrizadas">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="stage_code"/>
+                                    <field name="name"/>
+                                    <field name="narration_text"/>
+                                    <field name="target_model_name"/>
+                                    <field name="view_mode"/>
+                                    <field name="auto_create_tx"/>
+                                    <field name="default_vals_json"/>
+                                    <field name="min_duration_sec"/>
+                                    <field name="highlight_selector"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_tour_script_templates" model="ir.actions.act_window">
+        <field name="name">Plantillas de Guion Parametrizables</field>
+        <field name="res_model">innova.tour.script.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Proyectos de Video Tour -->
+    <record id="view_innova_tour_video_project_tree" model="ir.ui.view">
+        <field name="name">innova.tour.video.project.tree</field>
+        <field name="model">innova.tour.video.project</field>
+        <field name="arch" type="xml">
+            <tree string="Proyectos de Video Tour en Vivo">
+                <field name="sequence_code"/>
+                <field name="name"/>
+                <field name="tour_scope"/>
+                <field name="script_template_id"/>
+                <field name="voice_preset_id"/>
+                <field name="total_duration_sec"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'simulating'" decoration-warning="state == 'rendering'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_tour_video_project_form" model="ir.ui.view">
+        <field name="name">innova.tour.video.project.form</field>
+        <field name="model">innova.tour.video.project</field>
+        <field name="arch" type="xml">
+            <form string="Estudio Video Tour en Vivo — 540 Innova Pro">
+                <header>
+                    <button name="action_execute_erp_end_to_end_flow" string="1. Ejecutar Transacciones Reales" type="object" class="btn-secondary"/>
+                    <button name="action_start_live_browser_tour" string="▶ Ver Tour en Vivo y Grabar" type="object" class="btn-primary"/>
+                    <button name="action_load_default_e2e_script" string="Recargar Guion Parametrizado" type="object" class="btn-outline-secondary"/>
+                    <button name="action_save_current_as_template" string="Guardar como Plantilla" type="object" class="btn-outline-info"/>
+                    <button name="action_seed_full_system_video_catalog" string="Generar Catálogo Completo (10 Videos)" type="object" class="btn-info"/>
+                    <button name="action_export_video_format" string="Exportar a Formato Elegido" type="object" class="btn-warning" invisible="not output_video_attachment_id"/>
+                    <button name="action_check_media_toolchain" string="Diagnóstico Audio/FFmpeg" type="object" class="btn-outline-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,simulating,rendering,done"/>
+                </header>
+                <sheet>
+                    <field name="output_video_attachment_id" invisible="1"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="sequence_code"/></span>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Flujo, Plantilla y Parámetros de Negocio">
+                            <field name="tour_scope"/>
+                            <field name="script_template_id"/>
+                            <field name="target_ir_module_id"/>
+                            <field name="param_partner_id"/>
+                            <field name="param_serie_id"/>
+                            <field name="param_width_mm"/>
+                            <field name="param_height_mm"/>
+                            <field name="param_auto_confirm_tx"/>
+                            <field name="voice_preset_id"/>
+                        </group>
+                        <group string="Captura de Pantalla, Audio y Subtítulos">
+                            <field name="capture_mode"/>
+                            <field name="auto_record_on_start"/>
+                            <field name="auto_download_local"/>
+                            <field name="resolution"/>
+                            <field name="export_format"/>
+                            <field name="fps"/>
+                            <field name="video_codec_preference"/>
+                            <field name="video_bitrate_kbps"/>
+                            <field name="audio_capture_source"/>
+                            <field name="audio_sample_rate"/>
+                            <field name="audio_bitrate_kbps"/>
+                            <field name="audio_gain"/>
+                            <field name="enable_echo_cancellation"/>
+                            <field name="enable_subtitles"/>
+                            <field name="subtitle_burn_in" invisible="not enable_subtitles"/>
+                            <field name="subtitle_font_name" invisible="not enable_subtitles"/>
+                            <field name="subtitle_font_size" invisible="not enable_subtitles"/>
+                            <field name="subtitle_primary_color" widget="color" invisible="not enable_subtitles"/>
+                            <field name="subtitle_box_color" widget="color" invisible="not enable_subtitles"/>
+                            <field name="subtitle_box_opacity" invisible="not enable_subtitles"/>
+                            <field name="subtitle_position" invisible="not enable_subtitles"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Reproductor Video Grabado y Descargas">
+                            <field name="video_preview_html" widget="html" nolabel="1"/>
+                        </page>
+                        <page string="Guion de Escenas y Modelos Objetivo">
+                            <field name="scene_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="stage_code"/>
+                                    <field name="name"/>
+                                    <field name="narration_text"/>
+                                    <field name="target_model_name"/>
+                                    <field name="view_mode"/>
+                                    <field name="auto_create_tx"/>
+                                    <field name="min_duration_sec"/>
+                                    <field name="actual_duration_sec"/>
+                                    <field name="custom_audio_file" filename="custom_audio_filename"/>
+                                    <field name="custom_audio_filename" column_invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Transacciones Reales Vinculadas (E2E)">
+                            <field name="generated_records_summary" widget="html" nolabel="1"/>
+                            <group>
+                                <group>
+                                    <field name="scheme_design_id"/>
+                                    <field name="sale_order_id"/>
+                                </group>
+                                <group>
+                                    <field name="purchase_order_id"/>
+                                    <field name="production_id"/>
+                                    <field name="invoice_move_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Bitácora de Ejecución y Grabación">
+                            <field name="render_log" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_tour_video_projects" model="ir.actions.act_window">
+        <field name="name">Estudio Video Tour en Vivo</field>
+        <field name="res_model">innova.tour.video.project</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

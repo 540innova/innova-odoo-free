@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+    <record id="action_report_cotizacion_innova" model="ir.actions.report">
+        <field name="name">Cotizacion Profesional Innova</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_reporte_cotizacion.report_cotizacion_innova_doc</field>
+        <field name="report_file">innova_reporte_cotizacion.report_cotizacion_innova_doc</field>
+        <field name="print_report_name">'Cotizacion - %s (Rev.%s)' % (object.name, object.innova_cotizacion_revision or 1)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="innova_reporte_cotizacion.paperformat_cotizacion_innova"/>
+    </record>
+
+    <record id="action_report_cotizacion_tecnica_comercial" model="ir.actions.report">
+        <field name="name">Cotización Técnica Comercial</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_reporte_cotizacion.report_cotizacion_tecnica_comercial_doc</field>
+        <field name="report_file">innova_reporte_cotizacion.report_cotizacion_tecnica_comercial_doc</field>
+        <field name="print_report_name">'Cotizacion Tecnica Comercial - %s (Rev.%s)' % (object.name, object.innova_cotizacion_revision or 1)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="innova_reporte_cotizacion.paperformat_cotizacion_tecnica_comercial"/>
+    </record>
+</data>
+</odoo>

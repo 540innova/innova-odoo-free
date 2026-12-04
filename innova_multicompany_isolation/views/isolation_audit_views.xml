@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_company_isolation_audit_form" model="ir.ui.view">
+        <field name="name">innova.company.isolation.audit.form</field>
+        <field name="model">innova.company.isolation.audit</field>
+        <field name="arch" type="xml">
+            <form string="Consola de Control y Aislamiento Multi-Empresa">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="target_company_id"/>
+                            <field name="include_partners"/>
+                        </group>
+                    </group>
+                    <div class="my-2">
+                        <button name="action_audit_only"
+                                string="1. Auditar Registros Sin Empresa"
+                                type="object"
+                                class="btn-secondary me-2"/>
+                        <button name="action_audit_and_assign_orphan_records"
+                                string="2. Asignar Registros Huérfanos a Empresa Destino"
+                                type="object"
+                                class="btn-primary"/>
+                    </div>
+                    <group string="Resultado de Diagnóstico / Saneamiento">
+                        <field name="audit_report" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_company_isolation_audit" model="ir.actions.act_window">
+        <field name="name">Control Aislamiento Multi-Empresa</field>
+        <field name="res_model">innova.company.isolation.audit</field>
+        <field name="view_mode">form</field>
+        <field name="views">[(False, 'form')]</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

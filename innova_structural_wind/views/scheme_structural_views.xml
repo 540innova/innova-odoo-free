@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_scheme_tree_structural" model="ir.ui.view">
+        <field name="name">product.scheme.design.tree.structural</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='height_std']" position="after">
+                <field name="wind_pressure_pa" optional="show"/>
+                <field name="required_ix_cm4" optional="show"/>
+                <field name="provided_ix_cm4" optional="show"/>
+                <field name="structural_status" widget="badge"
+                       decoration-success="structural_status == 'ok'"
+                       decoration-warning="structural_status == 'warning'"
+                       decoration-danger="structural_status == 'fail'"
+                       optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_scheme_form_structural" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.structural</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_suggest_structural_profile"
+                        string="Sugerir Perfil Estructural Apto"
+                        type="object"
+                        class="btn-warning"
+                        icon="fa-shield"/>
+            </xpath>
+            <xpath expr="//sheet/div[@class='oe_title']" position="after">
+                <field name="structural_status" invisible="1"/>
+                <div class="alert alert-danger mb-2" role="alert" invisible="structural_status != 'fail'">
+                    <strong><i class="fa fa-exclamation-triangle me-1"/> ALERTA ESTRUCTURAL (SEMÁFORO ROJO): </strong>
+                    <span>La inercia Ix provista (<field name="provided_ix_cm4" readonly="1" class="oe_inline"/> cm⁴) es inferior a la requerida (<field name="required_ix_cm4" readonly="1" class="oe_inline"/> cm⁴). Flecha estimada: <field name="actual_deflection_mm" readonly="1" class="oe_inline"/> mm (Máx: <field name="max_allowable_deflection_mm" readonly="1" class="oe_inline"/> mm).</span>
+                </div>
+                <div class="alert alert-warning mb-2" role="alert" invisible="structural_status != 'warning'">
+                    <strong><i class="fa fa-info-circle me-1"/> VERIFICACIÓN ESTRUCTURAL AL LÍMITE (SEMÁFORO ÁMBAR): </strong>
+                    <span>Ix provista (<field name="provided_ix_cm4" readonly="1" class="oe_inline"/> cm⁴) cumple con margen estrecho frente a Ireq (<field name="required_ix_cm4" readonly="1" class="oe_inline"/> cm⁴).</span>
+                </div>
+                <div class="alert alert-success mb-2" role="status" invisible="structural_status != 'ok'">
+                    <strong><i class="fa fa-check-circle me-1"/> VERIFICACIÓN ESTRUCTURAL APROBADA (SEMÁFORO VERDE): </strong>
+                    <span>Ix provista = <field name="provided_ix_cm4" readonly="1" class="oe_inline"/> cm⁴ >= Ireq = <field name="required_ix_cm4" readonly="1" class="oe_inline"/> cm⁴ (FS: <field name="structural_safety_factor" readonly="1" class="oe_inline"/>x).</span>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Cálculo Estructural y Viento (Ix, Iy)" name="innova_structural_wind_tab">
+                    <field name="wind_calc_mode" invisible="1"/>
+                    <group>
+                        <group string="1. Carga de Viento por Altura y Terreno">
+                            <field name="wind_calc_mode" widget="radio"/>
+                            <field name="building_height_m" invisible="wind_calc_mode != 'by_height'"/>
+                            <field name="basic_wind_speed_kmh" invisible="wind_calc_mode != 'by_height'"/>
+                            <field name="terrain_exposure" invisible="wind_calc_mode != 'by_height'"/>
+                            <field name="wind_pressure_pa" readonly="wind_calc_mode == 'by_height'"/>
+                            <field name="wind_pressure_kgm2" readonly="1"/>
+                            <field name="deflection_limit_ratio"/>
+                        </group>
+                        <group string="2. Perfil Resistente y Resultados de Flexión">
+                            <field name="structural_profile_id"/>
+                            <field name="provided_ix_cm4" readonly="1"/>
+                            <field name="provided_iy_cm4" readonly="1"/>
+                            <field name="critical_span_mm" readonly="1"/>
+                            <field name="tributary_width_mm" readonly="1"/>
+                            <field name="required_ix_cm4" readonly="1"/>
+                            <field name="max_allowable_deflection_mm" readonly="1"/>
+                            <field name="actual_deflection_mm" readonly="1"/>
+                            <field name="structural_safety_factor" readonly="1"/>
+                            <field name="structural_status" widget="badge"
+                                   decoration-success="structural_status == 'ok'"
+                                   decoration-warning="structural_status == 'warning'"
+                                   decoration-danger="structural_status == 'fail'"/>
+                        </group>
+                    </group>
+                    <field name="structural_report_html" readonly="1" nolabel="1" widget="html"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

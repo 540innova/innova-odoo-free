@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_mach_rule_mrp,innova.machining.rule.mrp,model_innova_machining_rule,mrp.group_mrp_user,1,1,1,1
+access_innova_mach_rule_sales,innova.machining.rule.sales,model_innova_machining_rule,sales_team.group_sale_salesman,1,0,0,0
+access_innova_mach_rule_user,innova.machining.rule.user,model_innova_machining_rule,base.group_user,1,0,0,0
+access_innova_wo_mach_op_mrp,innova.workorder.machining.op.mrp,model_innova_workorder_machining_op,mrp.group_mrp_user,1,1,1,1
+access_innova_wo_mach_op_sales,innova.workorder.machining.op.sales,model_innova_workorder_machining_op,sales_team.group_sale_salesman,1,0,0,0
+access_innova_wo_mach_op_user,innova.workorder.machining.op.user,model_innova_workorder_machining_op,base.group_user,1,0,0,0

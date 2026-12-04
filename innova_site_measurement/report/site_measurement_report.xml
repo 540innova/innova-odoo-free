@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_innova_site_measurement" model="ir.actions.report">
+        <field name="name">Hoja de Medición / Acta de Medidas Definitivas</field>
+        <field name="model">innova.site.measurement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_site_measurement.report_site_measurement_document</field>
+        <field name="report_file">innova_site_measurement.report_site_measurement_document</field>
+        <field name="print_report_name">'Medicion_%s' % (object.name or 'Obra')</field>
+        <field name="binding_model_id" ref="model_innova_site_measurement"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_site_measurement_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row mb-3">
+                            <div class="col-8">
+                                <h3 class="mb-1">
+                                    <t t-if="o.state in ('approved', 'applied')">ACTA DE MEDIDAS DEFINITIVAS EN OBRA</t>
+                                    <t t-else="">HOJA DE MEDICIÓN EN OBRA (3 PUNTOS)</t>
+                                </h3>
+                                <p class="text-muted mb-0">
+                                    <strong>Orden:</strong> <span t-field="o.name"/> ·
+                                    <strong>Pedido:</strong> <span t-field="o.sale_order_id.name"/>
+                                </p>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span class="badge text-bg-dark" t-field="o.state"/>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered mb-3">
+                            <tr>
+                                <td style="width: 50%;">
+                                    <strong>Cliente:</strong> <span t-field="o.partner_id.name"/><br/>
+                                    <strong>Dirección de Obra:</strong> <span t-field="o.site_address"/>
+                                </td>
+                                <td style="width: 50%;">
+                                    <strong>Técnico Medidor:</strong> <span t-field="o.technician_id.name"/><br/>
+                                    <strong>Fecha Programada:</strong> <span t-field="o.scheduled_date"/><br/>
+                                    <strong>Tolerancia Variación:</strong> ±<span t-field="o.tolerance_pct"/>%
+                                </td>
+                            </tr>
+                        </table>
+
+                        <t t-if="o.state in ('draft', 'scheduled', 'in_progress')">
+                            <p class="small text-muted">Complete las medidas reales del vano en milímetros (mm) en 3 puntos. Se tomará el mínimo útil menos las holguras de instalación.</p>
+                            <table class="table table-sm table-bordered" style="font-size: 11px;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Pos.</th>
+                                        <th>Diseño / Serie / Color</th>
+                                        <th class="text-center">Cotizado (W×H)</th>
+                                        <th class="text-center">Anchos (Sup / Med / Inf)</th>
+                                        <th class="text-center">Altos (Izq / Cen / Der)</th>
+                                        <th class="text-center">NPT / Vano</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.line_ids" t-as="l">
+                                        <td><strong t-field="l.position_code"/></td>
+                                        <td>
+                                            <span t-field="l.scheme_design_id.name"/><br/>
+                                            <small class="text-muted"><span t-field="l.serie_id.name"/> / <span t-field="l.color_id.name"/></small>
+                                        </td>
+                                        <td class="text-center"><span t-esc="int(l.quoted_width)"/> × <span t-esc="int(l.quoted_height)"/></td>
+                                        <td class="text-center" style="min-width: 140px;">
+                                            <t t-if="l.width_top or l.width_mid or l.width_bot">
+                                                <span t-esc="int(l.width_top)"/> / <span t-esc="int(l.width_mid)"/> / <span t-esc="int(l.width_bot)"/>
+                                            </t>
+                                            <t t-else="">_____ / _____ / _____</t>
+                                        </td>
+                                        <td class="text-center" style="min-width: 140px;">
+                                            <t t-if="l.height_left or l.height_mid or l.height_right">
+                                                <span t-esc="int(l.height_left)"/> / <span t-esc="int(l.height_mid)"/> / <span t-esc="int(l.height_right)"/>
+                                            </t>
+                                            <t t-else="">_____ / _____ / _____</t>
+                                        </td>
+                                        <td class="text-center">
+                                            [ <t t-if="l.floor_level_confirmed">X</t><t t-else=""> </t> ] NPT<br/>
+                                            <span t-field="l.wall_status"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-else="">
+                            <table class="table table-sm table-bordered" style="font-size: 11px;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Pos.</th>
+                                        <th>Diseño / Serie / Color</th>
+                                        <th class="text-center">Cotizado (mm)</th>
+                                        <th class="text-center">Mín. Vano (mm)</th>
+                                        <th class="text-center">Holgura (mm)</th>
+                                        <th class="text-center">Fabricación (mm)</th>
+                                        <th class="text-center">Desplome</th>
+                                        <th class="text-center">Var. %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.line_ids" t-as="l">
+                                        <td><strong t-field="l.position_code"/></td>
+                                        <td>
+                                            <span t-field="l.scheme_design_id.name"/><br/>
+                                            <small class="text-muted"><span t-field="l.serie_id.name"/> / <span t-field="l.color_id.name"/></small>
+                                        </td>
+                                        <td class="text-center"><span t-esc="int(l.quoted_width)"/> × <span t-esc="int(l.quoted_height)"/></td>
+                                        <td class="text-center"><span t-esc="int(l.min_width)"/> × <span t-esc="int(l.min_height)"/></td>
+                                        <td class="text-center">-<span t-esc="int(l.clearance_w)"/> / -<span t-esc="int(l.clearance_h)"/></td>
+                                        <td class="text-center"><strong><span t-esc="int(l.final_width)"/> × <span t-esc="int(l.final_height)"/></strong></td>
+                                        <td class="text-center">W:<span t-esc="int(l.plumb_diff_w)"/> H:<span t-esc="int(l.plumb_diff_h)"/></td>
+                                        <td class="text-center">
+                                            <span t-esc="'%.2f%%' % l.area_diff_pct"/>
+                                            <t t-if="l.exceeds_tolerance"> <strong>(!)</strong></t>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <div t-if="o.notes" class="mt-2 mb-3">
+                            <strong>Observaciones:</strong> <span t-field="o.notes"/>
+                        </div>
+
+                        <div class="row mt-4 pt-3">
+                            <div class="col-6 text-center">
+                                <div style="height: 70px;"/>
+                                <p class="border-top pt-1 mb-0">
+                                    <strong><span t-field="o.technician_id.name"/></strong><br/>
+                                    Técnico Medidor — 540 Innova
+                                </p>
+                            </div>
+                            <div class="col-6 text-center">
+                                <div style="height: 70px;">
+                                    <img t-if="o.client_signature" t-att-src="image_data_uri(o.client_signature)" style="max-height: 65px;"/>
+                                </div>
+                                <p class="border-top pt-1 mb-0">
+                                    <strong><span t-esc="o.signed_by or o.partner_id.name"/></strong><br/>
+                                    Conformidad de Medidas en Obra
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_workshop_labels" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.workshop.labels</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_label_generate_wizard"
+                        string="Etiquetas de Taller (QR)"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_workshop_labels"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-qrcode"
+                        invisible="workshop_label_count == 0">
+                    <field name="workshop_label_count" widget="statinfo" string="Etiquetas QR"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_form_inherit_workshop_labels" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.workshop.labels</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_label_generate_wizard"
+                        string="Etiquetas de Taller (QR)"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_workshop_labels"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-qrcode"
+                        invisible="workshop_label_count == 0">
+                    <field name="workshop_label_count" widget="statinfo" string="Etiquetas QR"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_workorder_form_inherit_workshop_labels" model="ir.ui.view">
+        <field name="name">mrp.workorder.form.inherit.workshop.labels</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_label_generate_wizard"
+                        string="Etiquetas QR"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-qrcode"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_scheme_form_inherit_workshop_labels" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.inherit.workshop.labels</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_label_generate_wizard"
+                        string="Etiquetas de Taller (QR)"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-qrcode"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

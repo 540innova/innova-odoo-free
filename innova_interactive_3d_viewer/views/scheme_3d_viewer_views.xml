@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standalone Modal View for 3D Viewer launch from Sale Order Lines -->
+    <record id="view_product_scheme_3d_modal_form" model="ir.ui.view">
+        <field name="name">product.scheme.design.3d.modal.form</field>
+        <field name="model">product.scheme.design</field>
+        <field name="priority" eval="999"/>
+        <field name="arch" type="xml">
+            <form string="Visor CAD 3D Interactivo (540 Innova)">
+                <sheet>
+                    <div class="oe_title">
+                        <h2><field name="name" readonly="1"/></h2>
+                    </div>
+                    <field name="geometry_3d_json" widget="innova_interactive_3d" nolabel="1"/>
+                </sheet>
+                <footer>
+                    <button string="Cerrar Visor 3D" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Main Form Tab in product.scheme.design -->
+    <record id="view_product_scheme_form_interactive_3d" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.interactive.3d</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="priority" eval="96"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Visor 3D Interactivo y Cortes de Sección" name="innova_interactive_3d_page">
+                    <field name="geometry_3d_json" widget="innova_interactive_3d" nolabel="1"/>
+                    <group string="Última Captura PNG Renderizada (Adjuntable a Cotización)" class="mt-3">
+                        <field name="snapshot_3d_filename" invisible="1"/>
+                        <field name="snapshot_3d_png" widget="image" filename="snapshot_3d_filename" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Quick 3D Viewer Button on Sale Order Lines -->
+    <record id="view_order_form_inherit_line_3d_viewer" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.line.3d.viewer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='innova_scheme_id']" position="after">
+                <button name="action_open_line_3d_viewer"
+                        type="object"
+                        icon="fa-cube"
+                        title="Abrir Visor CAD 3D Interactivo"
+                        invisible="not innova_scheme_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

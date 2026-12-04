@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_offcut_mrp_bridge
+#: model:ir.model.fields,field_description:innova_offcut_mrp_bridge.field_innova_offcut__lot_id
+msgid "Lote de Trazabilidad (stock.lot)"
+msgstr "Traceability Lot (stock.lot)"

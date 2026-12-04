@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enrich product.serie Tree & Form -->
+    <record id="view_product_serie_tree_multimarket" model="ir.ui.view">
+        <field name="name">product.serie.tree.multimarket</field>
+        <field name="model">product.serie</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_serie_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="market_region" optional="show"/>
+                <field name="material_family" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_serie_form_multimarket" model="ir.ui.view">
+        <field name="name">product.serie.form.multimarket</field>
+        <field name="model">product.serie</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_serie_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="market_region"/>
+                <field name="material_family"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enrich product.typology Form -->
+    <record id="view_product_typology_form_multimarket" model="ir.ui.view">
+        <field name="name">product.typology.form.multimarket</field>
+        <field name="model">product.typology</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_typology_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='serie_id']" position="before">
+                <field name="code"/>
+                <field name="market_region"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enrich product.scheme.design Tree & Form with Generator Shortcuts -->
+    <record id="view_product_scheme_tree_multimarket" model="ir.ui.view">
+        <field name="name">product.scheme.design.tree.multimarket</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="before">
+                <header>
+                    <button name="action_open_engineering_generator"
+                            type="object"
+                            string="Nuevo Diseño con Asistente Inteligente"
+                            class="btn-primary"/>
+                    <button name="action_open_engineering_catalog_seeder"
+                            type="object"
+                            string="Importar Catálogo Multi-Mercado"
+                            class="btn-secondary"/>
+                </header>
+            </xpath>
+            <xpath expr="//field[@name='serie_id']" position="after">
+                <field name="market_region" optional="show"/>
+                <field name="is_auto_generated" widget="boolean_toggle" readonly="1" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_scheme_form_multimarket" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.multimarket</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_engineering_generator"
+                        type="object"
+                        string="Nuevo con Asistente Inteligente"
+                        class="btn-secondary"
+                        icon="fa-magic"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_multicompany_isolation_audit"
+              name="Control Aislamiento Multi-Empresa"
+              parent="base.menu_users"
+              action="action_innova_company_isolation_audit"
+              sequence="50"/>
+</odoo>

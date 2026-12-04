@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="innova_interactive_user_manual.InnovaInteractiveManualClientAction">
+        <div class="o_innova_manual_app d-flex flex-column h-100 bg-light">
+            <!-- Top Responsive Header & Search Bar -->
+            <div class="o_innova_manual_header bg-dark text-white px-3 py-2 shadow-sm">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-light d-lg-none" t-on-click="toggleMobileNav">
+                            <i class="fa fa-bars"/>
+                        </button>
+                        <span class="badge text-bg-primary"><i class="fa fa-book me-1"/>MANUAL VIVO 540</span>
+                        <strong class="fs-6">Guía Operativa Interactiva — 540 Innova Pro</strong>
+                        <span class="badge text-bg-success ms-1">
+                            <i class="fa fa-check-circle me-1"/><t t-esc="state.installedCount"/> módulos activos
+                        </span>
+                    </div>
+
+                    <!-- Search & Role Filter -->
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="input-group input-group-sm" style="width: 240px;">
+                            <span class="input-group-text bg-white"><i class="fa fa-search text-muted"/></span>
+                            <input type="text" class="form-control" placeholder="Buscar paso, fórmula, CNC, DVH..."
+                                   t-model="state.searchQuery"/>
+                        </div>
+                        <select class="form-select form-select-sm w-auto" t-model="state.roleFilter">
+                            <option value="all">Todos los Roles</option>
+                            <option value="sales">Vendedor / Cotizador</option>
+                            <option value="engineering">Ingeniero / Oficina Técnica</option>
+                            <option value="workshop">Jefe de Planta / CNC</option>
+                            <option value="site">Instalador / Medidor Obra</option>
+                        </select>
+                        <button type="button" class="btn btn-sm btn-primary" t-on-click="syncEcosystemNow" t-att-disabled="state.isSyncing">
+                            <i t-attf-class="fa {{ state.isSyncing ? 'fa-spinner fa-spin' : 'fa-refresh' }} me-1"/>
+                            Sincronizar Ecosistema
+                        </button>
+                        <button type="button" class="btn btn-sm btn-warning fw-bold" t-on-click="downloadFullPdfManual">
+                            <i class="fa fa-file-pdf-o me-1"/>Manual PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Responsive 3-Column Body -->
+            <div class="o_innova_manual_body row g-0 flex-grow-1 overflow-hidden">
+                <!-- LEFT COLUMN: END-TO-END PIPELINE STEP 1 -> STEP 8 -->
+                <div t-attf-class="col-12 col-lg-3 o_manual_sidebar border-end bg-white p-3 overflow-auto {{ state.mobileNavOpen ? 'd-block' : 'd-none d-lg-block' }}">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold text-uppercase small text-primary">Flujo Operativo End-to-End</span>
+                        <span class="badge text-bg-info"><t t-esc="progressPercent"/>% leído</span>
+                    </div>
+                    <div class="progress mb-3" style="height: 6px;">
+                        <div class="progress-bar bg-success" role="progressbar" t-attf-style="width: {{ progressPercent }}%;"/>
+                    </div>
+
+                    <div class="list-group list-group-flush">
+                        <t t-foreach="filteredChapters" t-as="ch" t-key="ch.id">
+                            <button type="button"
+                                    t-attf-class="list-group-item list-group-item-action rounded mb-1 border {{ currentChapter and currentChapter.id === ch.id ? 'active' : '' }}"
+                                    t-on-click="() => this.selectChapter(ch.id)">
+                                <div class="d-flex w-100 justify-content-between align-items-start">
+                                    <div class="fw-bold small">
+                                        <i t-attf-class="fa {{ ch.icon_fa }} me-1"/>
+                                        <t t-esc="ch.name"/>
+                                    </div>
+                                    <span t-attf-class="badge ms-1 {{ currentChapter and currentChapter.id === ch.id ? 'text-bg-light text-dark' : 'text-bg-secondary' }}">
+                                        <t t-esc="ch.installed_topic_count"/>/<t t-esc="ch.topic_count"/>
+                                    </span>
+                                </div>
+                                <div t-attf-class="small mt-1 {{ currentChapter and currentChapter.id === ch.id ? 'text-white-50' : 'text-muted' }}">
+                                    Nativo: <code t-attf-class="{{ currentChapter and currentChapter.id === ch.id ? 'text-warning' : '' }}"><t t-esc="ch.native_modules_badge"/></code>
+                                </div>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- CENTER COLUMN: STEP-BY-STEP GUIDE & DIRECT ODOO NAVIGATION -->
+                <div class="col-12 col-lg-6 o_manual_content p-3 p-md-4 overflow-auto">
+                    <t t-if="currentChapter">
+                        <div class="card border-0 shadow-sm mb-3">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <div>
+                                        <span class="badge text-bg-primary me-2"><t t-esc="currentChapter.step_code"/></span>
+                                        <span class="badge text-bg-dark">Integración Odoo: <t t-esc="currentChapter.native_modules_badge"/></span>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="chkStepDone"
+                                               t-att-checked="!!state.completedStepCodes[currentChapter.step_code]"
+                                               t-on-change="() => this.toggleStepCompleted(currentChapter.step_code)"/>
+                                        <label class="form-check-label small fw-bold" for="chkStepDone">Marcar Paso Completado</label>
+                                    </div>
+                                </div>
+                                <h3 class="fw-bold text-dark mb-2">
+                                    <i t-attf-class="fa {{ currentChapter.icon_fa }} text-primary me-2"/>
+                                    <t t-esc="currentChapter.name"/>
+                                </h3>
+                                <div class="text-secondary" t-out="toHtml(currentChapter.summary_html)"/>
+                            </div>
+                        </div>
+
+                        <!-- Topics Cards -->
+                        <t t-foreach="currentChapter.filteredTopics" t-as="tp" t-key="tp.id">
+                            <div class="card mb-3 border shadow-sm">
+                                <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <strong class="fs-6 text-primary"><t t-esc="tp.title"/></strong>
+                                        <span t-attf-class="badge ms-2 {{ tp.module_state === 'installed' ? 'text-bg-success' : 'text-bg-secondary' }}">
+                                            <t t-esc="tp.module_state === 'installed' ? 'Activo en Servidor' : 'Opcional'"/>
+                                        </span>
+                                        <t t-if="tp.module_tech_name">
+                                            <code class="ms-2 small text-muted"><t t-esc="tp.module_tech_name"/></code>
+                                        </t>
+                                    </div>
+                                    <t t-if="tp.action_id">
+                                        <button type="button" class="btn btn-sm btn-primary" t-on-click="() => this.openOdooAction(tp.action_id)">
+                                            <i class="fa fa-external-link me-1"/>Ir al Módulo
+                                        </button>
+                                    </t>
+                                </div>
+                                <div class="card-body">
+                                    <t t-if="tp.menu_path">
+                                        <div class="small text-muted mb-2">
+                                            <i class="fa fa-sitemap me-1"/><strong>Ruta de Menú:</strong> <t t-esc="tp.menu_path"/>
+                                        </div>
+                                    </t>
+
+                                    <div class="fw-bold small text-uppercase text-dark mb-1">Procedimiento Operativo Paso a Paso</div>
+                                    <div class="mb-3" t-out="toHtml(tp.how_to_steps_html)"/>
+
+                                    <t t-if="tp.formula_notes">
+                                        <div class="p-2 mb-3 rounded bg-light border-start border-4 border-primary small">
+                                            <strong><i class="fa fa-calculator me-1"/>Reglas y Fórmulas de Ingeniería:</strong>
+                                            <div class="mt-1 font-monospace"><t t-esc="tp.formula_notes"/></div>
+                                        </div>
+                                    </t>
+
+                                    <t t-if="tp.native_integration_html">
+                                        <div class="p-2 rounded" style="background-color: #f0fdf4; border: 1px solid #bbf7d0;">
+                                            <div class="fw-bold small text-success mb-1">
+                                                <i class="fa fa-plug me-1"/>Integración con Módulos Nativos de Odoo
+                                            </div>
+                                            <div class="small mb-0" t-out="toHtml(tp.native_integration_html)"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <div class="alert alert-warning">
+                            No se encontraron temas que coincidan con el filtro actual. Pulse <b>Sincronizar Ecosistema</b> o limpie el buscador.
+                        </div>
+                    </t>
+                </div>
+
+                <!-- RIGHT COLUMN: SEMANTIC QUICK ASSISTANT & ARCHITECTURE SUMMARY -->
+                <div class="col-12 col-lg-3 o_manual_helper border-start bg-white p-3 overflow-auto">
+                    <div class="fw-bold text-uppercase small text-primary mb-2 border-bottom pb-1">
+                        <i class="fa fa-lightbulb-o me-1"/>Consulta Rápida de Taller y Oficina
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control form-control-sm"
+                               placeholder="Ej: ¿Cómo explosionar DVH o exportar CNC?"
+                               t-model="state.quickQuestion"/>
+                    </div>
+
+                    <t t-foreach="semanticAnswerTopics" t-as="ans" t-key="ans.id">
+                        <div class="p-2 mb-2 border rounded bg-light small">
+                            <div class="fw-bold text-dark"><t t-esc="ans.title"/></div>
+                            <div class="text-muted mt-1"><t t-esc="ans.formula_notes || ans.menu_path"/></div>
+                            <t t-if="ans.action_id">
+                                <button type="button" class="btn btn-link btn-sm p-0 mt-1" t-on-click="() => this.openOdooAction(ans.action_id)">
+                                    Abrir pantalla →
+                                </button>
+                            </t>
+                        </div>
+                    </t>
+
+                    <div class="p-2 mt-3 rounded border bg-light small">
+                        <div class="fw-bold text-dark mb-1"><i class="fa fa-magic me-1 text-primary"/>Auto-Evolución Activa</div>
+                        <p class="text-muted mb-0">
+                            Este manual inspecciona automáticamente todos los módulos <code>innova_*</code> instalados. Al instalar o actualizar nuevas funciones, los capítulos y rutas de menú se agregan sin perder tus notas personalizadas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

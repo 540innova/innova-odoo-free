@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_scheme_form_niche_engineering" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.niche.engineering</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="priority" eval="96"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_convert_to_subassembly"
+                        string="Crear Sub-Ensamble MRP"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-cubes"/>
+            </xpath>
+
+            <xpath expr="//field[@name='line_ids']/tree" position="inside">
+                <field name="is_subassembly_bom" optional="show"/>
+                <field name="niche_origin_tag" optional="hide"/>
+                <button name="action_convert_to_subassembly"
+                        string="Sub-Ensamble"
+                        type="object"
+                        icon="fa-cube"
+                        invisible="is_subassembly_bom"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Especialidades (Muro Cortina / Aireadores / Antipánico / Guillotina)" name="page_niche_engineering">
+                    <field name="opening_type" invisible="1"/>
+                    <field name="facade_slab_count" invisible="1"/>
+                    <field name="niche_engineering_notes_html" widget="html" nolabel="1"/>
+                    <group>
+                        <group string="Aireadores y Celosías Regulables">
+                            <field name="aerator_mode"/>
+                            <field name="aerator_height_mm" invisible="aerator_mode in ('none', 'full_louver')"/>
+                            <field name="louver_blade_pitch_mm" invisible="aerator_mode == 'none'"/>
+                            <field name="louver_blade_qty" invisible="aerator_mode == 'none'"/>
+                            <field name="louver_blade_product_id" invisible="aerator_mode == 'none'"/>
+                            <field name="louver_operator_product_id" invisible="aerator_mode == 'none'"/>
+                        </group>
+                        <group string="Herrajes Antipánico y Evacuación">
+                            <field name="panic_hardware_mode"/>
+                            <field name="panic_bar_product_id" invisible="panic_hardware_mode == 'none'"/>
+                            <field name="panic_exterior_trim_product_id" invisible="panic_hardware_mode == 'none'"/>
+                        </group>
+                    </group>
+
+                    <group string="Compensadores Helicoidales por Peso de Hoja (Guillotina)" invisible="opening_type != 'guillotina'">
+                        <group>
+                            <field name="guillotine_movable_sashes"/>
+                            <field name="guillotine_sash_weight_kg"/>
+                            <field name="spiral_balance_tube_length_mm"/>
+                        </group>
+                        <group>
+                            <field name="spiral_balance_color_code"/>
+                            <field name="spiral_balance_qty"/>
+                            <field name="spiral_balance_product_id"/>
+                        </group>
+                    </group>
+
+                    <separator string="Muro Cortina Facetado por Nivel de Losa (Anclajes, Quiebres y Barreras Cortafuego)"/>
+                    <field name="facade_slab_joint_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="floor_level_name"/>
+                            <field name="elevation_mm"/>
+                            <field name="facet_angle_deg"/>
+                            <field name="slab_expansion_gap_mm"/>
+                            <field name="anchor_bracket_product_id"/>
+                            <field name="mullion_splice_product_id"/>
+                            <field name="firestop_seal_product_id"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

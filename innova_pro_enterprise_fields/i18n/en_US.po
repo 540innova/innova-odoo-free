@@ -1,0 +1,104 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* innova_pro_enterprise_fields
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: info@540innova.com\n"
+"POT-Creation-Date: 2026-11-10 00:00+0000\n"
+"PO-Revision-Date: 2026-11-10 00:00+0000\n"
+"Last-Translator: 540 Innova - M.Sc. Ing. Hector Di Stasi <info@540innova.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: innova_pro_enterprise_fields
+msgid "Nombre de la Serie"
+msgstr "Series Name"
+
+#. module: innova_pro_enterprise_fields
+msgid "Cant. Tipologías"
+msgstr "Typologies Count"
+
+#. module: innova_pro_enterprise_fields
+msgid "Tipo de Apertura"
+msgstr "Opening Type"
+
+#. module: innova_pro_enterprise_fields
+msgid "Código Técnico"
+msgstr "Technical Code"
+
+#. module: innova_pro_enterprise_fields
+msgid "Nivel de Tráfico"
+msgstr "Traffic Level"
+
+#. module: innova_pro_enterprise_fields
+msgid "Código de Tráfico"
+msgstr "Traffic Code"
+
+#. module: innova_pro_enterprise_fields
+msgid "Nombre de la Tipología"
+msgstr "Typology Name"
+
+#. module: innova_pro_enterprise_fields
+msgid "Serie (Sistema)"
+msgstr "Series (System)"
+
+#. module: innova_pro_enterprise_fields
+msgid "Cantidad de Hojas"
+msgstr "Leaf Count"
+
+#. module: innova_pro_enterprise_fields
+msgid "Aplicación / Uso"
+msgstr "Application / Use"
+
+#. module: innova_pro_enterprise_fields
+msgid "Requiere Vidrio"
+msgstr "Requires Glass"
+
+#. module: innova_pro_enterprise_fields
+msgid "Código de Categoría Único"
+msgstr "Unique Category Code"
+
+#. module: innova_pro_enterprise_fields
+msgid "Tipología Nombre"
+msgstr "Typology Name"
+
+#. module: innova_pro_enterprise_fields
+msgid "Código de Material"
+msgstr "Material Code"
+
+#. module: innova_pro_enterprise_fields
+msgid "Tipo de Apertura (Catálogo)"
+msgstr "Opening Type (Catalog)"
+
+#. module: innova_pro_enterprise_fields
+msgid "Nivel de Tráfico (Catálogo)"
+msgstr "Traffic Level (Catalog)"
+
+#. module: innova_pro_enterprise_fields
+msgid "Tipos de Apertura"
+msgstr "Opening Types"
+
+#. module: innova_pro_enterprise_fields
+msgid "Niveles de Tráfico"
+msgstr "Traffic Levels"
+
+#. module: innova_pro_enterprise_fields
+msgid "Tipologías Comerciales"
+msgstr "Commercial Typologies"
+
+#. module: innova_pro_enterprise_fields
+msgid "Parámetros Avanzados Innova"
+msgstr "Innova Advanced Parameters"
+
+#. module: innova_pro_enterprise_fields
+msgid "Sincronizar Clasificación 540"
+msgstr "Sync 540 Classification"
+
+#. module: innova_pro_enterprise_fields
+msgid "Clasificación Automática Completada"
+msgstr "Automatic Classification Completed"

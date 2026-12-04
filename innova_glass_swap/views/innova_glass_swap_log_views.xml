@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_innova_glass_swap_log_tree" model="ir.ui.view">
+            <field name="name">innova.glass.swap.log.tree.v200</field>
+            <field name="model">innova.glass.swap.log</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false">
+                    <field name="date"/>
+                    <field name="user_id"/>
+                    <field name="scheme_id"/>
+                    <field name="is_compound_scheme" widget="boolean_toggle" readonly="1"/>
+                    <field name="old_glass_id"/>
+                    <field name="new_glass_id"/>
+                    <field name="old_thickness_mm"/>
+                    <field name="new_thickness_mm"/>
+                    <field name="lines_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_innova_glass_swap_log_form" model="ir.ui.view">
+            <field name="name">innova.glass.swap.log.form.v200</field>
+            <field name="model">innova.glass.swap.log</field>
+            <field name="arch" type="xml">
+                <form string="Registro de Sustitución" create="false" edit="false">
+                    <header>
+                        <button name="action_revert" string="Revertir Sustitución" type="object" class="btn-secondary" confirm="Esto devolverá el vidrio anterior. ¿Continúa?"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="date"/>
+                                <field name="user_id"/>
+                                <field name="scheme_id"/>
+                                <field name="is_compound_scheme" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="old_glass_id"/>
+                                <field name="new_glass_id"/>
+                                <field name="old_thickness_mm"/>
+                                <field name="new_thickness_mm"/>
+                                <field name="lines_count"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_innova_glass_swap_log" model="ir.actions.act_window">
+            <field name="name">Registro de Sustituciones de Vidrio</field>
+            <field name="res_model">innova.glass.swap.log</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_innova_glass_swap_log"
+                  name="Historial de Sustitución de Vidrios"
+                  parent="innova_pro_enterprise.menu_innova_config_cat"
+                  action="action_innova_glass_swap_log"
+                  sequence="85"/>
+    </data>
+</odoo>

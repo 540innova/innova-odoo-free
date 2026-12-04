@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="innova_automated_video_tutorials.AutoVideoRecorderTemplate">
+        <div class="o_innova_video_studio p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center pb-3 mb-3 border-bottom border-secondary gap-2">
+                <div>
+                    <span class="badge text-bg-info mb-1">540 Innova Pro · Estudio de Grabación Automatizada TTS Español</span>
+                    <h3 class="mb-0 text-white" t-esc="state.tutorial.name or 'Cargando Guion...'"/>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-light" t-on-click="goBackToForm">
+                        <i class="fa fa-arrow-left me-1"/>Volver a Ficha del Tutorial
+                    </button>
+                    <button type="button" class="btn btn-success btn-lg fw-bold"
+                            t-att-disabled="state.isRecording"
+                            t-on-click="startAutomatedRecording">
+                        <i class="fa fa-video-camera me-2"/>
+                        <t t-if="state.isRecording">GRABANDO EN VIVO...</t>
+                        <t t-else="">INICIAR GRABACIÓN AUTOMATIZADA (CON AUDIO ESPAÑOL)</t>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-8">
+                    <div class="mb-2 d-flex justify-content-between align-items-center">
+                        <span class="small text-info fw-bold">
+                            <i class="fa fa-film me-1"/>Vista Previa de Renderizado HD (<t t-esc="state.tutorial.resolution"/>)
+                        </span>
+                        <span class="badge text-bg-warning" t-esc="state.statusMessage"/>
+                    </div>
+                    <canvas t-ref="stageCanvas" width="1280" height="720" class="studio-canvas-frame w-100"/>
+
+                    <t t-if="state.recordedVideoUrl">
+                        <div class="mt-3 p-3 rounded bg-dark border border-success d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <strong class="text-success"><i class="fa fa-check-circle me-1"/>¡Video grabado y guardado en Odoo exitosamente!</strong>
+                                <div class="small text-secondary" t-esc="state.savedFilename"/>
+                            </div>
+                            <a t-att-href="state.recordedVideoUrl" t-att-download="state.savedFilename" class="btn btn-primary fw-bold">
+                                <i class="fa fa-download me-1"/>Descargar Video Ahora
+                            </a>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <div class="card bg-dark text-white border-secondary mb-3">
+                        <div class="card-header fw-bold">Configuración de Locución en Español</div>
+                        <div class="card-body small">
+                            <div>Modo de Voz: <strong class="text-info" t-esc="state.tutorial.voice_gender"/></div>
+                            <div>Velocidad: <strong t-esc="state.tutorial.voice_speed"/>x</div>
+                            <div class="mt-2 text-secondary">
+                                El motor selecciona automáticamente voces en español (Mujer / Varón) del sistema y sincroniza los subtítulos inferiores y el puntero animado en cada escena.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-dark text-white border-secondary">
+                        <div class="card-header fw-bold">Guion Secuencial de Escenas</div>
+                        <div class="list-group list-group-flush">
+                            <t t-foreach="state.scenes" t-as="sc" t-key="sc.id">
+                                <div t-attf-class="list-group-item bg-dark text-white border-secondary {{ state.activeSceneIndex === sc_index ? 'border-start border-4 border-info bg-opacity-75' : '' }}">
+                                    <div class="d-flex justify-content-between small fw-bold">
+                                        <span><t t-esc="sc.sequence"/>. <t t-esc="sc.name"/></span>
+                                        <span class="badge text-bg-secondary" t-esc="sc.speaker_role"/>
+                                    </div>
+                                    <p class="small text-secondary mb-0 mt-1" t-esc="sc.narration_text"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_dealer_quote_tree" model="ir.ui.view">
+        <field name="name">innova.dealer.quote.tree</field>
+        <field name="model">innova.dealer.quote</field>
+        <field name="arch" type="xml">
+            <tree string="Presupuestos B2B Distribuidores">
+                <field name="name"/>
+                <field name="dealer_partner_id"/>
+                <field name="end_customer_name"/>
+                <field name="project_reference"/>
+                <field name="factory_net_total" sum="Total Neto Fábrica"/>
+                <field name="end_customer_total" sum="Total Cliente Final"/>
+                <field name="sale_order_id"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_dealer_quote_form" model="ir.ui.view">
+        <field name="name">innova.dealer.quote.form</field>
+        <field name="model">innova.dealer.quote</field>
+        <field name="arch" type="xml">
+            <form string="Proyecto / Presupuesto B2B Distribuidor">
+                <header>
+                    <button name="action_mark_quoted" string="Marcar Cotizado" type="object" class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_submit_to_factory_order" string="Convertir en Pedido de Fábrica" type="object" class="btn-primary" invisible="state not in ('draft', 'quoted')"/>
+                    <button name="action_open_factory_sale_order" string="Ver Pedido de Fábrica" type="object" class="btn-secondary" invisible="not sale_order_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,quoted,ordered"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Datos del Distribuidor y Cliente Final">
+                            <field name="dealer_partner_id"/>
+                            <field name="end_customer_name"/>
+                            <field name="end_customer_phone"/>
+                            <field name="project_reference"/>
+                        </group>
+                        <group string="Márgenes y Totales B2B">
+                            <field name="dealer_discount_percent"/>
+                            <field name="dealer_retail_markup_percent"/>
+                            <field name="factory_net_total"/>
+                            <field name="end_customer_total"/>
+                            <field name="dealer_margin_amount"/>
+                            <field name="sale_order_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Aberturas Configuradas">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="item_code"/>
+                                    <field name="scheme_design_id"/>
+                                    <field name="quantity"/>
+                                    <field name="base_unit_price"/>
+                                    <field name="factory_net_unit_price"/>
+                                    <field name="factory_net_subtotal"/>
+                                    <field name="end_customer_unit_price"/>
+                                    <field name="end_customer_subtotal"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Observaciones">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_dealer_quotes" model="ir.actions.act_window">
+        <field name="name">Presupuestos B2B Distribuidores</field>
+        <field name="res_model">innova.dealer.quote</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

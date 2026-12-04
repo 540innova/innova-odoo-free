@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_manual_chapter_user,innova.manual.chapter.user,model_innova_manual_chapter,base.group_user,1,1,1,0
+access_innova_manual_chapter_sales,innova.manual.chapter.sales,model_innova_manual_chapter,sales_team.group_sale_salesman,1,1,1,0
+access_innova_manual_topic_user,innova.manual.topic.user,model_innova_manual_topic,base.group_user,1,1,1,1
+access_innova_manual_topic_sales,innova.manual.topic.sales,model_innova_manual_topic,sales_team.group_sale_salesman,1,1,1,1

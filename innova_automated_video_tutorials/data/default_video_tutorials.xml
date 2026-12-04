@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Tutorial 1: Flujo Comercial y Workbench 3 Paneles -->
+        <record id="vid_tut_01_workbench" model="innova.video.tutorial">
+            <field name="name">01 - Diseño y Cotización Rápida en Workbench 3 Paneles (OP 2.1 Modernizado)</field>
+            <field name="process_domain">commercial</field>
+            <field name="voice_gender">female</field>
+            <field name="voice_speed">1.0</field>
+            <field name="resolution">1920x1080</field>
+            <field name="scene_ids" eval="[
+                (0, 0, {
+                    'sequence': 10,
+                    'name': 'Apertura del Catálogo de Diseños Paramétricos',
+                    'target_action_xmlid': 'innova_pro_enterprise.action_product_scheme_design',
+                    'speaker_role': 'female',
+                    'narration_text': 'Bienvenido a 540 Innova Pro Enterprise. En este videotutorial aprenderemos a diseñar y cotizar aberturas en segundos utilizando el entorno unificado Workbench de tres paneles.',
+                    'pause_after_sec': 1.5,
+                }),
+                (0, 0, {
+                    'sequence': 20,
+                    'name': 'Configuración Geométrica y Renderizado 2D/3D en Vivo',
+                    'target_action_xmlid': 'innova_pro_enterprise.action_product_scheme_design',
+                    'speaker_role': 'female',
+                    'narration_text': 'Seleccione la serie de aluminio o PVC, el acabado y las dimensiones en milímetros. El sistema calcula automáticamente los descuentos de perfiles, junquillos y burletes.',
+                    'pause_after_sec': 1.5,
+                }),
+                (0, 0, {
+                    'sequence': 30,
+                    'name': 'Generación de Cotización Comercial y Orden de Venta',
+                    'target_action_xmlid': 'sale.action_quotations_with_onboarding',
+                    'speaker_role': 'female',
+                    'narration_text': 'Con un solo clic, transfiera la abertura configurada a una cotización comercial con esquema gráfico acotado y desglose exacto de materiales y mano de obra.',
+                    'pause_after_sec': 2.0,
+                }),
+            ]"/>
+        </record>
+
+        <!-- Tutorial 2: Ingeniería Estructural y Laboratorio Térmico-Acústico -->
+        <record id="vid_tut_02_engineering_lab" model="innova.video.tutorial">
+            <field name="name">02 - Ingeniería Estructural de Viento (Ix) y Laboratorio Térmico-Acústico (Uw, Rw)</field>
+            <field name="process_domain">engineering</field>
+            <field name="voice_gender">male</field>
+            <field name="voice_speed">1.0</field>
+            <field name="resolution">1920x1080</field>
+            <field name="scene_ids" eval="[
+                (0, 0, {
+                    'sequence': 10,
+                    'name': 'Verificación de Presión de Viento y Momento de Inercia Ix',
+                    'target_action_xmlid': 'innova_pro_enterprise.action_product_scheme_design',
+                    'speaker_role': 'male',
+                    'narration_text': 'En el módulo de ingeniería avanzada validamos el momento de inercia requerido frente a la carga eólica de la obra, garantizando seguridad estructural antes de fabricar.',
+                    'pause_after_sec': 1.5,
+                }),
+                (0, 0, {
+                    'sequence': 20,
+                    'name': 'Cálculo Normativo ISO 10077-1 (Uw) e ISO 717-1 (Rw) para LEED y EDGE',
+                    'target_action_xmlid': 'innova_pro_enterprise.action_product_scheme_design',
+                    'speaker_role': 'male',
+                    'narration_text': 'El laboratorio térmico y acústico combina la transmitancia del marco, el termopanel DVH y el separador intercalario para emitir la etiqueta energética y el certificado oficial en PDF.',
+                    'pause_after_sec': 2.0,
+                }),
+            ]"/>
+        </record>
+
+        <!-- Tutorial 3: Explosión MRP, Optimización 1D/2D y Retazos QR -->
+        <record id="vid_tut_03_mrp_optimization" model="innova.video.tutorial">
+            <field name="name">03 - Explosión MRP, Optimización de Barras, Retazos QR y Post-Procesador CNC</field>
+            <field name="process_domain">mrp_optimization</field>
+            <field name="voice_gender">dialogue</field>
+            <field name="voice_speed">1.0</field>
+            <field name="resolution">1920x1080</field>
+            <field name="scene_ids" eval="[
+                (0, 0, {
+                    'sequence': 10,
+                    'name': 'Explosión de Lista de Materiales y Órdenes de Producción',
+                    'target_action_xmlid': 'mrp.mrp_production_action',
+                    'speaker_role': 'female',
+                    'narration_text': 'Al confirmar el pedido, 540 Innova Pro genera automáticamente las órdenes de fabricación multinivel con los cortes exactos de perfiles, vidrios DVH y herrajes.',
+                    'pause_after_sec': 1.5,
+                }),
+                (0, 0, {
+                    'sequence': 20,
+                    'name': 'Aprovechamiento Lineal 1D, Retazos Reutilizables y Código CNC',
+                    'target_action_xmlid': 'mrp.mrp_production_action',
+                    'speaker_role': 'male',
+                    'narration_text': 'Nuestro optimizador prioriza los retazos almacenados con código QR, minimiza el desperdicio de barras y exporta los programas listos para centros de mecanizado CNC.',
+                    'pause_after_sec': 2.0,
+                }),
+            ]"/>
+        </record>
+
+        <!-- Tutorial 4: Kiosco Táctil MES en Planta y Portal B2B -->
+        <record id="vid_tut_04_mes_and_b2b" model="innova.video.tutorial">
+            <field name="name">04 - Operación en Planta con Kiosco Táctil MES y Red de Distribuidores B2B</field>
+            <field name="process_domain">shopfloor_mes</field>
+            <field name="voice_gender">dialogue</field>
+            <field name="voice_speed">1.0</field>
+            <field name="resolution">1920x1080</field>
+            <field name="scene_ids" eval="[
+                (0, 0, {
+                    'sequence': 10,
+                    'name': 'Control de Piso de Planta y Re-Corte Urgente por Rotura',
+                    'target_action_xmlid': 'innova_interactive_user_manual.action_innova_interactive_manual_client',
+                    'speaker_role': 'male',
+                    'narration_text': 'Desde la terminal táctil MES de planta, cada operario escanea el código QR de la pieza para registrar tiempos reales y disparar órdenes de re-corte inmediato ante cualquier rotura.',
+                    'pause_after_sec': 1.5,
+                }),
+                (0, 0, {
+                    'sequence': 20,
+                    'name': 'Autoservicio B2B con Marca Blanca para Distribuidores y Arquitectos',
+                    'target_action_xmlid': 'innova_interactive_user_manual.action_innova_interactive_manual_client',
+                    'speaker_role': 'female',
+                    'narration_text': 'Además, su red de distribuidores puede cotizar en el portal web con su propio logotipo y márgenes comerciales, enviando pedidos directos a fábrica en un clic.',
+                    'pause_after_sec': 2.0,
+                }),
+            ]"/>
+        </record>
+    </data>
+</odoo>

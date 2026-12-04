@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_innova_isolation" model="ir.ui.view">
+        <field name="name">res.company.form.innova.isolation</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Aislamiento Multi-Empresa (540 Innova)" name="innova_multicompany_page">
+                    <div class="mb-3">
+                        <button name="action_provision_new_company_environment"
+                                string="Inicializar / Re-sincronizar Entorno de Empresa"
+                                type="object"
+                                class="btn-primary"/>
+                    </div>
+                    <group>
+                        <group string="Política de Aislamiento de Datos">
+                            <field name="innova_isolation_mode"/>
+                            <field name="innova_template_company_id"/>
+                            <field name="innova_auto_provision_done"/>
+                        </group>
+                        <group string="Recursos Exclusivos Aprovisionados">
+                            <field name="innova_scrap_location_id"/>
+                        </group>
+                    </group>
+                    <group string="Bitácora de Inicialización">
+                        <field name="innova_provision_log" nolabel="1" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

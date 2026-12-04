@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="group_workshop_label_operator" model="res.groups">
+            <field name="name">Operario de Corte / Taller Etiquetas (Innova)</field>
+            <field name="category_id" ref="base.module_category_manufacturing_manufacturing"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Permite generar lotes, imprimir/reimprimir etiquetas térmicas y actualizar estados de corte y armado.</field>
+        </record>
+
+        <record id="group_workshop_label_supervisor" model="res.groups">
+            <field name="name">Supervisor de Planta / Etiquetado (Innova)</field>
+            <field name="category_id" ref="base.module_category_manufacturing_manufacturing"/>
+            <field name="implied_ids" eval="[(4, ref('group_workshop_label_operator'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Permite administrar, regenerar, eliminar lotes y auditar etiquetas de taller.</field>
+        </record>
+    </data>
+</odoo>

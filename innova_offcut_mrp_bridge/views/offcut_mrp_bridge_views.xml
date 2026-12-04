@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- mrp.production: Reserve Offcuts button + Generated Offcuts stat button & tab -->
+    <record id="view_mrp_production_form_inherit_offcut_bridge" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.offcut.bridge</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_reserve_available_offcuts"
+                        string="Reservar Retazos de Almacén"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state in ('done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_generated_offcuts"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-recycle"
+                        invisible="generated_offcut_count == 0">
+                    <field name="generated_offcut_count" widget="statinfo" string="Retazos Generados"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Retazos Físicos (WH/Stock/Retazos)" name="innova_mo_offcuts_page">
+                    <separator string="Retazos Reservados para Consumir en Esta Orden"/>
+                    <field name="reserved_offcut_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="lot_id"/>
+                            <field name="product_id"/>
+                            <field name="color_id"/>
+                            <field name="length_mm"/>
+                            <field name="location_id"/>
+                            <field name="state" widget="badge"/>
+                        </tree>
+                    </field>
+                    <separator string="Retazos Útiles Ingresados a WH/Stock/Retazos al Cerrar"/>
+                    <field name="generated_offcut_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="lot_id"/>
+                            <field name="product_id"/>
+                            <field name="color_id"/>
+                            <field name="length_mm"/>
+                            <field name="location_id"/>
+                            <field name="state" widget="badge"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- sale.order: Reserve / Release Offcuts buttons + FFD Offcut Reuse Table -->
+    <record id="view_order_form_inherit_offcut_bridge" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.offcut.bridge</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="98"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_reserve_available_offcuts"
+                        string="Reservar Retazos (FFD)"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+                <button name="action_release_reserved_offcuts"
+                        string="Liberar Retazos"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="reserved_offcut_count == 0"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_reserved_offcuts"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-recycle"
+                        invisible="reserved_offcut_count == 0">
+                    <field name="reserved_offcut_count" widget="statinfo" string="Retazos Reservados"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Reutilización de Retazos (WH/Stock/Retazos)" name="innova_so_offcut_reuse_page">
+                    <field name="offcut_optimization_html" readonly="1" nolabel="1" widget="html"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- stock.lot: Show linked offcut length & color -->
+    <record id="view_production_lot_form_inherit_offcut" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.innova.offcut</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="innova_offcut_id" readonly="1"/>
+                <field name="innova_offcut_length_mm" readonly="1"/>
+                <field name="innova_color_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

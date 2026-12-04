@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_site_measurement_tech,innova.site.measurement.tech,model_innova_site_measurement,group_measurement_technician,1,1,1,0
+access_innova_site_measurement_sup,innova.site.measurement.sup,model_innova_site_measurement,group_measurement_supervisor,1,1,1,1
+access_innova_site_measurement_sales,innova.site.measurement.sales,model_innova_site_measurement,sales_team.group_sale_salesman,1,1,1,0
+access_innova_site_measurement_line_tech,innova.site.measurement.line.tech,model_innova_site_measurement_line,group_measurement_technician,1,1,1,1
+access_innova_site_measurement_line_sup,innova.site.measurement.line.sup,model_innova_site_measurement_line,group_measurement_supervisor,1,1,1,1
+access_innova_site_measurement_line_sales,innova.site.measurement.line.sales,model_innova_site_measurement_line,sales_team.group_sale_salesman,1,1,1,0

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_glass_swap_wizard_user,innova.glass.swap.wizard.user,model_innova_glass_swap_wizard,base.group_user,1,1,1,1
+access_innova_glass_swap_line_user,innova.glass.swap.line.user,model_innova_glass_swap_line,base.group_user,1,1,1,1
+access_innova_glass_line_wizard_user,innova.glass.line.wizard.user,model_innova_glass_line_wizard,base.group_user,1,1,1,1
+access_innova_glass_swap_log_user,innova.glass.swap.log.user,model_innova_glass_swap_log,base.group_user,1,1,1,0

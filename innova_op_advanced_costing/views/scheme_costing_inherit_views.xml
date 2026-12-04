@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend product.scheme.design with 3 OP 2.1 Labor Modes & Equalize Scrap option -->
+    <record id="view_product_scheme_form_op_costing_inherit" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.op.costing.inherit</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='labor_percent']" position="before">
+                <field name="labor_calculation_mode"/>
+                <field name="labor_fixed_per_unit" invisible="labor_calculation_mode != 'fixed_plus_m2'"/>
+                <field name="labor_total_minutes" readonly="1" invisible="labor_calculation_mode != 'by_tasks_minutes'"/>
+            </xpath>
+            <xpath expr="//field[@name='is_price_locked']" position="after">
+                <field name="equalize_scrap_to_waste" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend sale.order with Supplier & Packaging Consolidation Wizard button -->
+    <record id="view_order_form_inherit_op_purchase_consolidation" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.op.purchase.consolidation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_purchase_consolidation_wizard"
+                        string="Consolidar Compras (Embalajes / kg)"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
