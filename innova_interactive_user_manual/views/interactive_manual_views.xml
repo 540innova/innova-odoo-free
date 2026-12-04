@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OWL Client Action for Responsive Interactive Manual -->
+    <record id="action_innova_interactive_user_manual_client" model="ir.actions.client">
+        <field name="name">Manual de Usuario Interactivo (540 Innova Pro)</field>
+        <field name="tag">innova_interactive_manual_action</field>
+    </record>
+
+    <!-- Admin Tree/Form Views for Chapters & Custom Notes -->
+    <record id="view_innova_manual_chapter_tree" model="ir.ui.view">
+        <field name="name">innova.manual.chapter.tree</field>
+        <field name="model">innova.manual.chapter</field>
+        <field name="arch" type="xml">
+            <tree string="Capítulos del Manual 540 Innova Pro">
+                <field name="sequence" widget="handle"/>
+                <field name="step_code"/>
+                <field name="name"/>
+                <field name="stage_group"/>
+                <field name="native_modules_badge"/>
+                <field name="installed_topic_count"/>
+                <field name="topic_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_manual_chapter_form" model="ir.ui.view">
+        <field name="name">innova.manual.chapter.form</field>
+        <field name="model">innova.manual.chapter</field>
+        <field name="arch" type="xml">
+            <form string="Capítulo del Manual Interactivo">
+                <header>
+                    <button name="action_sync_ecosystem_manual"
+                            string="Sincronizar con Ecosistema Instalado"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-refresh"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="step_code"/>
+                            <field name="stage_group"/>
+                            <field name="native_modules_badge"/>
+                        </group>
+                        <group>
+                            <field name="icon_fa"/>
+                            <field name="installed_topic_count"/>
+                            <field name="topic_count"/>
+                        </group>
+                    </group>
+                    <field name="summary_html" widget="html"/>
+                    <separator string="Guías Paso a Paso y Notas Personalizadas"/>
+                    <field name="topic_ids">
+                        <tree>
+                            <field name="sequence" widget="handle"/>
+                            <field name="title"/>
+                            <field name="module_tech_name"/>
+                            <field name="module_state"/>
+                            <field name="target_role"/>
+                            <field name="menu_path"/>
+                            <field name="is_custom_note" widget="boolean_toggle"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_manual_chapter_admin" model="ir.actions.act_window">
+        <field name="name">Administrar Capítulos y Notas del Manual</field>
+        <field name="res_model">innova.manual.chapter</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

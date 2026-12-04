@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="innova_engineering_workbench.InnovaEngineeringWorkbenchWidget">
+        <div class="o_innova_workbench_root border rounded bg-white shadow-sm">
+            <!-- Top Workbench Action & KPI Bar -->
+            <div class="o_wb_topbar d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2 bg-dark text-white">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge text-bg-primary"><i class="fa fa-sliders me-1"/>WORKBENCH 540</span>
+                    <strong class="fs-6"><t t-esc="state.wb.name"/></strong>
+                    <t t-if="state.isBusy">
+                        <span class="badge text-bg-warning"><i class="fa fa-spinner fa-spin me-1"/>Calculando...</span>
+                    </t>
+                </div>
+
+                <!-- Structural & Financial Live KPIs -->
+                <div class="d-flex flex-wrap align-items-center gap-3 small">
+                    <div>
+                        <span class="text-secondary">Viento Ix:</span>
+                        <span t-attf-class="badge ms-1 {{ state.wb.kpis.wind_status === 'fail' ? 'text-bg-danger' : (state.wb.kpis.wind_status === 'warning' ? 'text-bg-warning' : 'text-bg-success') }}">
+                            <t t-esc="state.wb.kpis.ix_provided"/> / <t t-esc="state.wb.kpis.ix_required"/> cm⁴
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-secondary">Costo:</span>
+                        <strong class="ms-1"><t t-esc="state.wb.currency_symbol"/> <t t-esc="state.wb.kpis.total_cost"/></strong>
+                    </div>
+                    <div>
+                        <span class="text-secondary">Venta Unit.:</span>
+                        <strong class="text-info ms-1"><t t-esc="state.wb.currency_symbol"/> <t t-esc="state.wb.kpis.suggested_price"/></strong>
+                    </div>
+                    <div>
+                        <span class="text-secondary">Total Lote:</span>
+                        <strong class="text-warning ms-1"><t t-esc="state.wb.currency_symbol"/> <t t-esc="state.wb.kpis.total_lot_price"/></strong>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-sm btn-primary" t-on-click="triggerRecalculateAll">
+                        <i class="fa fa-refresh me-1"/>Recalcular Todo
+                    </button>
+                    <button type="button" class="btn btn-sm btn-info text-white" t-on-click="openFormulaStudio" title="Abrir Laboratorio y Simulador de Fórmulas">
+                        <i class="fa fa-calculator me-1"/>Fórmulas
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light" t-on-click="openClassicForm">
+                        <i class="fa fa-list-alt me-1"/>Ficha Detallada
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3-Panel Unified Engineering Grid -->
+            <div class="o_wb_grid row g-0">
+                <!-- PANEL 1 (LEFT): GEOMETRÍA, SISTEMA Y ATRIBUTOS -->
+                <div class="col-12 col-lg-3 o_wb_panel o_wb_left border-end p-3 bg-light">
+                    <div class="mb-2 p-2 rounded border bg-white">
+                        <label class="form-label small fw-bold text-primary mb-1">
+                            <i class="fa fa-magic me-1"/>Copiloto IA 540 (Simple / Multicelda)
+                        </label>
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control form-control-sm"
+                                   placeholder="Ej: L25 2400x1800 banderola + fijos..."
+                                   t-att-value="state.aiPrompt || ''"
+                                   t-on-input="(ev) => { this.state.aiPrompt = ev.target.value; }"/>
+                            <button type="button" class="btn btn-primary" t-on-click="runAiCopilot" title="Parametrizar con IA">
+                                <i class="fa fa-bolt"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="fw-bold text-uppercase text-primary small mb-2 border-bottom pb-1">
+                        <i class="fa fa-cube me-1"/>1. Geometría y Sistema
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Serie / Extrusora</label>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectIntChange('serie_id', ev)">
+                            <option value="">-- Seleccionar Serie --</option>
+                            <t t-foreach="state.wb.options.series" t-as="s" t-key="s.id">
+                                <option t-att-value="s.id" t-att-selected="state.wb.values.serie_id === s.id">
+                                    <t t-esc="s.name"/> (Ee=<t t-esc="s.ee_mm"/>mm)
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Material</label>
+                            <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('material_type', ev)">
+                                <option value="aluminio" t-att-selected="state.wb.values.material_type === 'aluminio'">Aluminio</option>
+                                <option value="pvc" t-att-selected="state.wb.values.material_type === 'pvc'">PVC</option>
+                                <option value="madera" t-att-selected="state.wb.values.material_type === 'madera'">Madera</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Color / Acabado</label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text" t-attf-style="background-color: {{ selectedColorHex }}; width: 22px;"/>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectIntChange('innova_color_id', ev)">
+                                    <option value="">Estándar</option>
+                                    <t t-foreach="state.wb.options.colors" t-as="col" t-key="col.id">
+                                        <option t-att-value="col.id" t-att-selected="state.wb.values.innova_color_id === col.id">
+                                            <t t-esc="col.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Apertura</label>
+                            <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('opening_type', ev)">
+                                <option value="fijo" t-att-selected="state.wb.values.opening_type === 'fijo'">Paño Fijo</option>
+                                <option value="corrediza" t-att-selected="state.wb.values.opening_type === 'corrediza'">Corrediza</option>
+                                <option value="batiente" t-att-selected="state.wb.values.opening_type === 'batiente'">Batiente</option>
+                                <option value="proyectante" t-att-selected="state.wb.values.opening_type === 'proyectante'">Proyectante</option>
+                                <option value="guillotina" t-att-selected="state.wb.values.opening_type === 'guillotina'">Guillotina</option>
+                                <option value="techo" t-att-selected="state.wb.values.opening_type === 'techo'">Techo</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Sentido / Mano</label>
+                            <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('opening_dir', ev)">
+                                <option value="none" t-att-selected="state.wb.values.opening_dir === 'none'">Fijo</option>
+                                <option value="left" t-att-selected="state.wb.values.opening_dir === 'left'">Izquierda</option>
+                                <option value="right" t-att-selected="state.wb.values.opening_dir === 'right'">Derecha</option>
+                                <option value="both" t-att-selected="state.wb.values.opening_dir === 'both'">Doble / Encontrada</option>
+                                <option value="top" t-att-selected="state.wb.values.opening_dir === 'top'">Proy. Superior</option>
+                                <option value="bottom" t-att-selected="state.wb.values.opening_dir === 'bottom'">Ventiluz Inf.</option>
+                                <option value="slide_right" t-att-selected="state.wb.values.opening_dir === 'slide_right'">O-X (Corre Der)</option>
+                                <option value="slide_left" t-att-selected="state.wb.values.opening_dir === 'slide_left'">X-O (Corre Izq)</option>
+                                <option value="slide_center" t-att-selected="state.wb.values.opening_dir === 'slide_center'">O-X-X-O</option>
+                                <option value="slide_all" t-att-selected="state.wb.values.opening_dir === 'slide_all'">Todas Móviles</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Ancho W (mm)</label>
+                            <input type="number" class="form-control form-control-sm fw-bold" step="10"
+                                   t-att-value="state.wb.values.width_std"
+                                   t-on-change="(ev) => this.onNumberChange('width_std', ev, false)"/>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Alto H (mm)</label>
+                            <input type="number" class="form-control form-control-sm fw-bold" step="10"
+                                   t-att-value="state.wb.values.height_std"
+                                   t-on-change="(ev) => this.onNumberChange('height_std', ev, false)"/>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Hojas / Módulos</label>
+                            <input type="number" class="form-control form-control-sm" min="1" max="12"
+                                   t-att-value="state.wb.values.leaf_count"
+                                   t-on-change="(ev) => this.onNumberChange('leaf_count', ev, true)"/>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold mb-1">Unidades Lote</label>
+                            <input type="number" class="form-control form-control-sm" min="1"
+                                   t-att-value="state.wb.values.quotation_qty"
+                                   t-on-change="(ev) => this.onNumberChange('quotation_qty', ev, true)"/>
+                        </div>
+                    </div>
+
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="wbHasThreshold"
+                               t-att-checked="state.wb.values.has_bottom_threshold"
+                               t-on-change="() => this.onToggleBool('has_bottom_threshold')"/>
+                        <label class="form-check-label small fw-bold" for="wbHasThreshold">
+                            Tiene Umbral (Ventana) / Desmarcar = Puerta
+                        </label>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Forma Cuadrilátero</label>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('quadrilateral_shape', ev)">
+                            <option value="rectangle" t-att-selected="state.wb.values.quadrilateral_shape === 'rectangle'">Rectángulo Estándar</option>
+                            <option value="trapezoid" t-att-selected="state.wb.values.quadrilateral_shape === 'trapezoid'">Paño Fijo Trapezoidal (H1 ≠ H2)</option>
+                        </select>
+                    </div>
+                    <t t-if="state.wb.values.quadrilateral_shape === 'trapezoid'">
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Alto Izq. H1 (mm)</label>
+                                <input type="number" class="form-control form-control-sm"
+                                       t-att-value="state.wb.values.trapezoid_left_height_mm"
+                                       t-on-change="(ev) => this.onNumberChange('trapezoid_left_height_mm', ev, false)"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Alto Der. H2 (mm)</label>
+                                <input type="number" class="form-control form-control-sm"
+                                       t-att-value="state.wb.values.trapezoid_right_height_mm"
+                                       t-on-change="(ev) => this.onNumberChange('trapezoid_right_height_mm', ev, false)"/>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Recipe Summary Badges -->
+                    <div class="p-2 mt-2 border rounded bg-white small">
+                        <div class="fw-bold text-secondary mb-1">Despiece Activo en Receta</div>
+                        <div class="d-flex justify-content-between">
+                            <span>Perfiles: <b><t t-esc="state.wb.kpis.profile_lines_count"/></b></span>
+                            <span>Vidrios: <b><t t-esc="state.wb.kpis.glass_lines_count"/></b></span>
+                            <span>Herrajes: <b><t t-esc="state.wb.kpis.hardware_lines_count"/></b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2 (CENTER): REPRESENTACIÓN 2D/3D EN VIVO + REVESTIMIENTOS / DVH -->
+                <div class="col-12 col-lg-5 o_wb_panel o_wb_center border-end p-3 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-2 border-bottom pb-1">
+                        <div class="fw-bold text-uppercase text-primary small">
+                            <i class="fa fa-eye me-1"/>2. Representación en Vivo y Acristalamiento
+                        </div>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button"
+                                    t-attf-class="btn {{ state.viewMode === '2d' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                    t-on-click="() => this.switchViewport('2d')">
+                                Plano 2D
+                            </button>
+                            <button type="button"
+                                    t-attf-class="btn {{ state.viewMode === '3d' ? 'btn-primary' : 'btn-outline-primary' }}"
+                                    t-on-click="() => this.switchViewport('3d')">
+                                Visor 3D CAD
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dual 2D SVG / 3D WebGL Viewport -->
+                    <div class="o_wb_viewport border rounded bg-light d-flex align-items-center justify-content-center mb-3 position-relative">
+                        <t t-if="state.viewMode === '2d'">
+                            <div class="w-100 text-center p-2 overflow-auto" t-out="svgMarkup"/>
+                        </t>
+                        <t t-else="">
+                            <div class="w-100 h-100 d-flex flex-column">
+                                <div class="d-flex align-items-center gap-2 p-1 bg-white border-bottom small">
+                                    <button type="button" class="btn btn-sm btn-success py-0" t-on-click="toggle3dAnim">
+                                        <i t-attf-class="fa {{ state.isAnimating ? 'fa-pause' : 'fa-play' }} me-1"/>
+                                        <t t-esc="state.isAnimating ? 'Pausar' : 'Abrir Hojas'"/>
+                                    </button>
+                                    <select class="form-select form-select-sm w-auto py-0" t-on-change="on3dClipChange">
+                                        <option value="none">Sin Corte</option>
+                                        <option value="horizontal_x">Corte Planta Z</option>
+                                        <option value="vertical_y">Corte Vertical X</option>
+                                    </select>
+                                    <t t-if="state.clipMode !== 'none'">
+                                        <input type="range" min="5" max="95" t-att-value="state.clipPercent"
+                                               t-on-input="on3dClipSlider" class="form-range w-25"/>
+                                    </t>
+                                </div>
+                                <canvas t-ref="wbCanvas3d" class="w-100 flex-grow-1"
+                                        t-on-mousedown="on3dMouseDown"
+                                        t-on-mousemove="on3dMouseMove"
+                                        t-on-mouseup="on3dMouseUp"
+                                        t-on-mouseleave="on3dMouseUp"
+                                        t-on-wheel="on3dWheel"/>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Glazing / Revestimientos Section -->
+                    <div class="p-2 border rounded bg-light">
+                        <div class="fw-bold small text-dark mb-2">
+                            <i class="fa fa-clone me-1"/>Revestimiento y Acristalamiento (Simple vs. Termopanel DVH)
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold mb-1">Tipo Acristalamiento</label>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('glazing_spec_mode', ev)">
+                                    <option value="simple" t-att-selected="state.wb.values.glazing_spec_mode === 'simple'">Vidrio Simple (Monolítico)</option>
+                                    <option value="dvh" t-att-selected="state.wb.values.glazing_spec_mode === 'dvh'">Termopanel DVH (3 Capas MRP)</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small fw-bold mb-1">Borde Contravidrio</label>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('bead_edge_style', ev)">
+                                    <option value="recto" t-att-selected="state.wb.values.bead_edge_style === 'recto'">Junquillo Recto</option>
+                                    <option value="curvo" t-att-selected="state.wb.values.bead_edge_style === 'curvo'">Junquillo Curvo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <t t-if="state.wb.values.glazing_spec_mode === 'simple'">
+                            <div class="row g-2 mb-2">
+                                <div class="col-6">
+                                    <label class="form-label small mb-1">Espesor Vidrio (mm)</label>
+                                    <input type="number" class="form-control form-control-sm" step="1" min="3" max="12"
+                                           t-att-value="state.wb.values.effective_glass_thickness_mm"
+                                           t-on-change="(ev) => this.onNumberChange('effective_glass_thickness_mm', ev, false)"/>
+                                </div>
+                                <div class="col-6 d-flex align-items-end">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="wbAutoBeads"
+                                               t-att-checked="state.wb.values.auto_glazing_beads"
+                                               t-on-change="() => this.onToggleBool('auto_glazing_beads')"/>
+                                        <label class="form-check-label small" for="wbAutoBeads">Junquillo/Burlete Auto</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold mb-1">Composición Termopanel DVH (3 Capas)</label>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectIntChange('dvh_composition_id', ev)">
+                                    <t t-foreach="state.wb.options.dvh_compositions" t-as="dvh" t-key="dvh.id">
+                                        <option t-att-value="dvh.id" t-att-selected="state.wb.values.dvh_composition_id === dvh.id">
+                                            <t t-esc="dvh.name"/> (Esp. <t t-esc="dvh.total_mm"/> mm)
+                                        </option>
+                                    </t>
+                                </select>
+                                <t t-if="selectedDvhDetail">
+                                    <div class="small text-muted mt-1">
+                                        1) <t t-esc="selectedDvhDetail.outer_name"/> ·
+                                        2) <t t-esc="selectedDvhDetail.spacer_name"/> ·
+                                        3) <t t-esc="selectedDvhDetail.inner_name"/>
+                                        (Canaleta Serie Ee: <b><t t-esc="state.wb.kpis.channel_ee_mm"/> mm</b>)
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="form-label small fw-bold mb-1">Vidrio Repartido</label>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('divided_light_mode', ev)">
+                                    <option value="none" t-att-selected="state.wb.values.divided_light_mode === 'none'">Sin División</option>
+                                    <option value="equal" t-att-selected="state.wb.values.divided_light_mode === 'equal'">Trama Igual (H × V)</option>
+                                    <option value="alternating" t-att-selected="state.wb.values.divided_light_mode === 'alternating'">Trama Alterna</option>
+                                </select>
+                            </div>
+                            <t t-if="state.wb.values.divided_light_mode !== 'none'">
+                                <div class="col-3">
+                                    <label class="form-label small mb-1">Cols H</label>
+                                    <input type="number" class="form-control form-control-sm" min="1" max="10"
+                                           t-att-value="state.wb.values.divided_cols"
+                                           t-on-change="(ev) => this.onNumberChange('divided_cols', ev, true)"/>
+                                </div>
+                                <div class="col-3">
+                                    <label class="form-label small mb-1">Filas V</label>
+                                    <input type="number" class="form-control form-control-sm" min="1" max="10"
+                                           t-att-value="state.wb.values.divided_rows"
+                                           t-on-change="(ev) => this.onNumberChange('divided_rows', ev, true)"/>
+                                </div>
+                            </t>
+                        </div>
+
+                        <t t-if="state.wb.is_compound and state.wb.cells.length">
+                            <div class="mt-2 pt-2 border-top">
+                                <div class="fw-bold small text-primary mb-1">Celdas Multicelda Activas</div>
+                                <table class="table table-sm table-bordered bg-white mb-0 small">
+                                    <thead><tr><th>Pos</th><th>Tipo Celda</th><th>W (mm)</th><th>H (mm)</th><th>DVH</th></tr></thead>
+                                    <tbody>
+                                        <t t-foreach="state.wb.cells" t-as="cell" t-key="cell.id">
+                                            <tr>
+                                                <td>F<t t-esc="cell.row"/>C<t t-esc="cell.col"/></td>
+                                                <td><t t-esc="cell.cell_type"/></td>
+                                                <td><input type="number" class="form-control form-control-sm py-0" style="width:72px;"
+                                                           t-att-value="cell.width_mm"
+                                                           t-on-change="(ev) => this.onCellFieldChange(cell.id, 'width_mm', parseFloat(ev.target.value || '0'))"/></td>
+                                                <td><input type="number" class="form-control form-control-sm py-0" style="width:72px;"
+                                                           t-att-value="cell.height_mm"
+                                                           t-on-change="(ev) => this.onCellFieldChange(cell.id, 'height_mm', parseFloat(ev.target.value || '0'))"/></td>
+                                                <td class="text-center">
+                                                    <input type="checkbox" class="form-check-input" t-att-checked="cell.is_dvh"
+                                                           t-on-change="() => this.onCellFieldChange(cell.id, 'is_dvh_composite', !cell.is_dvh)"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- PANEL 3 (RIGHT): PROPIEDADES JERÁRQUICAS, CASCADA Y COMPLEMENTOS -->
+                <div class="col-12 col-lg-4 o_wb_panel o_wb_right p-3 bg-light">
+                    <div class="fw-bold text-uppercase text-primary small mb-2 border-bottom pb-1">
+                        <i class="fa fa-sitemap me-1"/>3. Propiedades y Cascada OP 2.1
+                    </div>
+
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="wbAutoCascade"
+                               t-att-checked="state.wb.values.auto_cascade_profiles"
+                               t-on-change="() => this.onToggleBool('auto_cascade_profiles')"/>
+                        <label class="form-check-label small fw-bold" for="wbAutoCascade">
+                            Cascada Automática de Perfiles y Herrajes
+                        </label>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Parante Central / Batiente Maestro</label>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectIntChange('master_meeting_stile_id', ev)">
+                            <option value="">-- Automático por Serie --</option>
+                            <t t-foreach="state.wb.options.meeting_stiles" t-as="st" t-key="st.id">
+                                <option t-att-value="st.id" t-att-selected="state.wb.values.master_meeting_stile_id === st.id">
+                                    <t t-esc="st.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Tapajuntas Perimetral</label>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('trim_mode', ev)">
+                            <option value="none" t-att-selected="state.wb.values.trim_mode === 'none'">SIN Tapajuntas</option>
+                            <option value="full" t-att-selected="state.wb.values.trim_mode === 'full'">Entero 4 Lados (Inglete 45° I)</option>
+                            <option value="arch" t-att-selected="state.wb.values.trim_mode === 'arch'">En Arco (3 Lados Sin Umbral)</option>
+                            <option value="top_bottom" t-att-selected="state.wb.values.trim_mode === 'top_bottom'">Superior e Inferior</option>
+                            <option value="sides" t-att-selected="state.wb.values.trim_mode === 'sides'">Laterales</option>
+                            <option value="inverted_e" t-att-selected="state.wb.values.trim_mode === 'inverted_e'">Corte 45° Invertido (E)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Premarco Perimetral</label>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('subframe_mode', ev)">
+                            <option value="none" t-att-selected="state.wb.values.subframe_mode === 'none'">SIN Premarco</option>
+                            <option value="full" t-att-selected="state.wb.values.subframe_mode === 'full'">Premarco Entero (4 Lados)</option>
+                            <option value="arch" t-att-selected="state.wb.values.subframe_mode === 'arch'">Premarco en Arco (Sin Umbral)</option>
+                        </select>
+                    </div>
+
+                    <t t-if="state.wb.values.subframe_mode === 'none'">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="wbDirectAnchors"
+                                   t-att-checked="state.wb.values.use_direct_anchors"
+                                   t-on-change="() => this.onToggleBool('use_direct_anchors')"/>
+                            <label class="form-check-label small fw-bold" for="wbDirectAnchors">
+                                Anclajes Directos a Mampostería
+                            </label>
+                        </div>
+                    </t>
+
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Mosquitero</label>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('mosquito_mode', ev)">
+                            <option value="none" t-att-selected="state.wb.values.mosquito_mode === 'none'">SIN Mosquitero</option>
+                            <option value="fixed_cavity" t-att-selected="state.wb.values.mosquito_mode === 'fixed_cavity'">Fijo en Cava SIN(c/TelaMosq)</option>
+                            <option value="fixed_frame" t-att-selected="state.wb.values.mosquito_mode === 'fixed_frame'">Bastidor Fijo Atornillado</option>
+                            <option value="sliding_1leaf" t-att-selected="state.wb.values.mosquito_mode === 'sliding_1leaf'">Corredizo 1 Hoja</option>
+                            <option value="sliding_2leaves" t-att-selected="state.wb.values.mosquito_mode === 'sliding_2leaves'">Corredizo 2 Hojas</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="wbRollerShutter"
+                               t-att-checked="state.wb.values.has_roller_shutter"
+                               t-on-change="() => this.onToggleBool('has_roller_shutter')"/>
+                        <label class="form-check-label small fw-bold" for="wbRollerShutter">
+                            Incluir Cortina de Enrollar Integrada
+                        </label>
+                    </div>
+
+                    <t t-if="state.wb.kpis.has_niche_pack">
+                        <div class="border-top pt-2 mt-2">
+                            <div class="fw-bold small text-secondary mb-1">
+                                <i class="fa fa-shield me-1"/>Especialidades (Aireador / Antipánico / Guillotina)
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold mb-1">Aireador / Celosía Regulable</label>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('aerator_mode', ev)">
+                                    <option value="none" t-att-selected="state.wb.values.aerator_mode === 'none'">Sin Aireador</option>
+                                    <option value="top_transom_louver" t-att-selected="state.wb.values.aerator_mode === 'top_transom_louver'">Aireador Superior Celosías</option>
+                                    <option value="sash_integrated" t-att-selected="state.wb.values.aerator_mode === 'sash_integrated'">Aireador Integrado en Hoja</option>
+                                    <option value="full_louver" t-att-selected="state.wb.values.aerator_mode === 'full_louver'">Paño Completo Celosías</option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold mb-1">Barra Antipánico / Evacuación</label>
+                                <select class="form-select form-select-sm" t-on-change="(ev) => this.onSelectStrChange('panic_hardware_mode', ev)">
+                                    <option value="none" t-att-selected="state.wb.values.panic_hardware_mode === 'none'">Sin Barra Antipánico</option>
+                                    <option value="single_rim" t-att-selected="state.wb.values.panic_hardware_mode === 'single_rim'">Antipánico 1 Punto Sobreponer</option>
+                                    <option value="double_vertical_rod" t-att-selected="state.wb.values.panic_hardware_mode === 'double_vertical_rod'">Antipánico 2 Puntos Falleba Vertical</option>
+                                </select>
+                            </div>
+                            <t t-if="state.wb.values.opening_type === 'guillotina'">
+                                <div class="p-2 mb-2 rounded bg-white border small">
+                                    <div class="fw-bold text-primary"><i class="fa fa-balance-scale me-1"/>Compensadores Guillotina</div>
+                                    <div>Peso Hoja: <b><t t-esc="state.wb.kpis.guillotine_sash_weight_kg"/> kg</b></div>
+                                    <div>Calibre: <b><t t-esc="state.wb.kpis.spiral_balance_color_code"/></b> (<t t-esc="state.wb.kpis.spiral_balance_qty"/> uds)</div>
+                                </div>
+                            </t>
+                            <t t-if="state.wb.kpis.facade_slab_count">
+                                <div class="badge text-bg-info mb-2">
+                                    Muro Cortina Facetado: <t t-esc="state.wb.kpis.facade_slab_count"/> nivel(es) de losa
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+
+                    <t t-if="state.wb.cascade_log_html">
+                        <div class="mt-2" t-out="cascadeLogMarkup"/>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

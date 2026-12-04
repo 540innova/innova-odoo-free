@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_engineering_generator_wiz"
+              name="Generador Inteligente de Diseños"
+              parent="innova_pro_enterprise.menu_innova_engineering_cat"
+              action="action_innova_engineering_design_generator"
+              sequence="15"/>
+    <menuitem id="menu_innova_engineering_catalog_seed_wiz"
+              name="Catálogo Multi-Mercado (Series y Diseños)"
+              parent="innova_pro_enterprise.menu_innova_engineering_cat"
+              action="action_innova_engineering_catalog_seed_wizard"
+              sequence="18"/>
+</odoo>

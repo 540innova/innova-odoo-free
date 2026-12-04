@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="innova_interactive_3d_viewer.InnovaInteractive3dWidget">
+        <div class="o_innova_3d_viewer_container border rounded shadow-sm bg-white">
+            <!-- Toolbar -->
+            <div class="o_innova_3d_toolbar d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 bg-light border-bottom">
+                <!-- Camera Views -->
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-primary" t-on-click="() => this.setCamera('exterior')" title="Vista Exterior 3D">
+                        <i class="fa fa-cube me-1"/>3D Ext.
+                    </button>
+                    <button type="button" class="btn btn-outline-primary" t-on-click="() => this.setCamera('interior')" title="Vista Interior">
+                        Interior
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.setCamera('front')" title="Alzado Frontal">
+                        Alzado
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.setCamera('top')" title="Planta Superior">
+                        Planta
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" t-on-click="() => this.setCamera('side')" title="Perfil Lateral">
+                        Perfil
+                    </button>
+                </div>
+
+                <!-- Sash Kinematic Animation -->
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button"
+                            t-attf-class="btn btn-sm {{ state.isAnimating ? 'btn-warning' : 'btn-success' }}"
+                            t-on-click="toggleAnimation">
+                        <i t-attf-class="fa {{ state.isAnimating ? 'fa-pause' : 'fa-play' }} me-1"/>
+                        <t t-esc="state.isAnimating ? 'Pausar' : 'Abrir Hojas'"/>
+                    </button>
+                    <input type="range" min="0" max="100" t-att-value="state.openPercent"
+                           t-on-input="onOpenSliderInput" class="form-range o_innova_3d_slider" title="Apertura Manual 0% - 100%"/>
+                    <span class="badge text-bg-secondary"><t t-esc="state.openPercent"/>%</span>
+                </div>
+
+                <!-- Cross-Section Clipping Planes -->
+                <div class="d-flex align-items-center gap-2">
+                    <select class="form-select form-select-sm w-auto" t-on-change="onClipModeChange">
+                        <option value="none" t-att-selected="state.clipMode === 'none'">Sin Corte Sección</option>
+                        <option value="horizontal_x" t-att-selected="state.clipMode === 'horizontal_x'">Corte Transversal (Planta Z)</option>
+                        <option value="vertical_y" t-att-selected="state.clipMode === 'vertical_y'">Corte Longitudinal (Eje X)</option>
+                    </select>
+                    <t t-if="state.clipMode !== 'none'">
+                        <input type="range" min="5" max="95" t-att-value="state.clipPercent"
+                               t-on-input="onClipSliderInput" class="form-range o_innova_3d_slider" title="Plano de Corte"/>
+                    </t>
+                </div>
+
+                <!-- Render Mode & Snapshot -->
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button"
+                            t-attf-class="btn btn-sm {{ state.wireframe ? 'btn-primary' : 'btn-outline-dark' }}"
+                            t-on-click="toggleWireframe">
+                        <i class="fa fa-th me-1"/>Malla CAD
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-success" t-on-click="captureSnapshot">
+                        <i class="fa fa-camera me-1"/>Capturar PNG
+                    </button>
+                </div>
+            </div>
+
+            <!-- WebGL Viewport -->
+            <div class="o_innova_3d_viewport position-relative">
+                <t t-if="state.webglError">
+                    <div class="alert alert-danger m-3"><t t-esc="state.webglError"/></div>
+                </t>
+                <canvas t-ref="cadCanvas"
+                        class="o_innova_3d_canvas w-100"
+                        t-on-mousedown="onMouseDown"
+                        t-on-mousemove="onMouseMove"
+                        t-on-mouseup="onMouseUp"
+                        t-on-mouseleave="onMouseUp"
+                        t-on-wheel="onWheel"
+                        t-on-contextmenu.prevent="() => {}"/>
+                <div class="o_innova_3d_hud position-absolute bottom-0 start-0 m-2 px-2 py-1 rounded bg-dark bg-opacity-75 text-white small">
+                    <i class="fa fa-arrows me-1"/> Arrastre Izq: Rotar 360° · Shift+Arrastre: Mover · Rueda: Zoom ·
+                    <strong class="ms-1"><t t-esc="state.dimSummary"/></strong>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

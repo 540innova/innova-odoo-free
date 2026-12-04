@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_innova_installation_order" model="ir.sequence">
+        <field name="name">Orden de Instalación en Obra</field>
+        <field name="code">innova.installation.order</field>
+        <field name="prefix">INST-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_innova_installation_incident" model="ir.sequence">
+        <field name="name">Incidencia en Sitio</field>
+        <field name="code">innova.installation.incident</field>
+        <field name="prefix">INC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

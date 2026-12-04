@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal Home Card -->
+    <template id="portal_my_home_carpentry_b2b" name="Configurador Carpintería B2B" inherit_id="portal.portal_my_home" priority="35">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Configurador B2B Carpintería</t>
+                <t t-set="url" t-value="'/my/carpentry-quotes'"/>
+                <t t-set="placeholder_count" t-value="'carpentry_quote_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Quotes List Page (/my/carpentry-quotes) -->
+    <template id="portal_my_carpentry_quotes_tpl" name="Mis Proyectos B2B Carpintería">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <div>
+                        <h3 class="mb-0">Portal B2B — Configurador y Presupuestos de Carpintería</h3>
+                        <div class="small text-muted">
+                            Distribuidor: <b t-esc="partner.dealer_brand_name or partner.name"/> ·
+                            Descuento Fábrica: <b t-esc="partner.dealer_discount_percent"/>% ·
+                            Margen Cliente Final: <b t-esc="partner.dealer_retail_markup_percent"/>%
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="/my/carpentry-branding" class="btn btn-outline-secondary">
+                            <i class="fa fa-paint-brush me-1"/>Mi Marca Blanca
+                        </a>
+                        <a href="/my/carpentry-configurator" class="btn btn-primary">
+                            <i class="fa fa-plus me-1"/>Nuevo Proyecto B2B
+                        </a>
+                    </div>
+                </div>
+
+                <t t-if="not quotes">
+                    <div class="alert alert-info">Aún no tienes proyectos B2B creados. Pulsa <b>Nuevo Proyecto B2B</b> para diseñar tu primera abertura.</div>
+                </t>
+                <t t-else="">
+                    <div class="table-responsive bg-white border rounded shadow-sm">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Referencia</th>
+                                    <th>Cliente Final</th>
+                                    <th>Obra / Proyecto</th>
+                                    <th class="text-end">Neto Fábrica</th>
+                                    <th class="text-end">Venta Cliente Final</th>
+                                    <th>Estado</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="quotes" t-as="q">
+                                    <tr>
+                                        <td><a t-attf-href="/my/carpentry-configurator/{{ q.id }}" class="fw-bold"><t t-esc="q.name"/></a></td>
+                                        <td><t t-esc="q.end_customer_name"/></td>
+                                        <td><t t-esc="q.project_reference"/></td>
+                                        <td class="text-end"><span t-esc="q.factory_net_total" t-options='{"widget": "monetary", "display_currency": q.currency_id}'/></td>
+                                        <td class="text-end fw-bold text-primary"><span t-esc="q.end_customer_total" t-options='{"widget": "monetary", "display_currency": q.currency_id}'/></td>
+                                        <td><span class="badge text-bg-secondary" t-esc="q.state"/></td>
+                                        <td class="text-end">
+                                            <a t-attf-href="/my/carpentry-configurator/{{ q.id }}" class="btn btn-sm btn-primary">Abrir</a>
+                                            <a t-attf-href="/my/carpentry-configurator/{{ q.id }}/brand-pdf" class="btn btn-sm btn-outline-dark">PDF Marca Blanca</a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- Interactive Configurator Page (/my/carpentry-configurator/<id>) -->
+    <template id="portal_carpentry_configurator_tpl" name="Configurador Web B2B 540 Innova">
+        <t t-call="portal.portal_layout">
+            <div class="container-fluid py-3 o_innova_b2b_configurator" t-att-data-quote-id="quote.id">
+                <!-- Header Bar -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center bg-dark text-white p-3 rounded mb-3 gap-2">
+                    <div>
+                        <a href="/my/carpentry-quotes" class="text-light small text-decoration-none"><i class="fa fa-arrow-left me-1"/>Volver a Mis Proyectos</a>
+                        <h4 class="mb-0 mt-1">Configurador B2B: <span t-esc="quote.name"/> — <span t-esc="quote.end_customer_name"/></h4>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div>
+                            <div class="small text-secondary">Tu Costo Neto Fábrica</div>
+                            <strong class="fs-5 text-warning" id="b2bQuoteFactoryTotal"><span t-esc="quote.currency_id.symbol"/> <span t-esc="'%.2f' % quote.factory_net_total"/></strong>
+                        </div>
+                        <div>
+                            <div class="small text-secondary">Precio Cliente Final (Marca Blanca)</div>
+                            <strong class="fs-5 text-info" id="b2bQuoteRetailTotal"><span t-esc="quote.currency_id.symbol"/> <span t-esc="'%.2f' % quote.end_customer_total"/></strong>
+                        </div>
+                        <a t-attf-href="/my/carpentry-configurator/{{ quote.id }}/brand-pdf" class="btn btn-outline-light">
+                            <i class="fa fa-file-pdf-o me-1"/>PDF Marca Blanca
+                        </a>
+                        <t t-if="quote.state in ('draft', 'quoted')">
+                            <form t-attf-action="/my/carpentry-configurator/{{ quote.id }}/submit-order" method="post" class="d-inline">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="btn btn-success fw-bold">
+                                    <i class="fa fa-paper-plane me-1"/>Enviar Pedido a Fábrica
+                                </button>
+                            </form>
+                        </t>
+                        <t t-else="">
+                            <span class="badge text-bg-success fs-6">Pedido Enviado: <t t-esc="quote.sale_order_id.name"/></span>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <!-- Column 1: Items List & Customer Info -->
+                    <div class="col-12 col-lg-3">
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-header fw-bold">Datos del Cliente Final</div>
+                            <div class="card-body">
+                                <form t-attf-action="/my/carpentry-configurator/{{ quote.id }}/update-header" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-bold">Cliente Final</label>
+                                        <input type="text" name="end_customer_name" class="form-control form-control-sm" t-att-value="quote.end_customer_name"/>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-bold">Obra / Referencia</label>
+                                        <input type="text" name="project_reference" class="form-control form-control-sm" t-att-value="quote.project_reference"/>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary w-100">Guardar Cabecera</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm">
+                            <div class="card-header d-flex justify-content-between align-items-center fw-bold">
+                                <span>Aberturas del Proyecto</span>
+                                <form t-attf-action="/my/carpentry-configurator/{{ quote.id }}/add-line" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <button type="submit" class="btn btn-sm btn-primary">+ Abertura</button>
+                                </form>
+                            </div>
+                            <div class="list-group list-group-flush">
+                                <t t-foreach="quote.line_ids" t-as="ln">
+                                    <a t-attf-href="/my/carpentry-configurator/{{ quote.id }}?line_id={{ ln.id }}"
+                                       t-attf-class="list-group-item list-group-item-action {{ 'active' if active_line and ln.id == active_line.id else '' }}">
+                                        <div class="d-flex justify-content-between fw-bold">
+                                            <span><t t-esc="ln.item_code"/> · <t t-esc="ln.scheme_design_id.name"/></span>
+                                            <span>×<t t-esc="ln.quantity"/></span>
+                                        </div>
+                                        <div class="small">
+                                            <t t-esc="'%.0f' % ln.scheme_design_id.width_std"/> × <t t-esc="'%.0f' % ln.scheme_design_id.height_std"/> mm
+                                        </div>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Live 2D SVG Viewport -->
+                    <div class="col-12 col-lg-5">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header fw-bold d-flex justify-content-between">
+                                <span>Plano Técnico Acotado en Vivo</span>
+                                <span id="b2bWindBadge" class="badge text-bg-success">Verificación Estructural OK</span>
+                            </div>
+                            <div class="card-body d-flex align-items-center justify-content-center bg-light" id="b2bSvgContainer" style="min-height: 360px;">
+                                <t t-if="active_line and active_line.scheme_design_id.technical_svg">
+                                    <div class="w-100 text-center" t-raw="active_line.scheme_design_id.technical_svg"/>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Parametric Controls -->
+                    <div class="col-12 col-lg-4">
+                        <t t-if="active_line">
+                            <t t-set="sc" t-value="active_line.scheme_design_id"/>
+                            <div class="card shadow-sm" id="b2bLineEditor" t-att-data-line-id="active_line.id">
+                                <div class="card-header fw-bold">Parámetros de Abertura (<t t-esc="active_line.item_code"/>)</div>
+                                <div class="card-body">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <label class="form-label small fw-bold">Código Vano</label>
+                                            <input type="text" class="form-control form-control-sm b2b-input" data-field="item_code" t-att-value="active_line.item_code"/>
+                                        </div>
+                                        <div class="col-8">
+                                            <label class="form-label small fw-bold">Descripción</label>
+                                            <input type="text" class="form-control form-control-sm b2b-input" data-field="name" t-att-value="sc.name"/>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label small fw-bold">Serie / Sistema</label>
+                                        <select class="form-select form-select-sm b2b-input" data-field="serie_id">
+                                            <t t-foreach="series_list" t-as="s">
+                                                <option t-att-value="s.id" t-att-selected="sc.serie_id.id == s.id"><t t-esc="s.name"/></option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold">Apertura</label>
+                                            <select class="form-select form-select-sm b2b-input" data-field="opening_type">
+                                                <option value="fijo" t-att-selected="sc.opening_type == 'fijo'">Paño Fijo</option>
+                                                <option value="corrediza" t-att-selected="sc.opening_type == 'corrediza'">Corrediza</option>
+                                                <option value="batiente" t-att-selected="sc.opening_type == 'batiente'">Batiente</option>
+                                                <option value="proyectante" t-att-selected="sc.opening_type == 'proyectante'">Proyectante</option>
+                                                <option value="guillotina" t-att-selected="sc.opening_type == 'guillotina'">Guillotina</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold">Color / Acabado</label>
+                                            <select class="form-select form-select-sm b2b-input" data-field="innova_color_id">
+                                                <option value="">Estándar</option>
+                                                <t t-foreach="colors_list" t-as="c">
+                                                    <option t-att-value="c.id" t-att-selected="sc.innova_color_id.id == c.id"><t t-esc="c.name"/></option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <label class="form-label small fw-bold">Ancho W (mm)</label>
+                                            <input type="number" class="form-control form-control-sm b2b-input" data-field="width_std" step="10" t-att-value="sc.width_std"/>
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="form-label small fw-bold">Alto H (mm)</label>
+                                            <input type="number" class="form-control form-control-sm b2b-input" data-field="height_std" step="10" t-att-value="sc.height_std"/>
+                                        </div>
+                                        <div class="col-2">
+                                            <label class="form-label small fw-bold">Hojas</label>
+                                            <input type="number" class="form-control form-control-sm b2b-input" data-field="leaf_count" min="1" t-att-value="sc.leaf_count"/>
+                                        </div>
+                                        <div class="col-2">
+                                            <label class="form-label small fw-bold">Cant.</label>
+                                            <input type="number" class="form-control form-control-sm b2b-input" data-field="quantity" min="1" t-att-value="active_line.quantity"/>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold">Acristalamiento</label>
+                                        <select class="form-select form-select-sm b2b-input" data-field="glazing_spec_mode">
+                                            <option value="simple">Vidrio Simple (Monolítico)</option>
+                                            <option value="dvh">Termopanel DVH (Aislante)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="p-2 border rounded bg-light small">
+                                        <div class="d-flex justify-content-between">
+                                            <span>Tu Costo Unit. Fábrica:</span>
+                                            <strong id="b2bLineFactoryUnit"><t t-esc="quote.currency_id.symbol"/> <t t-esc="'%.2f' % active_line.factory_net_unit_price"/></strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between text-primary mt-1">
+                                            <span>Precio Unit. Cliente Final:</span>
+                                            <strong id="b2bLineRetailUnit"><t t-esc="quote.currency_id.symbol"/> <t t-esc="'%.2f' % active_line.end_customer_unit_price"/></strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- White-Label Branding Setup Page (/my/carpentry-branding) -->
+    <template id="portal_carpentry_branding_tpl" name="Configuración Marca Blanca B2B">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4" style="max-width: 720px;">
+                <a href="/my/carpentry-quotes" class="small text-decoration-none"><i class="fa fa-arrow-left me-1"/>Volver a Mis Proyectos</a>
+                <h3 class="mt-2 mb-3">Configuración de Marca Blanca y Márgenes Comerciales</h3>
+                <t t-if="saved">
+                    <div class="alert alert-success">Tu identidad de Marca Blanca y margen comercial se han guardado correctamente.</div>
+                </t>
+                <form action="/my/carpentry-branding" method="post" enctype="multipart/form-data" class="card p-4 shadow-sm">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre Comercial / Marca Blanca</label>
+                        <input type="text" name="dealer_brand_name" class="form-control" t-att-value="partner.dealer_brand_name or partner.name"/>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Color Corporativo (HEX)</label>
+                            <input type="color" name="dealer_brand_primary_color" class="form-control form-control-color" t-att-value="partner.dealer_brand_primary_color or '#0f172a'"/>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold">Margen Cliente Final (%)</label>
+                            <input type="number" step="0.5" name="dealer_retail_markup_percent" class="form-control" t-att-value="partner.dealer_retail_markup_percent"/>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Subir Logotipo Propio (PNG/JPG)</label>
+                        <input type="file" name="dealer_brand_logo" accept="image/*" class="form-control"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Condiciones Comerciales en PDF</label>
+                        <textarea name="dealer_terms_text" rows="3" class="form-control"><t t-esc="partner.dealer_terms_text"/></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar Marca Blanca</button>
+                </form>
+            </div>
+        </t>
+    </template>
+</odoo>

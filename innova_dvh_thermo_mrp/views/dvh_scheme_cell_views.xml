@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Multi-Cell Grid in product.scheme.design with 3-Layer DVH Fields -->
+    <record id="view_innova_scheme_form_compound_dvh_inherit" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.compound.dvh.inherit</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_innova_scheme_form_compound_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cell_ids']/tree/field[@name='glass_product_id']" position="after">
+                <field name="is_dvh_composite" widget="boolean_toggle" optional="show"/>
+                <field name="dvh_composition_id" optional="show"/>
+                <field name="dvh_outer_glass_id" optional="hide"/>
+                <field name="dvh_spacer_product_id" optional="hide"/>
+                <field name="dvh_inner_glass_id" optional="hide"/>
+                <field name="dvh_total_thickness_mm" optional="show"/>
+                <field name="dvh_perimeter_m" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend Scheme Form with Explode DVH Button, Line DVH Columns & DVH Breakdown Tab -->
+    <record id="view_product_scheme_form_dvh_inherit" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.dvh.inherit</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_explode_dvh_components"
+                        string="Explosionar Termopaneles DVH (3 Capas)"
+                        type="object"
+                        class="btn-info"
+                        icon="fa-clone"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='component_type']" position="after">
+                <field name="dvh_role" optional="show"/>
+                <field name="is_dvh_composite" widget="boolean_toggle" optional="hide"/>
+                <field name="dvh_composition_id" optional="hide"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Termopaneles DVH (3 Capas MRP)" name="innova_dvh_thermo_page">
+                    <field name="dvh_summary_html" readonly="1" nolabel="1" widget="html"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

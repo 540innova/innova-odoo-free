@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_brand_assign_wizard_form" model="ir.ui.view">
+        <field name="name">innova.brand.assign.wizard.form</field>
+        <field name="model">innova.brand.assign.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asignación masiva de marca">
+                <field name="has_innova_fields" invisible="1"/>
+                <group>
+                    <group string="Marca">
+                        <field name="brand_id"/>
+                        <field name="only_unbranded"/>
+                    </group>
+                    <group string="Filtros">
+                        <field name="name_contains"/>
+                        <field name="serie_name_filter" invisible="not has_innova_fields"/>
+                        <field name="material_code_filter" invisible="not has_innova_fields"/>
+                        <field name="filter_domain"/>
+                        <field name="product_count_preview" readonly="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_assign" string="Asignar marca"
+                            type="object" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_brand_assign_wizard" model="ir.actions.act_window">
+        <field name="name">Asignar marca masivamente</field>
+        <field name="res_model">innova.brand.assign.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

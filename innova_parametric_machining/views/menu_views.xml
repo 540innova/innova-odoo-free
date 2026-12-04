@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_machining_rules"
+              name="Reglas Paramétricas de Mecanizado (Fresado / Destajes)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_machining_rule"
+              sequence="78"/>
+</odoo>

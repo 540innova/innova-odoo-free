@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_sale_order_form_inherit_glass_swap" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit.glass.swap.v200</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_open_glass_swap_wizard"
+                            string="Sustituir Vidrio (Todos los Diseños)"
+                            type="object"
+                            class="btn-info"
+                            icon="fa-exchange"
+                            invisible="not order_line"
+                            help="Sustituir vidrios en todos los diseños de esta cotización"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree" position="inside">
+                    <button name="action_change_line_glass"
+                            string="Cambiar Vidrio"
+                            type="object"
+                            icon="fa-exchange"
+                            invisible="not innova_scheme_id"
+                            help="Cambiar el vidrio del esquema de esta línea y recalcular"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

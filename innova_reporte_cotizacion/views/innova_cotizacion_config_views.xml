@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_cotizacion_config_tree" model="ir.ui.view">
+        <field name="name">innova.cotizacion.config.tree</field>
+        <field name="model">innova.cotizacion.config</field>
+        <field name="arch" type="xml">
+            <tree string="Configuracion de Cotizacion Profesional">
+                <field name="company_id"/>
+                <field name="paper_format"/>
+                <field name="orientation"/>
+                <field name="tc_paper_format"/>
+                <field name="tc_orientation"/>
+                <field name="show_svg"/>
+                <field name="show_qr"/>
+                <field name="qr_content_mode"/>
+                <field name="show_watermark"/>
+                <field name="group_by_location"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_cotizacion_config_form" model="ir.ui.view">
+        <field name="name">innova.cotizacion.config.form</field>
+        <field name="model">innova.cotizacion.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuracion de Cotizacion Profesional">
+                <header>
+                    <button name="action_apply_paperformat" type="object"
+                            string="Sincronizar Hoja de Impresion Ahora"
+                            class="oe_highlight" icon="fa-print"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="company_id"/></h1>
+                    </div>
+                    <notebook>
+                        <page string="1. Hoja de Impresion y Diseno" name="page_setup">
+                            <group>
+                                <group string="Formato y Orientacion de Hoja (Tabular)">
+                                    <field name="paper_format"/>
+                                    <field name="orientation"/>
+                                    <field name="dpi"/>
+                                    <field name="header_spacing"/>
+                                </group>
+                                <group string="Margenes de Pagina (mm)">
+                                    <field name="margin_top"/>
+                                    <field name="margin_bottom"/>
+                                    <field name="margin_left"/>
+                                    <field name="margin_right"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Identidad Visual y Tipografia">
+                                    <field name="primary_color_hex" widget="color"/>
+                                    <field name="font_size_base"/>
+                                    <field name="show_logo"/>
+                                    <field name="logo_max_height" invisible="not show_logo"/>
+                                </group>
+                                <group string="Control de Estado y Version">
+                                    <field name="show_watermark"/>
+                                    <field name="show_revision"/>
+                                    <field name="show_validity"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="2. Contenido Tecnico y Agrupacion" name="tech_content">
+                            <group>
+                                <group string="Planos Vectoriales SVG y Despiece">
+                                    <field name="show_technical_columns"/>
+                                    <field name="show_svg"/>
+                                    <field name="svg_height_px" invisible="not show_svg"/>
+                                    <field name="show_engineering_summary"/>
+                                </group>
+                                <group string="Agrupacion por Ubicacion y Descripcion">
+                                    <field name="group_by_location"/>
+                                    <field name="show_ubicacion_tipo" invisible="not group_by_location"/>
+                                    <field name="description_max_length"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="3. Columnas Comerciales y Totales" name="commercial_cols">
+                            <group>
+                                <group string="Columnas de Precios y Superficie">
+                                    <field name="show_unit_price"/>
+                                    <field name="show_discount"/>
+                                    <field name="show_m2_column"/>
+                                    <field name="show_iva_breakdown"/>
+                                </group>
+                                <group string="Importe Literal y Cliente">
+                                    <field name="show_amount_words"/>
+                                    <field name="amount_words_lang" invisible="not show_amount_words"/>
+                                    <field name="show_customer_vat"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="4. Trazabilidad QR, Firmas y Pie Legal" name="qr_footer">
+                            <group>
+                                <group string="Codigo QR Criptografico (SHA-256)">
+                                    <field name="show_qr"/>
+                                    <field name="qr_render_format" invisible="not show_qr"/>
+                                    <field name="qr_content_mode" invisible="not show_qr"/>
+                                    <field name="qr_size_px" invisible="not show_qr"/>
+                                    <field name="qr_position" invisible="not show_qr"/>
+                                    <field name="qr_custom_legend" invisible="not show_qr"/>
+                                </group>
+                                <group string="Firmas, Bancos y Condiciones">
+                                    <field name="show_customer_signature"/>
+                                    <field name="show_bank_accounts"/>
+                                    <field name="conditions_label_width"/>
+                                    <field name="footer_legal_text"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="5. Formato Cotización Técnica Comercial" name="tc_executive_format">
+                            <group>
+                                <group string="Hoja y Paginacion (Tarjetas por Abertura)">
+                                    <field name="tc_paper_format"/>
+                                    <field name="tc_orientation"/>
+                                    <field name="tc_margin_top"/>
+                                    <field name="tc_margin_bottom"/>
+                                    <field name="tc_margin_left"/>
+                                    <field name="tc_margin_right"/>
+                                    <field name="tc_items_per_first_page"/>
+                                    <field name="tc_items_per_next_page"/>
+                                    <field name="tc_default_view_label"/>
+                                    <field name="tc_fiscal_condition"/>
+                                </group>
+                                <group string="Titulos, Subtitulos y Pie de Pagina">
+                                    <field name="tc_company_tagline"/>
+                                    <field name="tc_header_subtitle_p1"/>
+                                    <field name="tc_header_subtitle_mid"/>
+                                    <field name="tc_header_subtitle_mid_cont"/>
+                                    <field name="tc_header_subtitle_last"/>
+                                    <field name="tc_footer_legend"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Hitos de Forma de Pago (Resumen Economico)">
+                                    <field name="tc_payment_p1_label"/>
+                                    <field name="tc_payment_p1_pct"/>
+                                    <field name="tc_payment_p2_label"/>
+                                    <field name="tc_payment_p2_pct"/>
+                                    <field name="tc_payment_p3_label"/>
+                                    <field name="tc_payment_p3_pct"/>
+                                </group>
+                                <group string="Condiciones, Alcance y Aceptacion">
+                                    <field name="tc_commercial_conditions"/>
+                                    <field name="tc_includes_text"/>
+                                    <field name="tc_excludes_text"/>
+                                    <field name="tc_acceptance_text"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_cotizacion_config" model="ir.actions.act_window">
+        <field name="name">Configuracion Cotizacion Profesional</field>
+        <field name="res_model">innova.cotizacion.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_innova_cotizacion_tecnica_comercial_orders" model="ir.actions.act_window">
+        <field name="name">Cotización Técnica Comercial</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_innova_cotizacion_config"
+              name="Cotizacion Profesional"
+              parent="sale.menu_sale_config"
+              action="action_innova_cotizacion_config"
+              sequence="55"
+              groups="sales_team.group_sale_manager"/>
+
+    <menuitem id="menu_innova_cotizacion_tecnica_comercial_sale"
+              name="Cotización Técnica Comercial"
+              parent="sale.sale_order_menu"
+              action="action_innova_cotizacion_tecnica_comercial_orders"
+              sequence="15"/>
+
+    <menuitem id="menu_innova_pro_cotizacion_config"
+              name="Reporte de Cotizacion Profesional (QR &amp; Hoja)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_cotizacion_config"
+              sequence="68"/>
+
+    <menuitem id="menu_innova_pro_cotizacion_tecnica_comercial"
+              name="Cotización Técnica Comercial"
+              parent="innova_pro_enterprise.menu_innova_engineering_cat"
+              action="action_innova_cotizacion_tecnica_comercial_orders"
+              sequence="25"/>
+</odoo>

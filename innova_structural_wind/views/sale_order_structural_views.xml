@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_structural_wind" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.structural.wind</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="97"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_apply_wind_to_all_lines"
+                        string="Aplicar Presión de Viento a Líneas"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state in ('sale', 'done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//sheet/div[@name='button_box']" position="after">
+                <field name="structural_fail_count" invisible="1"/>
+                <div class="mb-2">
+                    <field name="structural_alert_banner" nolabel="1" readonly="1" widget="html"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='innova_height']" position="after">
+                <field name="building_height_m" optional="show"/>
+                <field name="deflection_limit_ratio" optional="show"/>
+                <field name="wind_pressure_pa" optional="hide"/>
+                <field name="required_ix_cm4" optional="show"/>
+                <field name="provided_ix_cm4" optional="show"/>
+                <field name="structural_status" widget="badge"
+                       decoration-success="structural_status == 'ok'"
+                       decoration-warning="structural_status == 'warning'"
+                       decoration-danger="structural_status == 'fail'"
+                       optional="show"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Ingeniería Estructural y Viento" name="innova_so_wind_page">
+                    <group string="Parámetros Globales de Viento de la Obra">
+                        <group>
+                            <field name="default_building_height_m"/>
+                            <field name="default_wind_speed_kmh"/>
+                        </group>
+                        <group>
+                            <field name="default_terrain_exposure"/>
+                            <field name="default_deflection_limit_ratio"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

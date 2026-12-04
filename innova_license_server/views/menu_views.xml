@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_license_root"
+              name="Licenciamiento"
+              groups="innova_license_server.group_license_manager"
+              sequence="95"/>
+    <menuitem id="menu_innova_license_contracts"
+              name="Contratos"
+              parent="menu_innova_license_root"
+              action="action_innova_license_contract"
+              sequence="10"/>
+    <menuitem id="menu_innova_license_server_nodes"
+              name="Servidores"
+              parent="menu_innova_license_root"
+              action="action_innova_license_server_node"
+              sequence="15"/>
+    <menuitem id="menu_innova_license_plans"
+              name="Planes"
+              parent="menu_innova_license_root"
+              action="action_innova_license_plan"
+              sequence="20"/>
+    <menuitem id="menu_innova_license_catalog"
+              name="Catálogo de Módulos"
+              parent="menu_innova_license_root"
+              action="action_innova_license_catalog"
+              sequence="30"/>
+    <menuitem id="menu_innova_license_audit"
+              name="Auditoría"
+              parent="menu_innova_license_root"
+              action="action_innova_license_audit"
+              sequence="40"/>
+    <menuitem id="menu_innova_license_config"
+              name="Configuración"
+              parent="menu_innova_license_root"
+              sequence="90"/>
+    <menuitem id="menu_innova_license_keypairs"
+              name="Claves Ed25519"
+              parent="menu_innova_license_config"
+              action="action_innova_license_keypair"
+              sequence="10"/>
+</odoo>

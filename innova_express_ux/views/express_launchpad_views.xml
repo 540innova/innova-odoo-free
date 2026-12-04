@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_innova_express_launchpad" model="ir.actions.client">
+        <field name="name">Inicio Rápido INNOVA</field>
+        <field name="tag">innova_express_ux.launchpad</field>
+    </record>
+
+    <menuitem id="menu_innova_express_root"
+              name="Inicio Rápido INNOVA"
+              action="action_innova_express_launchpad"
+              groups="base.group_user"
+              sequence="1"/>
+</odoo>

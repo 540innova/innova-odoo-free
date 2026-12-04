@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_offcut_match_wizard_form" model="ir.ui.view">
+        <field name="name">innova.offcut.match.wizard.form</field>
+        <field name="model">innova.offcut.match.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Buscar y Reservar Retazos Disponibles">
+                <group>
+                    <group string="Obra / Producción Destino">
+                        <field name="sale_order_id"/>
+                        <field name="mo_id"/>
+                        <field name="allow_rotation_2d"/>
+                    </group>
+                    <group string="Búsqueda Manual (Opcional)">
+                        <field name="filter_product_id"/>
+                        <field name="filter_color_id"/>
+                        <field name="min_req_length_mm"/>
+                        <field name="min_req_width_mm"/>
+                        <field name="min_req_height_mm"/>
+                        <button name="action_search_manual" string="Buscar Retazos" type="object" class="btn-secondary"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <tree editable="bottom" create="0">
+                        <field name="select_to_reserve"/>
+                        <field name="offcut_id" readonly="1"/>
+                        <field name="offcut_type"/>
+                        <field name="product_id"/>
+                        <field name="color_id"/>
+                        <field name="dimensions_display"/>
+                        <field name="rack_position"/>
+                        <field name="estimated_value"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="match_reason"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_reserve_selected" string="Reservar Seleccionados" type="object" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,140 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* innova_reporte_cotizacion
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: info@540innova.com\n"
+"POT-Creation-Date: 2026-11-09 00:00+0000\n"
+"PO-Revision-Date: 2026-11-09 00:00+0000\n"
+"Last-Translator: 540 Innova - M.Sc. Ing. Hector Di Stasi <info@540innova.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: innova_reporte_cotizacion
+msgid "Configuracion de Cotizacion Profesional"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Configuracion Cotizacion Profesional"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Cotizacion Profesional"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Reporte de Cotizacion Profesional (QR & Hoja)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Cotizacion Profesional Innova"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Imprimir Cotizacion Profesional 540"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Sincronizar Hoja de Impresion Ahora"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "1. Hoja de Impresion y Diseno"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "2. Contenido Tecnico y Agrupacion"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "3. Columnas Comerciales y Totales"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "4. Trazabilidad QR, Firmas y Pie Legal"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Formato de Papel"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Orientacion de Hoja"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Superior (mm)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Inferior (mm)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Izquierdo (mm)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Derecho (mm)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Resolucion de Impresion (DPI)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Color Corporativo Principal (HEX)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Tamano Fuente Base (px)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Modo de Contenido QR"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Tamano del Codigo QR (px)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Posicion del Bloque QR"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Leyenda del Codigo QR"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Hash de Trazabilidad QR (SHA-256)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Datos de Cotizacion y QR"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Incrementar Version (Rev +1)"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "COTIZACION"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "COTIZACION ANULADA"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "PEDIDO DE VENTA"
+msgstr ""
+
+#. module: innova_reporte_cotizacion
+msgid "Hoja de Impresion Actualizada"
+msgstr ""

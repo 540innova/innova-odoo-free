@@ -1,0 +1,80 @@
+/* === INNOVA EXPRESS UX — FASE 1: DIVULGACIÓN PROGRESIVA === */
+.o_innova_ux_systray button {
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.2;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+}
+
+/* MODO EXPRESS: Enfoque comercial rápido (oculta ruido técnico secundario) */
+body[data-innova-ux-mode="express"] .o_innova_mq_root {
+    /* Ocultar pestañas avanzadas (Compuesto, Diseños Guardados, Productos Terminados) */
+    .mq_mode_tabs button:not(:first-child) {
+        display: none !important;
+    }
+
+    /* Simplificar controles 3D/CAD avanzados dejando el plano 2D limpio */
+    .btn-group button:has(.fa-cube) {
+        display: none !important;
+    }
+
+    /* Ocultar botón de comparativa compleja en nivel básico inicial */
+    button:has(.fa-balance-scale) {
+        display: none !important;
+    }
+
+    /* Hacer más prominentes los campos clave de entrada */
+    .mq_touch_input {
+        min-height: 44px;
+        font-weight: 600;
+    }
+}
+
+/* MODO ESTÁNDAR: Comercial completo (oculta solo pestaña de diseño compuesto avanzado) */
+body[data-innova-ux-mode="standard"] .o_innova_mq_root {
+    .btn-group button:has(.fa-cube) {
+        display: none !important;
+    }
+}
+
+/* MODO EXPERTO: 100% de herramientas de ingeniería visibles (sin restricciones) */
+body[data-innova-ux-mode="expert"] .o_innova_mq_root {
+    /* Todas las funciones activas */
+}
+
+/* === FASE 2: LAUNCHPAD POR ROL === */
+.o_innova_launchpad {
+    max-width: 1080px;
+
+    .o_innova_lp_card {
+        cursor: pointer;
+        border-radius: 14px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+        }
+    }
+
+    .o_innova_lp_icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* === FASE 3: POPOVER GUÍA INTERACTIVA 60s === */
+.o_innova_ux_systray {
+    position: relative;
+}
+.o_innova_tour_popover {
+    position: fixed;
+    top: 54px;
+    right: 16px;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    z-index: 2000;
+}

@@ -1,0 +1,12 @@
+.o_innova_workbench_root {
+    width: 100%;
+    .o_wb_viewport {
+        min-height: 330px;
+        max-height: 380px;
+        overflow: hidden;
+    }
+    .o_wb_panel {
+        max-height: 760px;
+        overflow-y: auto;
+    }
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_formula_tree_studio" model="ir.ui.view">
+        <field name="name">innova.formula.tree.studio</field>
+        <field name="model">innova.formula</field>
+        <field name="arch" type="xml">
+            <tree string="Catálogo Maestro de Fórmulas">
+                <field name="name"/>
+                <field name="component_type"/>
+                <field name="category_role"/>
+                <field name="expression"/>
+                <field name="sample_preview"/>
+                <button name="action_open_simulator_from_formula" string="Simular / Aplicar" type="object" icon="fa-calculator"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_innova_formula_catalog" model="ir.actions.act_window">
+        <field name="name">Catálogo de Fórmulas Paramétricas</field>
+        <field name="res_model">innova.formula</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_product_typology_form_formula_btn" model="ir.ui.view">
+        <field name="name">product.typology.form.formula.studio</field>
+        <field name="model">product.typology</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_typology_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='formula']" position="after">
+                <button name="action_open_formula_studio" string="Simular" type="object" icon="fa-calculator" title="Abrir Generador y Simulador de Fórmula"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_product_scheme_form_formula_btn" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.formula.studio</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/tree/field[@name='formula']" position="after">
+                <button name="action_open_formula_studio" string="Simular" type="object" icon="fa-calculator" title="Simular y Editar Fórmula en Diseño"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_innova_formula_studio_root"
+              name="Laboratorio de Fórmulas"
+              parent="mrp.menu_mrp_root"
+              sequence="45"/>
+    <menuitem id="menu_innova_formula_simulator"
+              name="Generador y Simulador de Fórmulas"
+              parent="menu_innova_formula_studio_root"
+              action="action_innova_formula_studio_wizard"
+              sequence="10"/>
+    <menuitem id="menu_innova_formula_catalog"
+              name="Catálogo Maestro de Fórmulas"
+              parent="menu_innova_formula_studio_root"
+              action="action_innova_formula_catalog"
+              sequence="20"/>
+</odoo>

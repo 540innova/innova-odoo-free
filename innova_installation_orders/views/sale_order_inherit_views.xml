@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_installation" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.installation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_installation_order"
+                        string="Crear Orden de Instalación"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state not in ('sale', 'done')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_installation_orders"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-wrench"
+                        invisible="installation_count == 0">
+                    <field name="installation_count" widget="statinfo" string="Instalaciones"/>
+                </button>
+                <button name="action_view_installation_incidents"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-exclamation-circle"
+                        invisible="incident_count == 0">
+                    <field name="incident_count" widget="statinfo" string="Incidencias"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="installation_progress" widget="progressbar" invisible="installation_count == 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

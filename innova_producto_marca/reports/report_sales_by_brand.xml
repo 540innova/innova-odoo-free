@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="action_report_sales_by_brand" model="ir.actions.report">
+<field name="name">Ventas por Marca</field>
+<field name="model">innova.brand.report.wizard</field>
+<field name="report_type">qweb-pdf</field>
+<field name="report_name">innova_producto_marca.report_sales_by_brand_doc</field>
+<field name="report_file">innova_producto_marca.report_sales_by_brand_doc</field>
+<field name="print_report_name">'Ventas_por_marca_%s_%s' % (object.date_from, object.date_to)</field>
+</record>
+<template id="report_sales_by_brand_doc">
+<t t-call="web.html_container">
+<t t-foreach="docs" t-as="o">
+<t t-call="web.external_layout">
+<div class="page">
+<h2>Ventas por Marca</h2>
+<p>Periodo: <span t-field="o.date_from"/> al <span t-field="o.date_to"/></p>
+<table class="table table-sm mt-3">
+<thead><tr>
+<th>Marca</th><th class="text-end">Cantidad</th>
+<th class="text-end">Neto</th><th class="text-end">Total</th>
+<th class="text-end">Costo</th><th class="text-end">Margen</th>
+</tr></thead>
+<tbody>
+<t t-foreach="o.get_rows()" t-as="r">
+<tr>
+<td><span t-esc="r['brand'].name"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['qty']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['untaxed']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['total']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['cost']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % r['margin']"/></td>
+</tr>
+</t>
+<tr style="font-weight:bold;">
+<td>TOTALES</td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_totals()['qty']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_totals()['untaxed']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_totals()['total']"/></td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_totals()['cost'] if o.get_totals()['cost'] else '0.00'"/></td>
+<td class="text-end"><span t-esc="'%.2f' % o.get_totals()['margin']"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+</t>
+</t>
+</t>
+</template>
+</odoo>

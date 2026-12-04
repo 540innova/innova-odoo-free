@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_license_renew_wizard_form" model="ir.ui.view">
+        <field name="name">innova.license.renew.wizard.form</field>
+        <field name="model">innova.license.renew.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Renovar o Ampliar Licencia">
+                <group>
+                    <field name="contract_id" readonly="1"/>
+                    <field name="action_mode" widget="radio"/>
+                    <field name="license_type"/>
+                    <field name="max_users"/>
+                    <field name="max_companies"/>
+                    <field name="module_ids" widget="many2many_tags"/>
+                    <field name="notes" placeholder="Ej. Renovación anual factura #1024"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Generar Nueva Llave Ed25519" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

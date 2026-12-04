@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Principios Activos -->
+        <record id="ing_paracetamol" model="pharmacy.active.ingredient">
+            <field name="name">Paracetamol (Acetaminofén)</field>
+            <field name="atc_code">N02BE01</field>
+            <field name="contraindications">Hipersensibilidad al paracetamol. Insuficiencia hepatocelular grave.</field>
+        </record>
+        <record id="ing_ibuprofeno" model="pharmacy.active.ingredient">
+            <field name="name">Ibuprofeno</field>
+            <field name="atc_code">M01AE01</field>
+            <field name="contraindications">Úlcera péptica activa, insuficiencia renal o cardíaca severa.</field>
+        </record>
+        <record id="ing_amoxicilina" model="pharmacy.active.ingredient">
+            <field name="name">Amoxicilina Trihidrato</field>
+            <field name="atc_code">J01CA04</field>
+            <field name="contraindications">Alergia conocida a penicilinas o cefalosporinas.</field>
+        </record>
+        <record id="ing_azitromicina" model="pharmacy.active.ingredient">
+            <field name="name">Azitromicina Dihidrato</field>
+            <field name="atc_code">J01FA10</field>
+            <field name="contraindications">Hipersensibilidad a macrólidos.</field>
+        </record>
+        <record id="ing_losartan" model="pharmacy.active.ingredient">
+            <field name="name">Losartán Potásico</field>
+            <field name="atc_code">C09CA01</field>
+            <field name="contraindications">Embarazo, lactancia e hiperpotasemia.</field>
+        </record>
+        <record id="ing_metformina" model="pharmacy.active.ingredient">
+            <field name="name">Metformina Clorhidrato</field>
+            <field name="atc_code">A10BA02</field>
+            <field name="contraindications">Cetoacidosis diabética, insuficiencia renal grave.</field>
+        </record>
+        <record id="ing_omeprazol" model="pharmacy.active.ingredient">
+            <field name="name">Omeprazol</field>
+            <field name="atc_code">A02BC01</field>
+            <field name="contraindications">Hipersensibilidad a benzimidazoles sustituidos.</field>
+        </record>
+        <record id="ing_insulina_glargina" model="pharmacy.active.ingredient">
+            <field name="name">Insulina Glargina Recombinante</field>
+            <field name="atc_code">A10AE04</field>
+            <field name="contraindications">Hipoglucemia. Mantener estrictamente entre 2°C y 8°C.</field>
+        </record>
+        <record id="ing_clonazepam" model="pharmacy.active.ingredient">
+            <field name="name">Clonazepam</field>
+            <field name="atc_code">N03AE01</field>
+            <field name="contraindications">Sustancia psicotrópica controlada. Miastenia gravis, insuficiencia respiratoria grave.</field>
+        </record>
+        <record id="ing_diazepam" model="pharmacy.active.ingredient">
+            <field name="name">Diazepam</field>
+            <field name="atc_code">N05BA01</field>
+            <field name="contraindications">Sustancia psicotrópica controlada. Apnea del sueño, glaucoma de ángulo estrecho.</field>
+        </record>
+
+        <!-- Laboratorios Fabricantes -->
+        <record id="lab_inti" model="pharmacy.laboratory">
+            <field name="name">Droguería INTI S.A.</field>
+            <field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="lab_bago" model="pharmacy.laboratory">
+            <field name="name">Laboratorios Bagó de Bolivia S.A.</field>
+            <field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="lab_cofar" model="pharmacy.laboratory">
+            <field name="name">Laboratorios COFAR S.A.</field>
+            <field name="country_id" ref="base.bo"/>
+        </record>
+        <record id="lab_roemmers" model="pharmacy.laboratory">
+            <field name="name">Laboratorios Roemmers</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="lab_sanofi" model="pharmacy.laboratory">
+            <field name="name">Sanofi-Aventis</field>
+            <field name="country_id" ref="base.fr"/>
+        </record>
+
+        <!-- Formas Farmaceuticas -->
+        <record id="form_comprimido" model="pharmacy.dosage.form">
+            <field name="name">Comprimido Recubierto</field>
+            <field name="code">COMP</field>
+        </record>
+        <record id="form_capsula" model="pharmacy.dosage.form">
+            <field name="name">Cápsula Dura</field>
+            <field name="code">CAPS</field>
+        </record>
+        <record id="form_jarabe" model="pharmacy.dosage.form">
+            <field name="name">Suspensión Oral / Jarabe</field>
+            <field name="code">SUSP</field>
+        </record>
+        <record id="form_inyectable" model="pharmacy.dosage.form">
+            <field name="name">Solución Inyectable / Vial</field>
+            <field name="code">INY</field>
+        </record>
+        <record id="form_crema" model="pharmacy.dosage.form">
+            <field name="name">Crema Tópica</field>
+            <field name="code">CREM</field>
+        </record>
+    </data>
+</odoo>

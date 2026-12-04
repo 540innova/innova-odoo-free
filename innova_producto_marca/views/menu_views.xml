@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ventas -->
+    <menuitem id="menu_innova_product_brand"
+              name="Marcas de Producto"
+              parent="sale.menu_sale_config"
+              action="action_innova_product_brand"
+              sequence="25"/>
+    <menuitem id="menu_innova_brand_assign"
+              name="Asignar marca masivamente"
+              parent="sale.menu_sale_config"
+              action="action_innova_brand_assign_wizard"
+              sequence="26"
+              groups="stock.group_stock_manager"/>
+    <menuitem id="menu_innova_brand_report"
+              name="Ventas por marca"
+              parent="sale.menu_sale_report"
+              action="action_innova_brand_report_wizard"
+              sequence="60"/>
+
+    <!-- Inventario -> Configuración -> Productos -->
+    <menuitem id="menu_stock_innova_product_brand"
+              name="Marcas de Producto"
+              parent="stock.menu_product_in_config_stock"
+              action="action_innova_product_brand"
+              sequence="90"/>
+    <menuitem id="menu_stock_innova_brand_assign"
+              name="Asignar marca masivamente"
+              parent="stock.menu_product_in_config_stock"
+              action="action_innova_brand_assign_wizard"
+              sequence="91"
+              groups="stock.group_stock_manager"/>
+
+    <!-- Compras -> Configuración -->
+    <menuitem id="menu_purchase_innova_product_brand"
+              name="Marcas de Producto"
+              parent="purchase.menu_purchase_config"
+              action="action_innova_product_brand"
+              sequence="90"/>
+</odoo>

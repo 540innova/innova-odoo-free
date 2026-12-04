@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_innova_glass_swap_wizard_form" model="ir.ui.view">
+            <field name="name">innova.glass.swap.wizard.form.v200</field>
+            <field name="model">innova.glass.swap.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Asistente de Sustitución de Vidrios">
+                    <field name="available_glass_ids" invisible="1"/>
+                    <group>
+                        <group string="Diseños">
+                            <field name="scheme_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="affected_lines_count" readonly="1"/>
+                        </group>
+                        <group string="Filtro y asignación masiva">
+                            <field name="filter_scheme_id" options="{'no_create': True}"/>
+                            <field name="mass_new_glass_id" options="{'no_create': True}"/>
+                            <field name="mass_thickness_mm"/>
+                        </group>
+                    </group>
+                    <div class="mb-2">
+                        <button name="action_load_all_current_glasses" string="Recargar líneas" type="object" class="btn-secondary me-1"/>
+                        <button name="action_assign_mass_to_scheme" string="Asignar vidrio al esquema" type="object" class="btn-secondary me-1"/>
+                        <button name="action_assign_mass_to_all" string="Asignar vidrio a todos" type="object" class="btn-secondary me-1"/>
+                        <button name="action_select_only_scheme" string="Marcar solo esquema" type="object" class="btn-secondary me-1"/>
+                        <button name="action_mark_all" string="Marcar todos" type="object" class="btn-secondary me-1"/>
+                        <button name="action_unmark_all" string="Desmarcar todos" type="object" class="btn-secondary me-1"/>
+                        <button name="action_clear_lines" string="Limpiar" type="object" class="btn-secondary"/>
+                    </div>
+                    <notebook>
+                        <page string="Sustituciones por esquema">
+                            <field name="swap_line_ids">
+                                <tree editable="bottom" decoration-muted="not selected">
+                                    <field name="selected" widget="boolean_toggle"/>
+                                    <field name="scheme_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="is_compound_scheme" readonly="1" optional="show"/>
+                                    <field name="scheme_color_name" readonly="1" optional="show"/>
+                                    <field name="current_glass_id" options="{'no_create': True}"/>
+                                    <field name="affected_count" readonly="1"/>
+                                    <field name="available_glass_ids" column_invisible="1"/>
+                                    <field name="new_glass_id" options="{'no_create': True}"/>
+                                    <field name="new_thickness_mm"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Simulación de impacto">
+                            <group>
+                                <button name="action_simulate_impact" string="Simular impacto (sin aplicar)" type="object" class="btn-info"/>
+                            </group>
+                            <field name="impact_html" readonly="1"/>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button string="Aplicar Sustitución" name="action_apply_swap" type="object" class="btn-primary" confirm="Esto actualizará los diseños seleccionados. ¿Continúa?"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_innova_glass_swap_wizard" model="ir.actions.act_window">
+            <field name="name">Sustituir Vidrio</field>
+            <field name="res_model">innova.glass.swap.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_innova_glass_swap_wizard_form"/>
+        </record>
+    </data>
+</odoo>

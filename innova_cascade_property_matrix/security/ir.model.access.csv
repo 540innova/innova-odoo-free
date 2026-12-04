@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_prop_cascade_rule_user,innova.property.cascade.rule.user,model_innova_property_cascade_rule,base.group_user,1,1,1,0
+access_innova_prop_cascade_rule_sales,innova.property.cascade.rule.sales,model_innova_property_cascade_rule,sales_team.group_sale_salesman,1,1,1,0
+access_innova_prop_cascade_rule_mrp,innova.property.cascade.rule.mrp,model_innova_property_cascade_rule,mrp.group_mrp_user,1,1,1,1
+access_innova_prop_cascade_line_user,innova.property.cascade.line.user,model_innova_property_cascade_line,base.group_user,1,1,1,1
+access_innova_prop_cascade_line_sales,innova.property.cascade.line.sales,model_innova_property_cascade_line,sales_team.group_sale_salesman,1,1,1,1
+access_innova_prop_cascade_line_mrp,innova.property.cascade.line.mrp,model_innova_property_cascade_line,mrp.group_mrp_user,1,1,1,1

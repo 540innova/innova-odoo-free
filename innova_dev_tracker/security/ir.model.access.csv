@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_dev_log_user,innova.dev.log.user,model_innova_dev_log,base.group_user,1,1,1,1
+access_innova_dev_screenshot_user,innova.dev.screenshot.user,model_innova_dev_screenshot,base.group_user,1,1,1,1
+access_innova_dev_snapshot_user,innova.dev.snapshot.user,model_innova_dev_snapshot,base.group_user,1,1,1,1

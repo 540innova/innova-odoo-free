@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_innova_dev_log" model="ir.sequence">
+            <field name="name">Registro Desarrollo 540 Innova</field>
+            <field name="code">innova.dev.log</field>
+            <field name="prefix">DEV-%(year)s-</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

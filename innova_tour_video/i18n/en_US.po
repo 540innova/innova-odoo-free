@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_tour_video
+#: model:ir.model,name:innova_tour_video.model_innova_tour_video_project
+msgid "Proyecto de Video Tour Automatizado E2E"
+msgstr "Automated E2E Video Tour Project"

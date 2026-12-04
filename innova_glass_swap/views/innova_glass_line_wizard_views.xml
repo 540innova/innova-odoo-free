@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_innova_glass_line_wizard_form" model="ir.ui.view">
+            <field name="name">innova.glass.line.wizard.form.v200</field>
+            <field name="model">innova.glass.line.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Cambiar Vidrio de la Línea">
+                    <group>
+                        <field name="order_line_id" readonly="1"/>
+                        <field name="scheme_id" readonly="1"/>
+                        <field name="is_compound_scheme" readonly="1"/>
+                        <field name="available_glass_ids" invisible="1"/>
+                        <field name="current_glass_id" options="{'no_create': True}"/>
+                        <field name="new_glass_id" options="{'no_create': True}"/>
+                        <field name="new_thickness_mm"/>
+                        <field name="apply_all_scheme"/>
+                    </group>
+                    <footer>
+                        <button string="Aplicar y Recalcular" name="action_apply" type="object" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

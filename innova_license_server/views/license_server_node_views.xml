@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_license_server_node_tree" model="ir.ui.view">
+        <field name="name">innova.license.server.node.tree</field>
+        <field name="model">innova.license.server.node</field>
+        <field name="arch" type="xml">
+            <tree string="Servidores Odoo">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="server_host"/>
+                <field name="active_db_count"/>
+                <field name="max_databases"/>
+                <field name="total_companies_count"/>
+                <field name="total_users_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_license_server_node_form" model="ir.ui.view">
+        <field name="name">innova.license.server.node.form</field>
+        <field name="model">innova.license.server.node</field>
+        <field name="arch" type="xml">
+            <form string="Servidor Odoo">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ej. VPS Producción Santa Cruz"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identificación del Servidor">
+                            <field name="partner_id"/>
+                            <field name="server_host" placeholder="erp.empresa.com o 192.168.x.x"/>
+                            <field name="server_fingerprint"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Capacidad Multi-Base de Datos">
+                            <field name="max_databases"/>
+                            <field name="active_db_count"/>
+                            <field name="total_companies_count"/>
+                            <field name="total_users_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bases de Datos / Contratos en este Servidor">
+                            <field name="contract_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="db_name"/>
+                                    <field name="db_uuid"/>
+                                    <field name="max_companies"/>
+                                    <field name="max_users"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'grace'" decoration-danger="state in ('expired', 'revoked')"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notas">
+                            <field name="notes" placeholder="Detalles del servidor, instancias, Nginx/PostgreSQL..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_license_server_node" model="ir.actions.act_window">
+        <field name="name">Servidores</field>
+        <field name="res_model">innova.license.server.node</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

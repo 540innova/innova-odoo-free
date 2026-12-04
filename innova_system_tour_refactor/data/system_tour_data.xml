@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="tour_mod_01_workbench" model="innova.system.tour.refactor">
+            <field name="sequence">10</field>
+            <field name="name">01 - Workbench Comercial de 3 Paneles</field>
+            <field name="technical_code">innova_pro_enterprise</field>
+            <field name="action_xmlid">innova_pro_enterprise.action_product_scheme_design</field>
+            <field name="target_audience">Directores Comerciales, Vendedores y Distribuidores</field>
+            <field name="functional_description">Permite diseñar aberturas paramétricas en aluminio y PVC, seleccionar acabados, calcular inercia de perfiles y generar cotizaciones comerciales y órdenes de venta instantáneas con esquema gráfico acotado.</field>
+        </record>
+
+        <record id="tour_mod_02_engineering" model="innova.system.tour.refactor">
+            <field name="sequence">20</field>
+            <field name="name">02 - Ingeniería Térmica, Acústica y Viento</field>
+            <field name="technical_code">innova_pro_enterprise</field>
+            <field name="action_xmlid">innova_pro_enterprise.action_product_scheme_design</field>
+            <field name="target_audience">Ingenieros Civiles, Arquitectos y Calculistas</field>
+            <field name="functional_description">Valida el momento de inercia estructural frente a cargas de viento (Ix) y calcula la transmitancia térmica (Uw) y aislamiento acústico (Rw) para cumplimiento de normativas LEED y EDGE.</field>
+        </record>
+
+        <record id="tour_mod_03_mrp_nesting" model="innova.system.tour.refactor">
+            <field name="sequence">30</field>
+            <field name="name">03 - Explosión MRP, Corte 1D y Nesting 2D</field>
+            <field name="technical_code">innova_glass_nesting_2d</field>
+            <field name="action_xmlid">mrp.mrp_production_action</field>
+            <field name="target_audience">Jefes de Planta, Operarios y Planificadores MRP</field>
+            <field name="functional_description">Automatiza la explosión de materiales, la optimización lineal de perfiles, la gestión inteligente de retazos con códigos QR y el corte de termopaneles DVH.</field>
+        </record>
+
+        <record id="tour_mod_04_mes_kiosk" model="innova.system.tour.refactor">
+            <field name="sequence">40</field>
+            <field name="name">04 - Terminal Táctil Kiosco MES en Planta</field>
+            <field name="technical_code">innova_shopfloor_mes_kiosk</field>
+            <field name="action_xmlid">innova_shopfloor_mes_kiosk.action_innova_shopfloor_kiosk_client</field>
+            <field name="target_audience">Operarios de Estación y Supervisores de Manufactura</field>
+            <field name="functional_description">Interfaz táctil de planta por estación (Corte, CNC, Armado, DVH, Embalaje), permitiendo escaneo QR, cronómetro de tiempos reales y reporte de roturas urgentes para re-corte inmediato.</field>
+        </record>
+
+        <record id="tour_mod_05_b2b_portal" model="innova.system.tour.refactor">
+            <field name="sequence">50</field>
+            <field name="name">05 - Portal B2B de Distribuidores</field>
+            <field name="technical_code">innova_b2b_dealer_portal</field>
+            <field name="action_xmlid">innova_automated_video_tutorials.action_innova_video_tutorials</field>
+            <field name="target_audience">Distribuidores Exclusivos y Socios Comerciales</field>
+            <field name="functional_description">Autoservicio web de marca blanca para distribuidores y arquitectos con precios diferenciados, catálogo paramétrico y envío directo de pedidos a fábrica.</field>
+        </record>
+
+        <record id="tour_mod_06_video_tutorials" model="innova.system.tour.refactor">
+            <field name="sequence">60</field>
+            <field name="name">06 - Estudio de Videotutoriales con Voz ES</field>
+            <field name="technical_code">innova_automated_video_tutorials</field>
+            <field name="action_xmlid">innova_automated_video_tutorials.action_innova_video_tutorials</field>
+            <field name="target_audience">Capacitadores, Nuevos Empleados y Soporte Técnico</field>
+            <field name="functional_description">Módulo de automatización multimedia que produce guías y videotutoriales con narración en español (voz de mujer y varón), subtítulos .srt y exportación de paquetes de capacitación.</field>
+        </record>
+    </data>
+</odoo>

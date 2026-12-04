@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Proveedores / Laboratorios -->
+        <record id="partner_vendor_inti" model="res.partner">
+            <field name="name">Droguería INTI S.A. (Proveedor Mayorista)</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="vat">1020557029</field>
+            <field name="street">Av. Cristo Redentor Km 7</field>
+            <field name="city">Santa Cruz de la Sierra</field>
+            <field name="country_id" ref="base.bo"/>
+            <field name="phone">+591 3 3425500</field>
+            <field name="email">ventas.scz@inti.com.bo</field>
+        </record>
+
+        <record id="partner_vendor_bago" model="res.partner">
+            <field name="name">Laboratorios Bagó de Bolivia S.A.</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank">1</field>
+            <field name="vat">1020319021</field>
+            <field name="street">Av. San Martín Nro. 450, Equipetrol</field>
+            <field name="city">Santa Cruz de la Sierra</field>
+            <field name="country_id" ref="base.bo"/>
+            <field name="phone">+591 3 3368800</field>
+            <field name="email">pedidos@bago.com.bo</field>
+        </record>
+
+        <!-- Clientes Institucionales y Pacientes -->
+        <record id="partner_customer_clinica" model="res.partner">
+            <field name="name">Clínica Privada Las Américas S.R.L.</field>
+            <field name="is_company" eval="True"/>
+            <field name="customer_rank">1</field>
+            <field name="vat">318945024</field>
+            <field name="street">Av. Beni esq. 3er Anillo Externo</field>
+            <field name="city">Santa Cruz de la Sierra</field>
+            <field name="country_id" ref="base.bo"/>
+            <field name="phone">+591 3 3451200</field>
+            <field name="email">farmacia.interna@clinicalasamericas.bo</field>
+        </record>
+
+        <record id="partner_customer_paciente" model="res.partner">
+            <field name="name">Roberto Carlos Mamani Quispe</field>
+            <field name="is_company" eval="False"/>
+            <field name="customer_rank">1</field>
+            <field name="vat">5489210</field>
+            <field name="street">Barrio Equipetrol Calle 8 Este</field>
+            <field name="city">Santa Cruz de la Sierra</field>
+            <field name="country_id" ref="base.bo"/>
+            <field name="phone">+591 77012345</field>
+            <field name="email">roberto.mamani@example.bo</field>
+        </record>
+    </data>
+</odoo>

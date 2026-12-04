@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extensión Vista Formulario y Lista: Categoría de Producto -->
+    <record id="view_category_property_form_inherit_custom" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.custom</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="custom_category_code" placeholder="Ej. CAT-01-ALU-PER"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_category_property_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">product.category.tree.inherit.custom</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_list_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']" position="before">
+                <field name="custom_category_code" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extensión Vista Formulario: Producto -->
+    <record id="view_product_template_form_inherit_custom" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.custom</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_auto_classify_innova_fields" type="object"
+                        string="Sincronizar Clasificación 540"
+                        class="btn-secondary" icon="fa-tags"/>
+            </xpath>
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="custom_material_code" placeholder="Ej. ALU-6063-T5, INOX-AISI-304, VID-DVH"/>
+                <field name="custom_serie_id"/>
+                <field name="custom_tipologia_id"
+                       domain="[('serie_id', '=', custom_serie_id)]"
+                       context="{'default_serie_id': custom_serie_id}"/>
+                <field name="custom_tipo_apertura_id" invisible="not custom_tipologia_id"/>
+                <field name="custom_nivel_trafico_id" invisible="not custom_tipologia_id"/>
+                <field name="custom_requiere_vidrio" widget="boolean_toggle" invisible="not custom_tipologia_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extensión Vista Lista: Producto -->
+    <record id="view_product_template_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">product.template.tree.inherit.custom</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="custom_serie_id" optional="show"/>
+                <field name="custom_tipologia_id" optional="hide"/>
+                <field name="custom_material_code" optional="show"/>
+                <field name="custom_nivel_trafico_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extensión Vista Búsqueda: Filtros, Agrupación y Favoritos -->
+    <record id="product_template_search_view_inherit_custom" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.custom</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="custom_material_code"/>
+                <field name="custom_serie_id"/>
+                <field name="custom_tipologia_id"/>
+                <field name="custom_tipo_apertura_id"/>
+                <field name="custom_nivel_trafico_id"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Código de Material" name="groupby_material_code" context="{'group_by':'custom_material_code'}"/>
+                <filter string="Serie (Sistema)" name="groupby_serie" context="{'group_by':'custom_serie_id'}"/>
+                <filter string="Tipología" name="groupby_tipologia" context="{'group_by':'custom_tipologia_id'}"/>
+                <filter string="Tipo de Apertura" name="groupby_apertura" context="{'group_by':'custom_tipo_apertura_id'}"/>
+                <filter string="Nivel de Tráfico" name="groupby_trafico" context="{'group_by':'custom_nivel_trafico_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

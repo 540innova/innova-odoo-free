@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="innova_tour_video.LiveTourRunnerHUD">
+        <t t-if="state.active">
+            <div style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:88%; max-width:1040px; z-index:10000; background:rgba(15,23,42,0.96); color:#f8fafc; border:2px solid #38bdf8; border-radius:14px; padding:14px 20px; box-shadow:0 12px 32px rgba(0,0,0,0.60);">
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge text-bg-info fw-bold" t-esc="state.statusText"/>
+                        <t t-if="state.recording">
+                            <span class="badge text-bg-danger">● GRABANDO EN VIVO</span>
+                        </t>
+                        <t t-if="state.uploading">
+                            <span class="badge text-bg-warning text-dark">⏳ GUARDANDO EN ODOO...</span>
+                        </t>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <t t-if="!state.recording and !state.uploading">
+                            <button type="button" class="btn btn-sm btn-warning fw-bold me-1" t-on-click="onStartRecordingManual">
+                                <i class="fa fa-video-camera me-1"/>Grabar Pantalla
+                            </button>
+                        </t>
+                        <button type="button" class="btn btn-sm btn-outline-light" title="Escena Anterior" t-on-click="onPrevScene">
+                            <i class="fa fa-step-backward"/>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-info" t-on-click="onTogglePause">
+                            <t t-if="state.paused"><i class="fa fa-play me-1"/>Reanudar</t>
+                            <t t-else=""><i class="fa fa-pause me-1"/>Pausar</t>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-light" title="Siguiente Escena" t-on-click="onNextScene">
+                            <i class="fa fa-step-forward"/>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger ms-2" t-on-click="stopTour">
+                            <i class="fa fa-stop me-1"/>Finalizar y Guardar
+                        </button>
+                    </div>
+                </div>
+                <t t-if="state.subtitleText">
+                    <div class="fs-5 fw-semibold text-center text-white px-2 py-1 rounded" style="background:rgba(2,6,23,0.65); line-height:1.4;" t-esc="state.subtitleText"/>
+                </t>
+            </div>
+        </t>
+    </t>
+</templates>

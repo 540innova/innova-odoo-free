@@ -1,0 +1,140 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* innova_reporte_cotizacion
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: info@540innova.com\n"
+"POT-Creation-Date: 2026-11-09 00:00+0000\n"
+"PO-Revision-Date: 2026-11-09 00:00+0000\n"
+"Last-Translator: 540 Innova - M.Sc. Ing. Hector Di Stasi <info@540innova.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: innova_reporte_cotizacion
+msgid "Configuracion de Cotizacion Profesional"
+msgstr "Configuracion de Cotizacion Profesional"
+
+#. module: innova_reporte_cotizacion
+msgid "Configuracion Cotizacion Profesional"
+msgstr "Configuracion Cotizacion Profesional"
+
+#. module: innova_reporte_cotizacion
+msgid "Cotizacion Profesional"
+msgstr "Cotizacion Profesional"
+
+#. module: innova_reporte_cotizacion
+msgid "Reporte de Cotizacion Profesional (QR & Hoja)"
+msgstr "Reporte de Cotizacion Profesional (QR & Hoja)"
+
+#. module: innova_reporte_cotizacion
+msgid "Cotizacion Profesional Innova"
+msgstr "Cotizacion Profesional Innova"
+
+#. module: innova_reporte_cotizacion
+msgid "Imprimir Cotizacion Profesional 540"
+msgstr "Imprimir Cotizacion Profesional 540"
+
+#. module: innova_reporte_cotizacion
+msgid "Sincronizar Hoja de Impresion Ahora"
+msgstr "Sincronizar Hoja de Impresion Ahora"
+
+#. module: innova_reporte_cotizacion
+msgid "1. Hoja de Impresion y Diseno"
+msgstr "1. Hoja de Impresion y Diseno"
+
+#. module: innova_reporte_cotizacion
+msgid "2. Contenido Tecnico y Agrupacion"
+msgstr "2. Contenido Tecnico y Agrupacion"
+
+#. module: innova_reporte_cotizacion
+msgid "3. Columnas Comerciales y Totales"
+msgstr "3. Columnas Comerciales y Totales"
+
+#. module: innova_reporte_cotizacion
+msgid "4. Trazabilidad QR, Firmas y Pie Legal"
+msgstr "4. Trazabilidad QR, Firmas y Pie Legal"
+
+#. module: innova_reporte_cotizacion
+msgid "Formato de Papel"
+msgstr "Formato de Papel"
+
+#. module: innova_reporte_cotizacion
+msgid "Orientacion de Hoja"
+msgstr "Orientacion de Hoja"
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Superior (mm)"
+msgstr "Margen Superior (mm)"
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Inferior (mm)"
+msgstr "Margen Inferior (mm)"
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Izquierdo (mm)"
+msgstr "Margen Izquierdo (mm)"
+
+#. module: innova_reporte_cotizacion
+msgid "Margen Derecho (mm)"
+msgstr "Margen Derecho (mm)"
+
+#. module: innova_reporte_cotizacion
+msgid "Resolucion de Impresion (DPI)"
+msgstr "Resolucion de Impresion (DPI)"
+
+#. module: innova_reporte_cotizacion
+msgid "Color Corporativo Principal (HEX)"
+msgstr "Color Corporativo Principal (HEX)"
+
+#. module: innova_reporte_cotizacion
+msgid "Tamano Fuente Base (px)"
+msgstr "Tamano Fuente Base (px)"
+
+#. module: innova_reporte_cotizacion
+msgid "Modo de Contenido QR"
+msgstr "Modo de Contenido QR"
+
+#. module: innova_reporte_cotizacion
+msgid "Tamano del Codigo QR (px)"
+msgstr "Tamano del Codigo QR (px)"
+
+#. module: innova_reporte_cotizacion
+msgid "Posicion del Bloque QR"
+msgstr "Posicion del Bloque QR"
+
+#. module: innova_reporte_cotizacion
+msgid "Leyenda del Codigo QR"
+msgstr "Leyenda del Codigo QR"
+
+#. module: innova_reporte_cotizacion
+msgid "Hash de Trazabilidad QR (SHA-256)"
+msgstr "Hash de Trazabilidad QR (SHA-256)"
+
+#. module: innova_reporte_cotizacion
+msgid "Datos de Cotizacion y QR"
+msgstr "Datos de Cotizacion y QR"
+
+#. module: innova_reporte_cotizacion
+msgid "Incrementar Version (Rev +1)"
+msgstr "Incrementar Version (Rev +1)"
+
+#. module: innova_reporte_cotizacion
+msgid "COTIZACION"
+msgstr "COTIZACION"
+
+#. module: innova_reporte_cotizacion
+msgid "COTIZACION ANULADA"
+msgstr "COTIZACION ANULADA"
+
+#. module: innova_reporte_cotizacion
+msgid "PEDIDO DE VENTA"
+msgstr "PEDIDO DE VENTA"
+
+#. module: innova_reporte_cotizacion
+msgid "Hoja de Impresion Actualizada"
+msgstr "Hoja de Impresion Actualizada"

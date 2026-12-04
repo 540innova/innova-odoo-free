@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_cnc_export_jobs"
+              name="Exportaciones CNC (Tronzadoras)"
+              parent="innova_pro_enterprise.menu_innova_engineering_cat"
+              action="action_innova_cnc_export_job"
+              sequence="25"/>
+    <menuitem id="menu_innova_cnc_machine_profiles"
+              name="Máquinas CNC / Post-Procesadores"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_cnc_machine_profile"
+              sequence="75"/>
+</odoo>

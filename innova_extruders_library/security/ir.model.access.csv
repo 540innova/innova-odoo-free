@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_extruder_brand_user,innova.extruder.brand.user,model_innova_extruder_brand,base.group_user,1,1,1,0
+access_innova_extruder_brand_sales,innova.extruder.brand.sales,model_innova_extruder_brand,sales_team.group_sale_salesman,1,1,1,0
+access_innova_extruder_spec_user,innova.extruder.profile.spec.user,model_innova_extruder_profile_spec,base.group_user,1,1,1,0
+access_innova_extruder_spec_sales,innova.extruder.profile.spec.sales,model_innova_extruder_profile_spec,sales_team.group_sale_salesman,1,1,1,0
+access_innova_extruder_wiz_user,innova.extruder.install.wizard.user,model_innova_extruder_install_wizard,base.group_user,1,1,1,1
+access_innova_extruder_wiz_sales,innova.extruder.install.wizard.sales,model_innova_extruder_install_wizard,sales_team.group_sale_salesman,1,1,1,1

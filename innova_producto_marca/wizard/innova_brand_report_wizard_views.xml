@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_innova_brand_report_wizard_form" model="ir.ui.view">
+<field name="name">innova.brand.report.wizard.form</field>
+<field name="model">innova.brand.report.wizard</field>
+<field name="arch" type="xml">
+<form string="Reporte de ventas por marca">
+<group>
+<group string="Periodo">
+<field name="date_from"/>
+<field name="date_to"/>
+</group>
+<group string="Marcas">
+<field name="brand_ids" widget="many2many_tags"
+options="{'no_create': True}"/>
+</group>
+</group>
+<footer>
+<button name="action_print" string="Imprimir reporte"
+type="object" class="btn-primary"/>
+<button string="Cerrar" class="btn-secondary" special="cancel"/>
+</footer>
+</form>
+</field>
+</record>
+<record id="action_innova_brand_report_wizard" model="ir.actions.act_window">
+<field name="name">Ventas por marca</field>
+<field name="res_model">innova.brand.report.wizard</field>
+<field name="view_mode">form</field>
+<field name="target">new</field>
+</record>
+</odoo>

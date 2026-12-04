@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_innova_ecosystem_manual" model="ir.actions.report">
+        <field name="name">Manual Completo Ecosistema 540 Innova Pro (PDF)</field>
+        <field name="model">innova.manual.chapter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_interactive_user_manual.report_innova_manual_document</field>
+        <field name="report_file">innova_interactive_user_manual.report_innova_manual_document</field>
+        <field name="print_report_name">'Manual_Usuario_540_Innova_Pro'</field>
+    </record>
+
+    <template id="report_innova_manual_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; color: #0f172a;">
+                    <div class="p-3 mb-4 rounded" style="background-color: #0f172a; color: #ffffff;">
+                        <h2 class="mb-1 fw-bold">MANUAL OPERATIVO DEL ECOSISTEMA 540 INNOVA PRO</h2>
+                        <div>Flujo Integral End-to-End: Comercial → Ingeniería CAD 2D/3D → Planta CNC → Montaje en Obra</div>
+                    </div>
+
+                    <t t-set="all_chapters" t-value="env['innova.manual.chapter'].search([], order='sequence asc, id asc')"/>
+                    <t t-foreach="all_chapters" t-as="ch">
+                        <div class="mb-4" style="page-break-inside: avoid;">
+                            <h4 class="fw-bold p-2 rounded" style="background-color: #e2e8f0; color: #0f172a;">
+                                <span t-esc="ch.name"/>
+                                <span class="badge text-bg-dark float-end" t-esc="ch.native_modules_badge"/>
+                            </h4>
+                            <div class="mb-2" t-out="ch.summary_html"/>
+                            <t t-foreach="ch.topic_ids" t-as="tp">
+                                <div class="ms-3 mb-3 p-2 border-start border-3 border-primary">
+                                    <div class="fw-bold fs-6 text-primary" t-esc="tp.title"/>
+                                    <div class="small text-muted mb-1"><strong>Menú:</strong> <span t-esc="tp.menu_path"/></div>
+                                    <div t-out="tp.how_to_steps_html"/>
+                                    <t t-if="tp.formula_notes">
+                                        <div class="small p-1 bg-light"><strong>Fórmulas / Reglas:</strong> <span t-esc="tp.formula_notes"/></div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

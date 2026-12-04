@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_innova_cnc_export_job" model="ir.sequence">
+        <field name="name">Lote de Exportación CNC</field>
+        <field name="code">innova.cnc.export.job</field>
+        <field name="prefix">CNC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

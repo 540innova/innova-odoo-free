@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_scheme_form_cascade_matrix" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.cascade.matrix</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="priority" eval="97"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_apply_property_cascade"
+                        string="Aplicar Cascada de Propiedades"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-sitemap"/>
+            </xpath>
+            <xpath expr="//field[@name='has_bottom_threshold']" position="after">
+                <field name="auto_cascade_profiles" widget="boolean_toggle"/>
+                <field name="glazing_spec_mode"/>
+                <field name="master_meeting_stile_id"/>
+            </xpath>
+            <xpath expr="//page[@name='innova_op_complements_page']" position="inside">
+                <div class="mt-2">
+                    <field name="cascade_log_html" nolabel="1" readonly="1" widget="html"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

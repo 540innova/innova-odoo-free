@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_offcut_inventory"
+              name="Inventario de Retazos"
+              parent="innova_site_measurement.menu_innova_site_operations_cat"
+              action="action_innova_offcut"
+              sequence="20"/>
+</odoo>

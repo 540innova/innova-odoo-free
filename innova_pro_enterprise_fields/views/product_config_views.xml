@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vistas de Tipos de Apertura -->
+    <record id="view_product_tipo_apertura_tree" model="ir.ui.view">
+        <field name="name">product.tipo.apertura.tree</field>
+        <field name="model">product.tipo.apertura</field>
+        <field name="arch" type="xml">
+            <tree string="Tipos de Apertura" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vistas de Niveles de Tráfico -->
+    <record id="view_product_nivel_trafico_tree" model="ir.ui.view">
+        <field name="name">product.nivel.trafico.tree</field>
+        <field name="model">product.nivel.trafico</field>
+        <field name="arch" type="xml">
+            <tree string="Niveles de Tráfico" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vistas de Tipología Comercial -->
+    <record id="view_product_tipologia_form" model="ir.ui.view">
+        <field name="name">product.tipologia.form</field>
+        <field name="model">product.tipologia</field>
+        <field name="arch" type="xml">
+            <form string="Tipología Comercial">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nombre de la Tipología"/>
+                        <h1><field name="name" placeholder="Ej: Ventana Corrediza 2 Hojas - Línea 25"/></h1>
+                    </div>
+                    <group>
+                        <group string="Relación y Geometría">
+                            <field name="serie_id"/>
+                            <field name="tipo_apertura_id" options="{'no_create': False}"/>
+                            <field name="cantidad_hojas"/>
+                        </group>
+                        <group string="Especificaciones de Uso y Analítica">
+                            <field name="aplicacion"/>
+                            <field name="nivel_trafico_id" options="{'no_create': False}"/>
+                            <field name="requiere_vidrio" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_product_tipologia_tree" model="ir.ui.view">
+        <field name="name">product.tipologia.tree</field>
+        <field name="model">product.tipologia</field>
+        <field name="arch" type="xml">
+            <tree string="Matriz de Tipologías Comerciales">
+                <field name="serie_id"/>
+                <field name="name"/>
+                <field name="tipo_apertura_id"/>
+                <field name="cantidad_hojas"/>
+                <field name="aplicacion" optional="show"/>
+                <field name="nivel_trafico_id" optional="show"/>
+                <field name="requiere_vidrio" optional="show" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_product_tipologia_search" model="ir.ui.view">
+        <field name="name">product.tipologia.search</field>
+        <field name="model">product.tipologia</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Tipologías">
+                <field name="name"/>
+                <field name="serie_id"/>
+                <field name="tipo_apertura_id"/>
+                <field name="nivel_trafico_id"/>
+                <field name="aplicacion"/>
+                <filter string="Requiere Vidrio" name="filter_glass" domain="[('requiere_vidrio', '=', True)]"/>
+                <filter string="Sin Vidrio (Mosquitero/Marco)" name="filter_no_glass" domain="[('requiere_vidrio', '=', False)]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Serie (Sistema)" name="group_serie" context="{'group_by': 'serie_id'}"/>
+                    <filter string="Tipo de Apertura" name="group_apertura" context="{'group_by': 'tipo_apertura_id'}"/>
+                    <filter string="Nivel de Tráfico" name="group_trafico" context="{'group_by': 'nivel_trafico_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acciones de Ventana -->
+    <record id="action_product_serie" model="ir.actions.act_window">
+        <field name="name">Series (Sistemas)</field>
+        <field name="res_model">product.serie</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_product_tipologia" model="ir.actions.act_window">
+        <field name="name">Tipologías Comerciales</field>
+        <field name="res_model">product.tipologia</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_product_tipologia_search"/>
+    </record>
+
+    <record id="action_tipo_apertura" model="ir.actions.act_window">
+        <field name="name">Tipos de Apertura</field>
+        <field name="res_model">product.tipo.apertura</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_nivel_trafico" model="ir.actions.act_window">
+        <field name="name">Niveles de Tráfico</field>
+        <field name="res_model">product.nivel.trafico</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menús en Inventario -> Configuración -->
+    <menuitem id="menu_product_serie" name="Series (Sistemas)" parent="stock.menu_product_in_config_stock" action="action_product_serie" sequence="100"/>
+    <menuitem id="menu_product_tipologia" name="Tipologías Comerciales" parent="stock.menu_product_in_config_stock" action="action_product_tipologia" sequence="101"/>
+    <menuitem id="menu_innova_parametros" name="Parámetros Avanzados Innova" parent="stock.menu_product_in_config_stock" sequence="102"/>
+    <menuitem id="menu_tipo_apertura" name="Tipos de Apertura" parent="menu_innova_parametros" action="action_tipo_apertura" sequence="10"/>
+    <menuitem id="menu_nivel_trafico" name="Niveles de Tráfico" parent="menu_innova_parametros" action="action_nivel_trafico" sequence="20"/>
+
+    <!-- Menús Integrados en 540 Innova Pro -> Configuración -->
+
+
+    <record id="view_innova_classification_rule_tree" model="ir.ui.view">
+        <field name="name">innova.inventory.classification.rule.tree</field>
+        <field name="model">innova.inventory.classification.rule</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="sku_prefix"/>
+                <field name="keyword_match"/>
+                <field name="category_id"/>
+                <field name="custom_serie_id"/>
+                <field name="custom_tipologia_id"/>
+                <field name="custom_material_code"/>
+                <field name="custom_category_code" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_innova_classification_rule" model="ir.actions.act_window">
+        <field name="name">Reglas de Autoclasificación</field>
+        <field name="res_model">innova.inventory.classification.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_innova_classification_rules"
+              name="Reglas de Autoclasificación"
+              parent="menu_innova_parametros"
+              action="action_innova_classification_rule"
+              sequence="30"/>
+</odoo>
