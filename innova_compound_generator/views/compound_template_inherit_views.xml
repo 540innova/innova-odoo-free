@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Enrich Cell Type Tree & Form with Market Region & Typical Series -->
+    <record id="view_innova_scheme_cell_type_tree_multimarket" model="ir.ui.view">
+        <field name="name">innova.scheme.cell.type.tree.multimarket</field>
+        <field name="model">innova.scheme.cell.type</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_innova_scheme_cell_type_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="market_region" optional="show"/>
+                <field name="typical_series" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_innova_scheme_cell_type_form_multimarket" model="ir.ui.view">
+        <field name="name">innova.scheme.cell.type.form.multimarket</field>
+        <field name="model">innova.scheme.cell.type</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_innova_scheme_cell_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="market_region"/>
+                <field name="typical_series"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enrich Compound Template Tree with Quick Action Buttons & Market Fields -->
+    <record id="view_innova_compound_template_tree_multimarket" model="ir.ui.view">
+        <field name="name">innova.compound.template.tree.multimarket</field>
+        <field name="model">innova.compound.template</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_innova_compound_template_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sequence']" position="before">
+                <header>
+                    <button name="action_open_template_generator"
+                            type="object"
+                            string="Nuevo con Asistente Inteligente"
+                            class="btn-primary"/>
+                    <button name="action_open_catalog_seeder"
+                            type="object"
+                            string="Cargar Catálogo Multi-Mercado (60)"
+                            class="btn-secondary"/>
+                </header>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="market_region" optional="show"/>
+                <field name="architectural_family" optional="show"/>
+                <field name="is_auto_generated" widget="boolean_toggle" readonly="1" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enrich Compound Template Form -->
+    <record id="view_innova_compound_template_form_multimarket" model="ir.ui.view">
+        <field name="name">innova.compound.template.form.multimarket</field>
+        <field name="model">innova.compound.template</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_innova_compound_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_scheme_design"
+                        type="object"
+                        string="Crear Diseño de Ingeniería (product.scheme.design)"
+                        class="btn-success"
+                        icon="fa-cogs"/>
+                <button name="action_open_template_generator"
+                        type="object"
+                        string="Nuevo con Asistente Inteligente"
+                        class="btn-secondary"
+                        icon="fa-magic"/>
+            </xpath>
+            <xpath expr="//sheet/div[@class='oe_title']" position="before">
+                <field name="linked_scheme_count" invisible="1"/>
+                <field name="has_engineering_warnings" invisible="1"/>
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_linked_schemes"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-pencil-square-o"
+                            invisible="linked_scheme_count == 0">
+                        <field name="linked_scheme_count" widget="statinfo" string="Diseños Creados"/>
+                    </button>
+                </div>
+                <div class="alert alert-warning mb-3" role="alert" invisible="not has_engineering_warnings">
+                    <strong><i class="fa fa-exclamation-triangle me-1"/> Recomendaciones Técnicas de Ingeniería:</strong>
+                    <div class="mt-1"><field name="engineering_warnings" readonly="1" nolabel="1"/></div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="market_region"/>
+                <field name="architectural_family"/>
+                <field name="is_auto_generated" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

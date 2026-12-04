@@ -1,0 +1,21 @@
+.o_innova_3d_viewer_container {
+    width: 100%;
+    overflow: hidden;
+    .o_innova_3d_slider {
+        width: 95px;
+    }
+    .o_innova_3d_viewport {
+        width: 100%;
+        height: 490px;
+        background: #f1f5f9;
+    }
+    .o_innova_3d_canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        &:active {
+            cursor: grabbing;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_compound_generator_wiz"
+              name="Generador Automático de Plantillas"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_compound_template_generator"
+              sequence="90"/>
+    <menuitem id="menu_innova_compound_catalog_seed_wiz"
+              name="Catálogo Multi-Mercado (60 Plantillas)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_compound_catalog_seed_wizard"
+              sequence="93"/>
+</odoo>

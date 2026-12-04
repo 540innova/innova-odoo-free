@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_license_state_form" model="ir.ui.view">
+        <field name="name">innova.license.state.form</field>
+        <field name="model">innova.license.state</field>
+        <field name="arch" type="xml">
+            <form string="Licencia 540 Innova" create="0" delete="0">
+                <header>
+                    <button name="action_activate_license" string="Activar / Validar Licencia" type="object" class="btn-primary"/>
+                    <button name="action_sync_heartbeat" string="Sincronizar Online" type="object" class="btn-secondary" invisible="not sync_server_url or not license_id"/>
+                    <field name="status" widget="statusbar" statusbar_visible="unlicensed,valid,warning,grace,expired"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-success mb-3" role="status" invisible="status != 'valid'">
+                        <strong>Licencia Vigente: </strong><field name="status_message" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-warning mb-3" role="status" invisible="status not in ('warning', 'grace')">
+                        <strong>Atención: </strong><field name="status_message" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-danger mb-3" role="status" invisible="status not in ('expired', 'tampered')">
+                        <strong>Acción Requerida: </strong><field name="status_message" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-info mb-3" role="status" invisible="status != 'unlicensed'">
+                        <strong>Sin Licencia Activa: </strong>Envía el <code>database.uuid</code> (o la Solicitud JSON) al proveedor y carga tu llave en el Paso 2.
+                    </div>
+
+                    <group string="Paso 1: Datos de Servidor, Base de Datos y Empresa Principal">
+                        <group>
+                            <field name="db_uuid" widget="CopyClipboardChar"/>
+                            <field name="db_name" widget="CopyClipboardChar"/>
+                            <field name="server_host"/>
+                            <field name="odoo_version"/>
+                            <field name="base_url"/>
+                        </group>
+                        <group>
+                            <field name="main_company_name"/>
+                            <field name="main_company_vat"/>
+                            <field name="main_company_email"/>
+                            <field name="main_company_phone"/>
+                        </group>
+                    </group>
+
+                    <group string="Paso 2: Cargar Clave Pública Ed25519 y Llave (INNOVA-LIC-V1...)">
+                        <group>
+                            <field name="public_key_pem" placeholder="Pegue la Clave Pública Ed25519 (-----BEGIN PUBLIC KEY-----...)"/>
+                        </group>
+                        <group>
+                            <field name="lic_file" filename="lic_filename"/>
+                            <field name="lic_filename" invisible="1"/>
+                            <field name="signed_key" placeholder="O pegue el token INNOVA-LIC-V1... y pulse Activar / Validar Licencia"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Resumen y Vigencia">
+                            <group>
+                                <group string="Contrato">
+                                    <field name="license_id"/>
+                                    <field name="customer_name"/>
+                                    <field name="license_type"/>
+                                    <field name="key_version"/>
+                                </group>
+                                <group string="Vigencia y Cupos Globales">
+                                    <field name="expiry_date"/>
+                                    <field name="grace_until"/>
+                                    <field name="days_remaining"/>
+                                    <field name="active_users"/>
+                                    <field name="max_users"/>
+                                    <field name="active_companies"/>
+                                    <field name="max_companies"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Empresas y Usuarios">
+                            <field name="companies_users_html" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Módulos Instalados">
+                            <field name="installed_modules_html" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Solicitud de Licencia (JSON)">
+                            <p class="text-muted small">Copia este JSON y envíalo al proveedor para emitir una licencia exacta multi-servidor, multi-empresa y por perfiles de usuario.</p>
+                            <field name="instance_snapshot_json" widget="CopyClipboardText" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Sincronización Online (Opcional)">
+                            <group>
+                                <field name="online_sync_enabled"/>
+                                <field name="sync_server_url" placeholder="https://licencias.540innova.com"/>
+                                <field name="last_sync_utc"/>
+                                <field name="last_sync_status"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_license_state_server" model="ir.actions.server">
+        <field name="name">Licencia 540 Innova</field>
+        <field name="model_id" ref="model_innova_license_state"/>
+        <field name="state">code</field>
+        <field name="code">
+rec = env['innova.license.state'].get_singleton()
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Licencia 540 Innova',
+    'res_model': 'innova.license.state',
+    'res_id': rec.id,
+    'view_mode': 'form',
+    'target': 'current',
+}
+        </field>
+    </record>
+</odoo>

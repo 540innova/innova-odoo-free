@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_video_tutorials"
+              name="Videotutoriales Automatizados (Voz ES)"
+              parent="innova_interactive_user_manual.menu_innova_interactive_manual_root"
+              action="action_innova_video_tutorials"
+              sequence="30"/>
+</odoo>

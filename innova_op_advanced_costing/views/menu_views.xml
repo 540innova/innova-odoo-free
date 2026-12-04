@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_coupled_assemblies"
+              name="Conjuntos Acoplados (Grupos MI, PD)"
+              parent="innova_pro_enterprise.menu_innova_engineering_cat"
+              action="action_innova_coupled_assembly"
+              sequence="22"/>
+    <menuitem id="menu_innova_labor_task_rates"
+              name="Mano de Obra por Tareas (Minutos P1–P10)"
+              parent="innova_pro_enterprise.menu_innova_config_cat"
+              action="action_innova_labor_task_rate"
+              sequence="55"/>
+</odoo>

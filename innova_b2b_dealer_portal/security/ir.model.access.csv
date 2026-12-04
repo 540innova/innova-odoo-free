@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_dealer_quote_user,innova.dealer.quote.user,model_innova_dealer_quote,base.group_user,1,1,1,1
+access_innova_dealer_quote_portal,innova.dealer.quote.portal,model_innova_dealer_quote,base.group_portal,1,1,1,0
+access_innova_dealer_quote_line_user,innova.dealer.quote.line.user,model_innova_dealer_quote_line,base.group_user,1,1,1,1
+access_innova_dealer_quote_line_portal,innova.dealer.quote.line.portal,model_innova_dealer_quote_line,base.group_portal,1,1,1,1

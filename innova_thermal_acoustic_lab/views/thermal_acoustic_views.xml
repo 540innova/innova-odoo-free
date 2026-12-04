@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product Serie Thermal & Acoustic Fields -->
+    <record id="view_product_serie_form_thermal_acoustic" model="ir.ui.view">
+        <field name="name">product.serie.form.thermal.acoustic</field>
+        <field name="model">product.serie</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_serie_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Propiedades Térmicas y Acústicas del Sistema (ISO 10077-2 / ISO 717-1)">
+                    <group>
+                        <field name="uf_frame_w_m2k"/>
+                        <field name="frame_projected_width_mm"/>
+                    </group>
+                    <group>
+                        <field name="frame_rw_db"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- DVH Composition Thermal & Acoustic Fields -->
+    <record id="view_innova_dvh_composition_form_thermal_acoustic" model="ir.ui.view">
+        <field name="name">innova.dvh.composition.form.thermal.acoustic</field>
+        <field name="model">innova.dvh.composition</field>
+        <field name="inherit_id" ref="innova_dvh_thermo_mrp.view_innova_dvh_composition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Desempeño Térmico (EN 673) y Acústico (ISO 717-1) del Termopanel">
+                    <group>
+                        <field name="ug_glass_w_m2k"/>
+                        <field name="solar_factor_g"/>
+                        <field name="visible_transmittance_tv"/>
+                        <field name="spacer_psi_w_mk"/>
+                    </group>
+                    <group>
+                        <field name="glass_rw_db"/>
+                        <field name="rw_c_db"/>
+                        <field name="rw_ctr_db"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Scheme Design Thermal & Acoustic Lab Tab + Certificate Button -->
+    <record id="view_product_scheme_form_thermal_acoustic" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.thermal.acoustic</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="priority" eval="97"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_print_thermal_acoustic_certificate"
+                        string="Certificado Térmico-Acústico (ISO 10077-1)"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-leaf"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Laboratorio Térmico y Acústico (ISO 10077-1 / LEED / EDGE)" name="page_thermal_acoustic">
+                    <field name="thermal_acoustic_badge_html" widget="html" nolabel="1"/>
+                    <group class="mt-2">
+                        <group string="Descomposición Geométrica ISO 10077-1">
+                            <field name="window_total_area_m2"/>
+                            <field name="glass_area_ag_m2"/>
+                            <field name="frame_area_af_m2"/>
+                            <field name="glass_edge_perimeter_lg_m"/>
+                            <field name="override_thermal_acoustic"/>
+                            <field name="effective_uf_w_m2k" readonly="not override_thermal_acoustic"/>
+                            <field name="effective_ug_w_m2k" readonly="not override_thermal_acoustic"/>
+                            <field name="effective_psi_w_mk" readonly="not override_thermal_acoustic"/>
+                        </group>
+                        <group string="Resultados Normativos y Pliego LEED / EDGE">
+                            <field name="uw_window_w_m2k"/>
+                            <field name="uw_nfrc_btu"/>
+                            <field name="shgc_effective"/>
+                            <field name="energy_efficiency_class"/>
+                            <field name="rw_window_db"/>
+                            <field name="target_max_uw"/>
+                            <field name="target_min_rw"/>
+                            <field name="thermal_compliance_status"/>
+                            <field name="acoustic_compliance_status"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

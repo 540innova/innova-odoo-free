@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Brands View -->
+    <record id="view_innova_extruder_brand_tree" model="ir.ui.view">
+        <field name="name">innova.extruder.brand.tree</field>
+        <field name="model">innova.extruder.brand</field>
+        <field name="arch" type="xml">
+            <tree string="Extrusoras / Marcas Disponibles">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="material_category"/>
+                <field name="country_codes"/>
+                <field name="profile_count"/>
+                <field name="installed_count"/>
+                <button name="action_open_install_wizard" string="Instalar Marca" type="object" class="btn-primary"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_extruder_brand_form" model="ir.ui.view">
+        <field name="name">innova.extruder.brand.form</field>
+        <field name="model">innova.extruder.brand</field>
+        <field name="arch" type="xml">
+            <form string="Extrusora / Marca">
+                <header>
+                    <button name="action_open_install_wizard"
+                            string="Instalar Catálogo en Inventario e Ingeniería"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-download"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="material_category"/>
+                            <field name="country_codes"/>
+                        </group>
+                        <group>
+                            <field name="website"/>
+                            <field name="profile_count"/>
+                            <field name="installed_count"/>
+                        </group>
+                    </group>
+                    <field name="spec_ids" readonly="1">
+                        <tree>
+                            <field name="serie_code"/>
+                            <field name="die_code"/>
+                            <field name="name"/>
+                            <field name="profile_role"/>
+                            <field name="linear_weight_kg_m"/>
+                            <field name="moment_of_inertia_ix_cm4"/>
+                            <field name="moment_of_inertia_iy_cm4"/>
+                            <field name="product_tmpl_id"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_extruder_brand" model="ir.actions.act_window">
+        <field name="name">Extrusoras Oficiales (Marcas)</field>
+        <field name="res_model">innova.extruder.brand</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Profile Die Specs View -->
+    <record id="view_innova_extruder_profile_spec_tree" model="ir.ui.view">
+        <field name="name">innova.extruder.profile.spec.tree</field>
+        <field name="model">innova.extruder.profile.spec</field>
+        <field name="arch" type="xml">
+            <tree string="Catálogo de Matrices de Perfiles (Ix, Iy, kg/m)">
+                <field name="brand_id"/>
+                <field name="serie_code"/>
+                <field name="die_code"/>
+                <field name="name"/>
+                <field name="profile_role"/>
+                <field name="material_family" optional="show"/>
+                <field name="linear_weight_kg_m"/>
+                <field name="outer_perimeter_mm" optional="hide"/>
+                <field name="is_structural_profile" widget="boolean_toggle"/>
+                <field name="moment_of_inertia_ix_cm4"/>
+                <field name="moment_of_inertia_iy_cm4"/>
+                <field name="section_modulus_wx_cm3" optional="show"/>
+                <field name="reference_cost_per_m" optional="show"/>
+                <field name="product_tmpl_id" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_extruder_profile_spec_search" model="ir.ui.view">
+        <field name="name">innova.extruder.profile.spec.search</field>
+        <field name="model">innova.extruder.profile.spec</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Matrices de Perfiles">
+                <field name="die_code"/>
+                <field name="name"/>
+                <field name="serie_code"/>
+                <field name="brand_id"/>
+                <filter string="Perfiles Estructurales (Ix, Iy)" name="struct_only" domain="[('is_structural_profile', '=', True)]"/>
+                <filter string="Instalados en Inventario" name="installed_only" domain="[('product_tmpl_id', '!=', False)]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Extrusora / Marca" name="grp_brand" context="{'group_by': 'brand_id'}"/>
+                    <filter string="Serie" name="grp_serie" context="{'group_by': 'serie_code'}"/>
+                    <filter string="Función en Cerramiento" name="grp_role" context="{'group_by': 'profile_role'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_innova_extruder_profile_spec_form" model="ir.ui.view">
+        <field name="name">innova.extruder.profile.spec.form</field>
+        <field name="model">innova.extruder.profile.spec</field>
+        <field name="arch" type="xml">
+            <form string="Matriz Técnica de Perfil Extruido">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="die_code"/> — <field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identificación y Extrusora">
+                            <field name="brand_id"/>
+                            <field name="serie_code"/>
+                            <field name="serie_name"/>
+                            <field name="market_region"/>
+                            <field name="material_family"/>
+                            <field name="profile_role"/>
+                            <field name="product_tmpl_id"/>
+                        </group>
+                        <group string="Propiedades Físicas e Inercias (Ix, Iy)">
+                            <field name="linear_weight_kg_m"/>
+                            <field name="outer_perimeter_mm"/>
+                            <field name="bar_length_mm"/>
+                            <field name="is_structural_profile" widget="boolean_toggle"/>
+                            <field name="moment_of_inertia_ix_cm4"/>
+                            <field name="moment_of_inertia_iy_cm4"/>
+                            <field name="section_modulus_wx_cm3"/>
+                            <field name="reference_cost_per_m"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_extruder_profile_spec" model="ir.actions.act_window">
+        <field name="name">Catálogo de Matrices de Perfiles (Ix, Iy, kg/m)</field>
+        <field name="res_model">innova.extruder.profile.spec</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_innova_extruder_profile_spec_search"/>
+    </record>
+</odoo>

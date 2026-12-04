@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_dev_log_search" model="ir.ui.view">
+        <field name="name">innova.dev.log.search</field>
+        <field name="model">innova.dev.log</field>
+        <field name="arch" type="xml">
+            <search string="Buscar en Bitácora de Desarrollo">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="module_name"/>
+                <field name="prompt_text"/>
+                <field name="solution_summary"/>
+                <field name="changed_files_text"/>
+                <filter string="Con Capturas de Pantalla" name="filter_with_screenshots" domain="[('has_screenshots', '=', True)]"/>
+                <filter string="Registro Manual / Prompts" name="filter_manual" domain="[('source_mode', '=', 'manual')]"/>
+                <filter string="Escaneo Automático" name="filter_auto_scan" domain="[('source_mode', '=', 'auto_scan')]"/>
+                <separator/>
+                <filter string="Fecha Registro" name="filter_log_date" date="log_date"/>
+                <filter string="En Desarrollo" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Desplegados" name="filter_deployed" domain="[('state', '=', 'deployed')]"/>
+                <group expand="1" string="Agrupar Por">
+                    <filter string="Fecha (Día)" name="group_date" context="{'group_by': 'log_date:day'}"/>
+                    <filter string="Mes" name="group_month" context="{'group_by': 'log_date:month'}"/>
+                    <filter string="Módulo Afectado" name="group_module" context="{'group_by': 'module_name'}"/>
+                    <filter string="Tipo de Cambio" name="group_type" context="{'group_by': 'change_type'}"/>
+                    <filter string="Origen (Manual vs Escáner)" name="group_source" context="{'group_by': 'source_mode'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_innova_dev_log_tree" model="ir.ui.view">
+        <field name="name">innova.dev.log.tree</field>
+        <field name="model">innova.dev.log</field>
+        <field name="arch" type="xml">
+            <tree string="Bitácora de Desarrollo y Prompts 540 Innova" default_order="log_date desc">
+                <header>
+                    <button name="action_scan_system_changes" string="Escanear Cambios del Sistema Ahora" type="object" class="btn-primary"/>
+                </header>
+                <field name="name"/>
+                <field name="log_date"/>
+                <field name="module_name"/>
+                <field name="title"/>
+                <field name="change_type"/>
+                <field name="source_mode"/>
+                <field name="screenshot_count" string="Capturas"/>
+                <field name="state" widget="badge" decoration-success="state == 'deployed'" decoration-info="state == 'verified'" decoration-warning="state == 'draft'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_dev_log_kanban" model="ir.ui.view">
+        <field name="name">innova.dev.log.kanban</field>
+        <field name="model">innova.dev.log</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="module_name" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="log_date"/>
+                <field name="module_name"/>
+                <field name="change_type"/>
+                <field name="screenshot_count"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click p-2">
+                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                <strong><field name="name"/></strong>
+                                <span><field name="log_date"/></span>
+                            </div>
+                            <div class="fw-bold mb-1"><field name="title"/></div>
+                            <div class="d-flex justify-content-between align-items-center small">
+                                <span class="badge text-bg-light border"><field name="change_type"/></span>
+                                <span t-if="record.screenshot_count.raw_value > 0" class="badge text-bg-info">
+                                    <i class="fa fa-camera me-1"/><field name="screenshot_count"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_innova_dev_log_pivot" model="ir.ui.view">
+        <field name="name">innova.dev.log.pivot</field>
+        <field name="model">innova.dev.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Estadística de Evolución del Sistema">
+                <field name="module_name" type="row"/>
+                <field name="change_type" type="col"/>
+                <field name="log_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_innova_dev_log_form" model="ir.ui.view">
+        <field name="name">innova.dev.log.form</field>
+        <field name="model">innova.dev.log</field>
+        <field name="arch" type="xml">
+            <form string="Registro de Desarrollo, Prompt y Evidencia">
+                <header>
+                    <button name="action_scan_system_changes" string="Escanear Cambios del Sistema" type="object" class="btn-secondary" icon="fa-search"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verified,deployed" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="text-muted small"><field name="name" readonly="1"/></span>
+                        <h1><field name="title" placeholder="Ej. Integración Copiloto IA Multicelda en Workbench 3 Paneles"/></h1>
+                    </div>
+                    <group col="2">
+                        <group string="Clasificación y Trazabilidad">
+                            <field name="log_date"/>
+                            <field name="module_name"/>
+                            <field name="module_version"/>
+                            <field name="change_type"/>
+                            <field name="source_mode"/>
+                            <field name="author_id"/>
+                        </group>
+                        <group string="Prompt / Requerimiento Origen">
+                            <field name="prompt_text" nolabel="1" placeholder="Pega aquí el prompt o instrucción exacta solicitada..."/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Capturas de Pantalla y Evidencias Visuales" name="screenshots_page">
+                            <field name="screenshot_ids" mode="kanban,tree,form">
+                                <kanban>
+                                    <field name="id"/>
+                                    <field name="name"/>
+                                    <field name="caption"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_global_click p-2 text-center">
+                                                <div class="mb-2">
+                                                    <img t-att-src="kanban_image('innova.dev.screenshot', 'image', record.id.raw_value)"
+                                                         alt="Captura" style="max-height:160px; max-width:100%; border-radius:4px;"/>
+                                                </div>
+                                                <div class="fw-bold"><field name="name"/></div>
+                                                <div class="small text-muted"><field name="caption"/></div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                                <form string="Captura de Pantalla">
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="sequence"/>
+                                        <field name="caption"/>
+                                    </group>
+                                    <field name="image" widget="image"/>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Solución Técnica y Archivos Modificados" name="solution_page">
+                            <group>
+                                <field name="solution_summary" placeholder="Describe la arquitectura, fórmulas o ajustes realizados..."/>
+                                <field name="changed_files_text" placeholder="Lista de archivos .py, .xml, .js modificados..."/>
+                            </group>
+                            <separator string="Documentación Técnica Extendida"/>
+                            <field name="technical_notes" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_dev_log" model="ir.actions.act_window">
+        <field name="name">Documentación de Desarrollo y Prompts</field>
+        <field name="res_model">innova.dev.log</field>
+        <field name="view_mode">tree,kanban,form,pivot</field>
+        <field name="search_view_id" ref="view_innova_dev_log_search"/>
+        <field name="context">{'search_default_group_date': 1}</field>
+    </record>
+
+    <record id="action_innova_dev_log_scan_server" model="ir.actions.server">
+        <field name="name">Escanear Cambios del Sistema Ahora</field>
+        <field name="model_id" ref="model_innova_dev_log"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_scan_system_changes()</field>
+    </record>
+
+    <!-- Menú anclado en Ajustes -> Ajustes generales (base.menu_config) -->
+    <menuitem id="menu_innova_dev_tracker_root"
+              name="Desarrollo y Prompts 540"
+              parent="base.menu_config"
+              sequence="95"/>
+    <menuitem id="menu_innova_dev_log_list"
+              name="Bitácora de Desarrollo y Capturas"
+              parent="menu_innova_dev_tracker_root"
+              action="action_innova_dev_log"
+              sequence="10"/>
+    <menuitem id="menu_innova_dev_log_scan"
+              name="Escanear Cambios del Sistema Ahora"
+              parent="menu_innova_dev_tracker_root"
+              action="action_innova_dev_log_scan_server"
+              sequence="20"/>
+</odoo>

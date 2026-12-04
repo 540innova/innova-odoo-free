@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_express_preset_tree" model="ir.ui.view">
+        <field name="name">innova.express.preset.tree</field>
+        <field name="model">innova.express.preset</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="default_opening_type"/>
+                <field name="default_width_mm"/>
+                <field name="default_height_mm"/>
+                <field name="default_leaf_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_innova_express_preset" model="ir.actions.act_window">
+        <field name="name">Presets Express de Obra</field>
+        <field name="res_model">innova.express.preset</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_innova_express_preset"
+              name="Presets Express UX"
+              parent="base.menu_custom"
+              action="action_innova_express_preset"
+              sequence="95"/>
+</odoo>

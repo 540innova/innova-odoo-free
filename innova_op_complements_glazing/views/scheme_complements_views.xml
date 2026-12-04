@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_scheme_form_op_complements" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.op.complements</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_apply_op_complements"
+                        string="Aplicar Complementos y Junquillos OP 2.1"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-puzzle-piece"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Complementos y Tipologías OP 2.1" name="innova_op_complements_page">
+                    <field name="auto_glazing_beads" invisible="1"/>
+                    <field name="trim_mode" invisible="1"/>
+                    <field name="subframe_mode" invisible="1"/>
+                    <field name="quadrilateral_shape" invisible="1"/>
+                    <field name="divided_light_mode" invisible="1"/>
+                    <field name="has_roller_shutter" invisible="1"/>
+                    <group>
+                        <group string="1. Contravidrios y Burletes Automáticos (U / Cuña)">
+                            <field name="auto_glazing_beads" widget="boolean_toggle"/>
+                            <field name="bead_edge_style" invisible="not auto_glazing_beads"/>
+                            <field name="effective_glass_thickness_mm" invisible="not auto_glazing_beads"/>
+                            <field name="required_wedge_mm" readonly="1" invisible="not auto_glazing_beads"/>
+                            <field name="applied_glazing_rule_id" readonly="1" invisible="not auto_glazing_beads"/>
+                        </group>
+                        <group string="2. Tapajuntas, Premarco, Anclajes y Mosquitero">
+                            <field name="trim_mode"/>
+                            <field name="trim_profile_id" invisible="trim_mode == 'none'"/>
+                            <field name="subframe_mode"/>
+                            <field name="subframe_profile_id" invisible="subframe_mode == 'none'"/>
+                            <field name="use_direct_anchors" widget="boolean_toggle" invisible="subframe_mode != 'none'"/>
+                            <field name="anchor_product_id" invisible="subframe_mode == 'none' and not use_direct_anchors"/>
+                            <field name="mosquito_mode"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="3. Paño Fijo Trapezoidal (Cuadrilátero)">
+                            <field name="quadrilateral_shape"/>
+                            <field name="trapezoid_left_height_mm" invisible="quadrilateral_shape != 'trapezoid'"/>
+                            <field name="trapezoid_right_height_mm" invisible="quadrilateral_shape != 'trapezoid'"/>
+                            <field name="trapezoid_lintel_length_mm" readonly="1" invisible="quadrilateral_shape != 'trapezoid'"/>
+                            <field name="trapezoid_cut_angles_txt" readonly="1" invisible="quadrilateral_shape != 'trapezoid'"/>
+                            <field name="trapezoid_glass_area_m2" readonly="1" invisible="quadrilateral_shape != 'trapezoid'"/>
+                        </group>
+                        <group string="4. Vidrio Repartido y Cortina de Enrollar">
+                            <field name="divided_light_mode"/>
+                            <field name="divided_cols" invisible="divided_light_mode == 'none'"/>
+                            <field name="divided_rows" invisible="divided_light_mode != 'equal'"/>
+                            <field name="divided_light_profile_id" invisible="divided_light_mode == 'none'"/>
+                            <field name="has_roller_shutter" widget="boolean_toggle"/>
+                            <field name="roller_slat_height_mm" invisible="not has_roller_shutter"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

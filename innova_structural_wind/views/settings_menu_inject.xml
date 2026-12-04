@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_structural_settings_root"
+              name="540 Innova Estructural"
+              parent="base.menu_administration"
+              sequence="32"/>
+</odoo>

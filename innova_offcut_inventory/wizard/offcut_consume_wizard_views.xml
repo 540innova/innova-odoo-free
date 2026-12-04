@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_offcut_consume_wizard_form" model="ir.ui.view">
+        <field name="name">innova.offcut.consume.wizard.form</field>
+        <field name="model">innova.offcut.consume.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Consumir / Cortar Retazo">
+                <field name="offcut_type" invisible="1"/>
+                <group>
+                    <group string="Retazo Seleccionado">
+                        <field name="offcut_id" readonly="1"/>
+                        <field name="available_length_mm" invisible="offcut_type != 'linear_1d'"/>
+                        <field name="available_width_mm" invisible="offcut_type != 'sheet_2d'"/>
+                        <field name="available_height_mm" invisible="offcut_type != 'sheet_2d'"/>
+                    </group>
+                    <group string="Medidas a Cortar y Destino">
+                        <field name="cut_length_mm" invisible="offcut_type != 'linear_1d'"/>
+                        <field name="cut_width_mm" invisible="offcut_type != 'sheet_2d'"/>
+                        <field name="cut_height_mm" invisible="offcut_type != 'sheet_2d'"/>
+                        <field name="kerf_mm"/>
+                        <field name="sale_order_id"/>
+                        <field name="mo_id"/>
+                    </group>
+                </group>
+                <group string="Gestión Automática de Sobrante (Split)">
+                    <field name="auto_create_remnant"/>
+                    <field name="remnant_preview" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_consume" string="Confirmar Consumo" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

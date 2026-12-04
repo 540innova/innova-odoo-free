@@ -1,0 +1,19 @@
+.o_innova_manual_app {
+    height: calc(100vh - 46px);
+    .o_innova_manual_body {
+        min-height: 0;
+    }
+    .o_manual_sidebar,
+    .o_manual_content,
+    .o_manual_helper {
+        height: 100%;
+    }
+    @media (max-width: 991.98px) {
+        height: auto;
+        .o_manual_sidebar,
+        .o_manual_content,
+        .o_manual_helper {
+            height: auto;
+        }
+    }
+}

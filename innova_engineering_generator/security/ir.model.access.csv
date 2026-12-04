@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_eng_design_gen_user,innova.engineering.design.generator.user,model_innova_engineering_design_generator,base.group_user,1,1,1,1
+access_innova_eng_design_gen_sales,innova.engineering.design.generator.sales,model_innova_engineering_design_generator,sales_team.group_sale_salesman,1,1,1,1
+access_innova_eng_design_gen_line_user,innova.engineering.design.generator.line.user,model_innova_engineering_design_generator_line,base.group_user,1,1,1,1
+access_innova_eng_design_gen_line_sales,innova.engineering.design.generator.line.sales,model_innova_engineering_design_generator_line,sales_team.group_sale_salesman,1,1,1,1
+access_innova_eng_seed_wiz_user,innova.engineering.catalog.seed.wizard.user,model_innova_engineering_catalog_seed_wizard,base.group_user,1,1,1,1
+access_innova_eng_seed_wiz_sales,innova.engineering.catalog.seed.wizard.sales,model_innova_engineering_catalog_seed_wizard,sales_team.group_sale_salesman,1,1,1,1

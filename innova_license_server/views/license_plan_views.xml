@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_license_plan_tree" model="ir.ui.view">
+        <field name="name">innova.license.plan.tree</field>
+        <field name="model">innova.license.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Planes de Licenciamiento">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="default_max_users"/>
+                <field name="default_max_companies"/>
+                <field name="default_grace_days"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_license_plan_form" model="ir.ui.view">
+        <field name="name">innova.license.plan.form</field>
+        <field name="model">innova.license.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan de Licenciamiento">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="default_max_users"/>
+                            <field name="default_max_companies"/>
+                            <field name="default_grace_days"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Módulos Incluidos">
+                            <field name="module_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_license_plan" model="ir.actions.act_window">
+        <field name="name">Planes / Paquetes</field>
+        <field name="res_model">innova.license.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

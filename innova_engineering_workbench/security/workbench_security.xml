@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_innova_advanced_engineering" model="res.groups">
+        <field name="name">540 Innova Pro: Ingeniería Avanzada (Ficha Multipestaña Completa)</field>
+        <field name="category_id" ref="base.module_category_manufacturing_manufacturing"/>
+        <field name="comment">Los usuarios con este grupo abren por defecto el formulario multipestaña completo de ingeniería; los perfiles comerciales y estándar abren directamente el Workbench Unificado de 3 Paneles.</field>
+    </record>
+</odoo>

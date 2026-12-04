@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_license_client_settings"
+              name="Licencia 540 Innova"
+              parent="base.menu_administration"
+              action="action_innova_license_state_server"
+              groups="base.group_system"
+              sequence="99"/>
+</odoo>

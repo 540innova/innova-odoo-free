@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_innova_tier" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.innova.tier</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='companies']" position="after">
+                <block title="Empaquetado Comercial INNOVA (Taller / Fábrica / Industrial)" name="innova_commercial_tier_block">
+                    <setting id="innova_tier_setting"
+                             string="Plan Activo de la Empresa"
+                             help="Escala al cliente entre Taller, Fábrica e Industrial en 1 clic sin migraciones de base de datos.">
+                        <field name="innova_commercial_tier" widget="radio"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

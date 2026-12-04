@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_workshop_label_batches"
+              name="Lotes de Etiquetas (Taller)"
+              parent="innova_site_measurement.menu_innova_site_operations_cat"
+              action="action_innova_label_batch"
+              sequence="60"/>
+    <menuitem id="menu_innova_workshop_labels_all"
+              name="Etiquetas de Corte (Piezas / Vidrios)"
+              parent="innova_site_measurement.menu_innova_site_operations_cat"
+              action="action_innova_workshop_label"
+              sequence="65"/>
+</odoo>

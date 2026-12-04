@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_multicompany_isolation
+#: model:ir.model,name:innova_multicompany_isolation.model_innova_company_isolation_audit
+msgid "Consola de Auditoría y Saneamiento Multi-Empresa"
+msgstr "Multi-Company Isolation Audit & Sanitization Console"

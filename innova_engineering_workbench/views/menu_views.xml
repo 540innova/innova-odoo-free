@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_engineering_workbench"
+              name="Workbench de Ingeniería 540 (3 Paneles)"
+              parent="innova_pro_enterprise.menu_innova_engineering_cat"
+              action="action_innova_engineering_workbench"
+              sequence="8"/>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_mass_price_update_wizard_form" model="ir.ui.view">
+        <field name="name">innova.mass.price.update.wizard.form</field>
+        <field name="model">innova.mass.price.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Actualización Masiva de Precios (Extrusora / Proveedor / Serie)">
+                <sheet>
+                    <group>
+                        <group string="Filtros de Selección">
+                            <field name="extruder_id"/>
+                            <field name="serie_id"/>
+                            <field name="supplier_id"/>
+                            <field name="material_category"/>
+                        </group>
+                        <group string="Regla de Cálculo Masivo">
+                            <field name="update_mode"/>
+                            <field name="percentage_delta"
+                                   invisible="update_mode not in ('percent_cost', 'percent_list_price')"/>
+                            <field name="new_rate_per_kg"
+                                   invisible="update_mode != 'kg_base_rate'"/>
+                            <field name="fx_factor"
+                                   invisible="update_mode != 'fx_multiplier'"/>
+                            <field name="preview_count"/>
+                        </group>
+                    </group>
+                    <separator string="Vista Previa de Impacto (Primeros 12 Registros)"/>
+                    <field name="preview_html" widget="html" nolabel="1"/>
+                </sheet>
+                <footer>
+                    <button name="action_apply_mass_price_update"
+                            string="Aplicar Actualización Masiva"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_mass_price_update_wizard" model="ir.actions.act_window">
+        <field name="name">Actualización Masiva de Precios (Extrusora / Proveedor)</field>
+        <field name="res_model">innova.mass.price.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

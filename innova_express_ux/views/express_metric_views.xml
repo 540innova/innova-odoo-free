@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_express_metric_tree" model="ir.ui.view">
+        <field name="name">innova.express.metric.tree</field>
+        <field name="model">innova.express.metric</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="ux_mode"/>
+                <field name="event_type"/>
+                <field name="duration_seconds"/>
+                <field name="notes"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_innova_express_metric" model="ir.actions.act_window">
+        <field name="name">Métricas de Adopción UX</field>
+        <field name="res_model">innova.express.metric</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_innova_express_metric"
+              name="Métricas de Adopción UX"
+              parent="base.menu_custom"
+              action="action_innova_express_metric"
+              sequence="96"/>
+</odoo>

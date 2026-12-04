@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_label_generate_wizard_form" model="ir.ui.view">
+        <field name="name">innova.label.generate.wizard.form</field>
+        <field name="model">innova.label.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar Etiquetas de Taller (QR)">
+                <group>
+                    <group string="Origen de Piezas">
+                        <field name="sale_order_id"/>
+                        <field name="production_id"/>
+                        <field name="workorder_id"/>
+                        <field name="scheme_design_id"/>
+                    </group>
+                    <group string="Tipos de Etiquetas y Formato">
+                        <field name="include_profiles"/>
+                        <field name="include_glass"/>
+                        <field name="include_units"/>
+                        <field name="paper_format_type" widget="radio"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate_and_print_pdf" string="Generar e Imprimir PDF" type="object" class="btn-primary"/>
+                    <button name="action_generate_and_open_batch" string="Generar y Ver Lote" type="object" class="btn-secondary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

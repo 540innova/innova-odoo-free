@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_installation_incident_tree" model="ir.ui.view">
+        <field name="name">innova.installation.incident.tree</field>
+        <field name="model">innova.installation.incident</field>
+        <field name="arch" type="xml">
+            <tree string="Incidencias en Obra" decoration-danger="severity in ('high', 'critical') and state in ('open', 'in_progress')">
+                <field name="name"/>
+                <field name="installation_id"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <field name="installation_line_id"/>
+                <field name="incident_type"/>
+                <field name="severity" widget="badge"
+                       decoration-danger="severity in ('high', 'critical')"
+                       decoration-warning="severity == 'medium'"
+                       decoration-info="severity == 'low'"/>
+                <field name="assigned_to_id"/>
+                <field name="reported_date"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state == 'open'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state in ('resolved', 'closed')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_innova_installation_incident_search" model="ir.ui.view">
+        <field name="name">innova.installation.incident.search</field>
+        <field name="model">innova.installation.incident</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Incidencias">
+                <field name="name"/>
+                <field name="installation_id"/>
+                <field name="sale_order_id"/>
+                <field name="partner_id"/>
+                <filter string="Abiertas / En Atención" name="open_all" domain="[('state', 'in', ('open', 'in_progress'))]"/>
+                <filter string="Críticas / Altas Bloqueantes" name="blocking" domain="[('state', 'in', ('open', 'in_progress')), ('severity', 'in', ('high', 'critical'))]"/>
+                <filter string="Vidrios Rotos" name="broken_glass" domain="[('incident_type', '=', 'broken_glass')]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Severidad" name="group_sev" context="{'group_by': 'severity'}"/>
+                    <filter string="Tipo" name="group_type" context="{'group_by': 'incident_type'}"/>
+                    <filter string="Obra / Pedido" name="group_so" context="{'group_by': 'sale_order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_innova_installation_incident_form" model="ir.ui.view">
+        <field name="name">innova.installation.incident.form</field>
+        <field name="model">innova.installation.incident</field>
+        <field name="arch" type="xml">
+            <form string="Incidencia en Sitio">
+                <header>
+                    <button name="action_start_progress" string="Iniciar Atención" type="object" class="btn-primary" invisible="state != 'open'"/>
+                    <button name="action_resolve" string="Marcar como Resuelta" type="object" class="btn-success" invisible="state not in ('open', 'in_progress')"/>
+                    <button name="action_close" string="Cerrar Incidencia" type="object" class="btn-primary" groups="innova_installation_orders.group_installation_supervisor" invisible="state != 'resolved'"/>
+                    <button name="action_reopen" string="Reabrir" type="object" class="btn-secondary" invisible="state not in ('resolved', 'closed')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,in_progress,resolved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Ubicación y Abertura">
+                            <field name="installation_id" readonly="state in ('resolved', 'closed')"/>
+                            <field name="sale_order_id"/>
+                            <field name="partner_id"/>
+                            <field name="installation_line_id" domain="[('order_id', '=', installation_id)]"/>
+                            <field name="scheme_design_id"/>
+                        </group>
+                        <group string="Clasificación y Responsable">
+                            <field name="incident_type"/>
+                            <field name="severity"/>
+                            <field name="reported_by_id"/>
+                            <field name="assigned_to_id"/>
+                            <field name="reported_date"/>
+                            <field name="resolved_date"/>
+                        </group>
+                    </group>
+                    <group string="Detalle del Problema y Solución">
+                        <field name="description" placeholder="Describa exactamente qué ocurrió en sitio, medidas del vidrio/perfil afectado..."/>
+                        <field name="resolution_notes" placeholder="Acción correctiva realizada, reposición entregada o ajuste efectuado..."/>
+                    </group>
+                    <group string="Evidencia Fotográfica (Antes / Después)">
+                        <group>
+                            <field name="photo_before" widget="image" filename="photo_before_filename"/>
+                            <field name="photo_before_filename" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="photo_after" widget="image" filename="photo_after_filename"/>
+                            <field name="photo_after_filename" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_installation_incident" model="ir.actions.act_window">
+        <field name="name">Incidencias en Obra</field>
+        <field name="res_model">innova.installation.incident</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_innova_installation_incident_search"/>
+    </record>
+</odoo>

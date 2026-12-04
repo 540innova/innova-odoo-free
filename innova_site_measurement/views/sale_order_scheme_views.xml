@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_site_measurement" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.site.measurement</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_site_measurement"
+                        string="Crear Orden de Medición"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'cancel'"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_site_measurements"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-arrows-alt"
+                        invisible="measurement_count == 0">
+                    <field name="measurement_count" widget="statinfo" string="Mediciones"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="measurement_state" widget="badge"
+                       decoration-success="measurement_state == 'applied'"
+                       decoration-info="measurement_state == 'approved'"
+                       decoration-warning="measurement_state == 'pending'"
+                       invisible="measurement_state == 'none'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_scheme_form_inherit_site_measurement" model="ir.ui.view">
+        <field name="name">product.scheme.design.form.inherit.site.measurement</field>
+        <field name="model">product.scheme.design</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_product_scheme_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title']" position="after">
+                <field name="is_site_measured" invisible="1"/>
+                <div class="alert alert-success py-2 mb-2" role="status" invisible="not is_site_measured">
+                    <i class="fa fa-check-circle me-1"/>
+                    <strong>Medidas Definitivas Verificadas en Obra</strong>
+                    <span class="ms-2">· Línea: <field name="last_measurement_line_id" readonly="1" class="oe_inline"/></span>
+                    <span class="ms-2" invisible="not last_measurement_date">· Fecha: <field name="last_measurement_date" readonly="1" class="oe_inline"/></span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

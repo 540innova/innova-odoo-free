@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_workorder_form_parametric_machining" model="ir.ui.view">
+        <field name="name">mrp.workorder.form.parametric.machining</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="innova_pro_enterprise.view_mrp_workorder_form_innova_instructions"/>
+        <field name="priority" eval="98"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='innova_work_instructions_tab']/field[@name='innova_instruction_html']" position="before">
+                <separator string="Tabla Paramétrica de Coordenadas de Mecanizado y Destajes (mm)"/>
+                <field name="machining_op_ids">
+                    <tree editable="bottom">
+                        <field name="sequence" widget="handle"/>
+                        <field name="piece_name"/>
+                        <field name="profile_code"/>
+                        <field name="piece_length_mm"/>
+                        <field name="rule_id"/>
+                        <field name="machining_type"/>
+                        <field name="x_position_mm"/>
+                        <field name="y_offset_mm"/>
+                        <field name="slot_length_mm"/>
+                        <field name="slot_width_mm"/>
+                        <field name="depth_mm"/>
+                        <field name="tool_diameter_mm"/>
+                        <field name="coordinate_summary" readonly="1" optional="show"/>
+                    </tree>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_labor_task_rate_tree" model="ir.ui.view">
+        <field name="name">innova.labor.task.rate.tree</field>
+        <field name="model">innova.labor.task.rate</field>
+        <field name="arch" type="xml">
+            <tree string="Tarifas y Tiempos Mano de Obra por Tarea (P1–P10)" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="task_category"/>
+                <field name="weight_band"/>
+                <field name="joint_filter"/>
+                <field name="standard_minutes"/>
+                <field name="cost_per_minute"/>
+                <field name="unit_task_cost" readonly="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_innova_labor_task_rate" model="ir.actions.act_window">
+        <field name="name">Mano de Obra por Tareas (Minutos P1–P10)</field>
+        <field name="res_model">innova.labor.task.rate</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

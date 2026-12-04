@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="formula_studio_sash_2h" model="innova.formula">
+            <field name="name">Hoja Corrediza 2H con Traslape: (W + O) / 2</field>
+            <field name="expression">(W + O) / 2</field>
+            <field name="component_type">perfil</field>
+            <field name="category_role">sash</field>
+            <field name="notes">Zócalo y cabezal de hoja corrediza de 2 hojas considerando traslape central O de la serie.</field>
+        </record>
+        <record id="formula_studio_sash_3h" model="innova.formula">
+            <field name="name">Hoja Corrediza 3H con Doble Traslape: (W + 2*O) / 3</field>
+            <field name="expression">(W + 2*O) / 3</field>
+            <field name="component_type">perfil</field>
+            <field name="category_role">sash</field>
+            <field name="notes">Zócalo y cabezal de hoja corrediza de 3 hojas en riel de 2 o 3 guías.</field>
+        </record>
+        <record id="formula_studio_glass_param_2h" model="innova.formula">
+            <field name="name">Vidrio Corrediza 2H Paramétrico (GP / PC)</field>
+            <field name="expression">Av=((W + O) / 2) - 2*GP - 2*PC | Hv=H - 65 - 2*GP - 2*PC</field>
+            <field name="component_type">vidrio</field>
+            <field name="category_role">glass</field>
+            <field name="notes">Descuenta automáticamente la profundidad de galce GP y la holgura perimetral PC de la serie activa.</field>
+        </record>
+        <record id="formula_studio_glass_fixed_param" model="innova.formula">
+            <field name="name">Vidrio Paño Fijo Paramétrico (GP / PC)</field>
+            <field name="expression">Av=W - 2*GP - 2*PC | Hv=H - 2*GP - 2*PC</field>
+            <field name="component_type">vidrio</field>
+            <field name="category_role">glass</field>
+            <field name="notes">Paño fijo descontando galce y holgura perimetral de marco.</field>
+        </record>
+    </data>
+</odoo>

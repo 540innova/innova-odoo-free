@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_innova_mes_root"
+              name="Kiosco MES Planta"
+              parent="mrp.menu_mrp_root"
+              sequence="25"/>
+
+    <menuitem id="menu_innova_mes_kiosk_launch"
+              name="Abrir Terminal Táctil MES"
+              parent="menu_innova_mes_root"
+              action="action_innova_shopfloor_kiosk_client"
+              sequence="10"/>
+
+    <menuitem id="menu_innova_mes_breakages"
+              name="Roturas Urgentes y Re-Cortes"
+              parent="menu_innova_mes_root"
+              action="action_innova_shopfloor_breakages"
+              sequence="20"/>
+
+    <menuitem id="menu_innova_mes_scan_logs"
+              name="Bitácora Escaneos QR y Tiempos"
+              parent="menu_innova_mes_root"
+              action="action_innova_shopfloor_scan_logs"
+              sequence="30"/>
+
+    <menuitem id="menu_innova_mes_stations"
+              name="Configurar Estaciones de Planta"
+              parent="menu_innova_mes_root"
+              action="action_innova_shopfloor_stations"
+              sequence="40"/>
+</odoo>

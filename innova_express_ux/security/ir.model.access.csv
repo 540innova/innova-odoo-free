@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_express_preset_user,innova.express.preset.user,model_innova_express_preset,base.group_user,1,0,0,0
+access_innova_express_preset_admin,innova.express.preset.admin,model_innova_express_preset,base.group_system,1,1,1,1
+access_innova_express_metric_user,innova.express.metric.user,model_innova_express_metric,base.group_user,1,1,1,0
+access_innova_express_metric_admin,innova.express.metric.admin,model_innova_express_metric,base.group_system,1,1,1,1

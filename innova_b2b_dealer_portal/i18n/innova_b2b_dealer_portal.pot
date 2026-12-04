@@ -1,0 +1,13 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Language: es_BO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: innova_b2b_dealer_portal
+#: model:ir.model,name:innova_b2b_dealer_portal.model_innova_dealer_quote
+msgid "Proyecto / Presupuesto B2B de Distribuidor"
+msgstr "Proyecto / Presupuesto B2B de Distribuidor"

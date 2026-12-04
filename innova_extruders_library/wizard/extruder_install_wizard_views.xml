@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_innova_extruder_install_wizard_form" model="ir.ui.view">
+        <field name="name">innova.extruder.install.wizard.form</field>
+        <field name="model">innova.extruder.install.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Librería Oficial de Extrusoras — Exclusivo Bolivia">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Catálogo Oficial de Extrusoras y Series Bolivia</h1>
+                    </div>
+                    <group>
+                        <group string="Mercado y Extrusoras Bolivia">
+                            <field name="country_code"/>
+                            <field name="install_parsib_bo"/>
+                            <field name="install_alumina_bo"/>
+                            <field name="install_aluar_bo"/>
+                            <field name="install_hydro_bo"/>
+                            <field name="install_pvc_bo"/>
+                            <field name="install_templado_bo"/>
+                        </group>
+                        <group string="Parámetros de Costeo (Bs.) e Ingeniería">
+                            <field name="cost_per_kg_alu"/>
+                            <field name="cost_per_kg_pvc"/>
+                            <field name="sale_markup_pct"/>
+                            <field name="generate_typologies_and_designs"/>
+                            <field name="update_existing_prices"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_install_extruders_library" string="Instalar Catálogo Bolivia en Inventario e Ingeniería" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_innova_extruder_install_wizard" model="ir.actions.act_window">
+        <field name="name">Instalar Catálogo Bolivia</field>
+        <field name="res_model">innova.extruder.install.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

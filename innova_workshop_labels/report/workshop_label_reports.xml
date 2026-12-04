@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Paperformat 1: Thermal Standard 100x50mm -->
+    <record id="paperformat_label_thermal_100x50" model="report.paperformat">
+        <field name="name">Etiqueta Térmica Estándar 100x50mm (540 Innova)</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_height">50</field>
+        <field name="page_width">100</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">2</field>
+        <field name="margin_bottom">2</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!-- Paperformat 2: Thermal Compact Profiles 70x35mm -->
+    <record id="paperformat_label_thermal_70x35" model="report.paperformat">
+        <field name="name">Etiqueta Térmica Perfiles 70x35mm (540 Innova)</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_height">35</field>
+        <field name="page_width">70</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">1</field>
+        <field name="margin_bottom">1</field>
+        <field name="margin_left">2</field>
+        <field name="margin_right">2</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!-- Paperformat 3: A4 Grid 3x8 -->
+    <record id="paperformat_label_a4_grid" model="report.paperformat">
+        <field name="name">Hoja A4 Etiquetas 3x8 (540 Innova)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">6</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <!-- Report 1: 100x50mm -->
+    <record id="action_report_label_thermal_100x50" model="ir.actions.report">
+        <field name="name">Etiqueta Térmica Taller (100×50 mm)</field>
+        <field name="model">innova.workshop.label</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_workshop_labels.report_label_thermal_100x50_doc</field>
+        <field name="report_file">innova_workshop_labels.report_label_thermal_100x50_doc</field>
+        <field name="paperformat_id" ref="paperformat_label_thermal_100x50"/>
+        <field name="print_report_name">'Etiquetas_100x50_%s' % (docs[0].batch_id.name if docs else 'Taller')</field>
+        <field name="binding_model_id" ref="model_innova_workshop_label"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_label_thermal_100x50_doc">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="border: 1px solid #111; padding: 4px 6px; font-family: sans-serif; page-break-after: always;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 68%; vertical-align: top;">
+                                <div style="font-size: 9px; font-weight: bold; color: #333;">
+                                    <span t-esc="o.sale_order_id.name or o.production_id.name or '540 INNOVA'"/>
+                                    <span t-if="o.partner_id"> · <span t-esc="(o.partner_id.name or '')[:22]"/></span>
+                                </div>
+                                <div style="font-size: 13px; font-weight: 900; margin-top: 1px;">
+                                    POS: <span t-field="o.position_code"/> · <span style="font-size: 10px; font-weight: normal;" t-field="o.counter_display"/>
+                                </div>
+                                <div style="font-size: 11px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; margin-top: 1px;">
+                                    <span t-field="o.piece_name"/>
+                                </div>
+                                <div style="font-size: 10px; margin-top: 1px;">
+                                    <span t-if="o.serie_id"><strong>Serie:</strong> <span t-field="o.serie_id.name"/> · </span>
+                                    <span t-if="o.color_id"><strong>Color:</strong> <span t-field="o.color_id.name"/></span>
+                                </div>
+                                <div style="margin-top: 3px;">
+                                    <span style="font-size: 17px; font-weight: 900; background: #111; color: #fff; padding: 1px 6px;">
+                                        <span t-field="o.dimensions_text"/>
+                                    </span>
+                                    <span t-if="o.cut_angle_display" style="font-size: 10px; font-weight: bold; margin-left: 4px;">
+                                        <span t-field="o.cut_angle_display"/>
+                                    </span>
+                                    <span t-if="o.label_category == 'glass' and o.glass_thickness_mm" style="font-size: 10px; font-weight: bold; margin-left: 4px;">
+                                        Esp: <span t-esc="int(o.glass_thickness_mm)"/>mm (<span t-esc="'%.1f' % o.glass_weight_kg"/>kg)
+                                    </span>
+                                </div>
+                            </td>
+                            <td style="width: 32%; text-align: center; vertical-align: middle;">
+                                <img t-att-src="o.qr_image_base64"
+                                     style="width: 78px; height: 78px;" alt="QR Pieza"/>
+                                <div style="font-size: 8px; font-weight: bold; margin-top: 1px;"><span t-field="o.name"/></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report 2: Compact 70x35mm -->
+    <record id="action_report_label_thermal_70x35" model="ir.actions.report">
+        <field name="name">Etiqueta Compacta Perfiles (70×35 mm)</field>
+        <field name="model">innova.workshop.label</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_workshop_labels.report_label_thermal_70x35_doc</field>
+        <field name="report_file">innova_workshop_labels.report_label_thermal_70x35_doc</field>
+        <field name="paperformat_id" ref="paperformat_label_thermal_70x35"/>
+        <field name="print_report_name">'Etiquetas_70x35_%s' % (docs[0].batch_id.name if docs else 'Perfiles')</field>
+        <field name="binding_model_id" ref="model_innova_workshop_label"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_label_thermal_70x35_doc">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page" style="border: 1px solid #111; padding: 2px 4px; font-family: sans-serif; page-break-after: always;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <td style="width: 70%; vertical-align: top;">
+                                <div style="font-size: 9px; font-weight: 900;">
+                                    <span t-field="o.position_code"/> · <span t-field="o.counter_display"/>
+                                </div>
+                                <div style="font-size: 9px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 165px;">
+                                    <span t-field="o.piece_name"/>
+                                </div>
+                                <div style="font-size: 8px;">
+                                    <span t-if="o.color_id"><span t-field="o.color_id.name"/> · </span>
+                                    <span t-if="o.cut_angle_display" t-field="o.cut_angle_display"/>
+                                </div>
+                                <div style="font-size: 13px; font-weight: 900; background: #111; color: #fff; display: inline-block; padding: 0 4px; margin-top: 2px;">
+                                    <span t-field="o.dimensions_text"/>
+                                </div>
+                            </td>
+                            <td style="width: 30%; text-align: center; vertical-align: middle;">
+                                <img t-att-src="o.qr_image_base64"
+                                     style="width: 56px; height: 56px;" alt="QR"/>
+                                <div style="font-size: 6px; font-weight: bold;"><span t-field="o.name"/></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report 3: A4 Grid 3x8 (24 labels per page) -->
+    <record id="action_report_label_a4_grid_24" model="ir.actions.report">
+        <field name="name">Hoja A4 Etiquetas Taller (Grilla 3×8)</field>
+        <field name="model">innova.workshop.label</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">innova_workshop_labels.report_label_a4_grid_24_doc</field>
+        <field name="report_file">innova_workshop_labels.report_label_a4_grid_24_doc</field>
+        <field name="paperformat_id" ref="paperformat_label_a4_grid"/>
+        <field name="print_report_name">'Etiquetas_A4_%s' % (docs[0].batch_id.name if docs else 'Taller')</field>
+        <field name="binding_model_id" ref="model_innova_workshop_label"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_label_a4_grid_24_doc">
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-family: sans-serif;">
+                <t t-foreach="docs" t-as="o">
+                    <div style="display: inline-block; width: 32.3%; height: 34mm; border: 1px dashed #666; padding: 3px 4px; margin: 0.4%; vertical-align: top; box-sizing: border-box; page-break-inside: avoid;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 68%; vertical-align: top;">
+                                    <div style="font-size: 8px; color: #444;"><span t-esc="o.sale_order_id.name or '540 INNOVA'"/></div>
+                                    <div style="font-size: 10px; font-weight: 900;"><span t-field="o.position_code"/> · <span style="font-size: 8px; font-weight: normal;" t-field="o.counter_display"/></div>
+                                    <div style="font-size: 9px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 135px;"><span t-field="o.piece_name"/></div>
+                                    <div style="font-size: 8px;"><span t-field="o.color_id.name"/> <span t-if="o.cut_angle_display">· <span t-esc="(o.cut_angle_display or '')[:9]"/></span></div>
+                                    <div style="font-size: 12px; font-weight: 900; background: #111; color: #fff; display: inline-block; padding: 0 4px; margin-top: 2px;">
+                                        <span t-field="o.dimensions_text"/>
+                                    </div>
+                                </td>
+                                <td style="width: 32%; text-align: center; vertical-align: middle;">
+                                    <img t-att-src="o.qr_image_base64"
+                                         style="width: 58px; height: 58px;" alt="QR"/>
+                                    <div style="font-size: 6px; font-weight: bold;"><span t-field="o.name"/></div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

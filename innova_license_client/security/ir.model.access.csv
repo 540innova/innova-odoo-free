@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_license_state_admin,innova.license.state.admin,model_innova_license_state,base.group_system,1,1,1,1
+access_innova_license_state_user,innova.license.state.user,model_innova_license_state,base.group_user,1,0,0,0

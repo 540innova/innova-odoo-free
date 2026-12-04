@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_innova_dvh_comp_user,innova.dvh.composition.user,model_innova_dvh_composition,base.group_user,1,1,1,0
+access_innova_dvh_comp_sales,innova.dvh.composition.sales,model_innova_dvh_composition,sales_team.group_sale_salesman,1,1,1,0
+access_innova_dvh_comp_mrp,innova.dvh.composition.mrp,model_innova_dvh_composition,mrp.group_mrp_user,1,1,1,1

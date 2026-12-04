@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="group_measurement_technician" model="res.groups">
+            <field name="name">Técnico Medidor en Obra (Innova)</field>
+            <field name="category_id" ref="base.module_category_manufacturing_manufacturing"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Permite crear y registrar medidas en 3 puntos, fotos y observaciones en obra.</field>
+        </record>
+
+        <record id="group_measurement_supervisor" model="res.groups">
+            <field name="name">Supervisor de Ingeniería / Mediciones (Innova)</field>
+            <field name="category_id" ref="base.module_category_manufacturing_manufacturing"/>
+            <field name="implied_ids" eval="[(4, ref('group_measurement_technician'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Permite aprobar órdenes de medición en obra y aplicar medidas definitivas a product.scheme.design.</field>
+        </record>
+    </data>
+</odoo>
